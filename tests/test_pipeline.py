@@ -16,6 +16,7 @@ from scripts.config import CSV_HEADER, CSV_PATH, SL_TZ, UTC_TZ
 from scripts.fetcher import (
     CurrentRateQuote,
     FetchError,
+    parse_csv_date_label,
     parse_fuel_prices_payload,
     parse_historical_prices_payload,
     parse_marketing_sales_html_fallback,
@@ -90,9 +91,9 @@ class TestReconciliationAndIdempotency(unittest.TestCase):
         quotes, _ = parse_fuel_prices_payload(self.fuel_payload)
         hist_rows = parse_historical_prices_payload(self.hist_payload)
 
-        # Subset starting from 01.10.2026 so 02.11.2026 is guaranteed to be newer
+        # Subset ending before 02.11.2026 so fixture's 02.11.2026 revision is newer
         base_rows = [
-            r for r in self.existing_rows if r["Date"] != "02.11.2026"
+            r for r in self.existing_rows if parse_csv_date_label(r["Date"]) < date(2026, 11, 2)
         ]
         res = reconcile_updates(base_rows, hist_rows, quotes)
 
@@ -134,7 +135,10 @@ class TestReconciliationAndIdempotency(unittest.TestCase):
         )
 
         # First reconcile against historical up to 02.11.2026
-        res_first = reconcile_updates(self.existing_rows, hist_rows, quotes)
+        baseline_rows = [
+            r for r in self.existing_rows if parse_csv_date_label(r["Date"]) <= date(2026, 11, 2)
+        ]
+        res_first = reconcile_updates(baseline_rows, hist_rows, quotes)
         res_second = reconcile_updates(res_first.updated_rows, hist_rows, future_quotes)
 
         self.assertTrue(res_second.update_detected)

@@ -1,8 +1,8 @@
 {
-  "generated_at_sl": "2026-11-25T15:04:17.070897+05:30",
-  "generated_at_utc": "2026-11-25T09:34:17.070897+00:00",
-  "latest_revision_date": "2026-11-02",
-  "total_months": 441,
+  "generated_at_sl": "2026-11-29T22:33:36.461221+05:30",
+  "generated_at_utc": "2026-11-29T17:03:36.461221+00:00",
+  "latest_revision_date": "2026-11-29",
+  "total_months": 442,
   "available_years": [
     2026,
     2025,
@@ -108,6 +108,47 @@
     }
   ],
   "months": [
+    {
+      "month": "2026-12",
+      "label": "Dec 2026",
+      "year": 2026,
+      "month_num": 12,
+      "prices": {
+        "LP 95": 490.0,
+        "LP 92": 394.0,
+        "LAD": 397.0,
+        "LSD": 543.0,
+        "LK": 285.0,
+        "LIK": 382.0,
+        "FUR. 800": 322.0,
+        "FUR 1500 (H)": 322.0,
+        "FUR 1500 (L)": 322.0
+      },
+      "simple_avg": {
+        "LP 95": 490.0,
+        "LP 92": 394.0,
+        "LAD": 397.0,
+        "LSD": 543.0,
+        "LK": 285.0,
+        "LIK": 382.0,
+        "FUR. 800": 322.0,
+        "FUR 1500 (H)": 322.0,
+        "FUR 1500 (L)": 322.0
+      },
+      "mom_pct_change": {
+        "LP 95": 0.1,
+        "LP 92": -7.0,
+        "LAD": 0.04,
+        "LSD": 0.09,
+        "LK": 0.0,
+        "LIK": 0.0,
+        "FUR. 800": 0.0,
+        "FUR 1500 (H)": 0.0,
+        "FUR 1500 (L)": 0.0
+      },
+      "revisions_in_month": 1,
+      "is_partial_month": false
+    },
     {
       "month": "2026-11",
       "label": "Nov 2026",

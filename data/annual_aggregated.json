@@ -1,7 +1,7 @@
 {
-  "generated_at_sl": "2026-11-25T15:04:17.070897+05:30",
-  "generated_at_utc": "2026-11-25T09:34:17.070897+00:00",
-  "latest_revision_date": "2026-11-02",
+  "generated_at_sl": "2026-11-29T22:33:36.461221+05:30",
+  "generated_at_utc": "2026-11-29T17:03:36.461221+00:00",
+  "latest_revision_date": "2026-11-29",
   "total_years": 37,
   "products": [
     {
@@ -71,63 +71,63 @@
   "years": [
     {
       "year": 2026,
-      "months_covered": 11,
-      "revisions_in_year": 13,
-      "is_ytd": true,
+      "months_covered": 12,
+      "revisions_in_year": 14,
+      "is_ytd": false,
       "grades": {
         "LP 95": {
-          "avg_price": 446.77,
+          "avg_price": 450.37,
           "min_price": 339.19,
           "max_price": 495.0,
-          "yoy_pct_change": 28.14
+          "yoy_pct_change": 29.17
         },
         "LP 92": {
-          "avg_price": 384.37,
+          "avg_price": 385.17,
           "min_price": 292.0,
           "max_price": 434.0,
-          "yoy_pct_change": 27.84
+          "yoy_pct_change": 28.1
         },
         "LAD": {
-          "avg_price": 363.0,
+          "avg_price": 365.83,
           "min_price": 277.0,
           "max_price": 407.0,
-          "yoy_pct_change": 28.72
+          "yoy_pct_change": 29.73
         },
         "LSD": {
-          "avg_price": 445.71,
+          "avg_price": 453.81,
           "min_price": 322.19,
-          "max_price": 542.5,
-          "yoy_pct_change": 38.28
+          "max_price": 543.0,
+          "yoy_pct_change": 40.79
         },
         "LK": {
-          "avg_price": 254.87,
+          "avg_price": 257.38,
           "min_price": 181.68,
           "max_price": 285.0,
-          "yoy_pct_change": 40.1
+          "yoy_pct_change": 41.48
         },
         "LIK": {
-          "avg_price": 349.97,
+          "avg_price": 352.64,
           "min_price": 193.0,
           "max_price": 434.0,
-          "yoy_pct_change": 83.04
+          "yoy_pct_change": 84.44
         },
         "FUR. 800": {
-          "avg_price": 290.84,
+          "avg_price": 293.44,
           "min_price": 194.0,
           "max_price": 332.0,
-          "yoy_pct_change": 47.78
+          "yoy_pct_change": 49.1
         },
         "FUR 1500 (H)": {
-          "avg_price": 290.84,
+          "avg_price": 293.44,
           "min_price": 194.0,
           "max_price": 332.0,
-          "yoy_pct_change": 47.78
+          "yoy_pct_change": 49.1
         },
         "FUR 1500 (L)": {
-          "avg_price": 290.84,
+          "avg_price": 293.44,
           "min_price": 194.0,
           "max_price": 332.0,
-          "yoy_pct_change": 47.78
+          "yoy_pct_change": 49.1
         }
       }
     },

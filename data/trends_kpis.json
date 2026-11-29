@@ -8,7 +8,7 @@
     "LK"
   ],
   "all_grades_count": 9,
-  "latest_revision_date": "2026-11-02",
+  "latest_revision_date": "2026-11-29",
   "latest_tariffs": {
     "LP 95": {
       "code": "LP 95",
@@ -16,24 +16,24 @@
       "category": "White Oil",
       "is_core_retail": true,
       "price_lkr": 490.0,
-      "previous_price_lkr": 475.0,
-      "delta_lkr": 15.0,
-      "delta_pct": 3.16,
-      "status": "increased",
+      "previous_price_lkr": 490.0,
+      "delta_lkr": 0.0,
+      "delta_pct": 0.0,
+      "status": "no_change",
       "last_changed_date": "2026-11-02",
-      "days_since_last_change": 0
+      "days_since_last_change": 27
     },
     "LP 92": {
       "code": "LP 92",
       "full_name": "Lanka Petrol 92 Octane",
       "category": "White Oil",
       "is_core_retail": true,
-      "price_lkr": 424.0,
-      "previous_price_lkr": 414.0,
-      "delta_lkr": 10.0,
-      "delta_pct": 2.42,
-      "status": "increased",
-      "last_changed_date": "2026-11-02",
+      "price_lkr": 394.0,
+      "previous_price_lkr": 424.0,
+      "delta_lkr": -30.0,
+      "delta_pct": -7.08,
+      "status": "decreased",
+      "last_changed_date": "2026-11-29",
       "days_since_last_change": 0
     },
     "LAD": {
@@ -42,12 +42,12 @@
       "category": "White Oil",
       "is_core_retail": true,
       "price_lkr": 397.0,
-      "previous_price_lkr": 392.0,
-      "delta_lkr": 5.0,
-      "delta_pct": 1.28,
-      "status": "increased",
+      "previous_price_lkr": 397.0,
+      "delta_lkr": 0.0,
+      "delta_pct": 0.0,
+      "status": "no_change",
       "last_changed_date": "2026-11-02",
-      "days_since_last_change": 0
+      "days_since_last_change": 27
     },
     "LSD": {
       "code": "LSD",
@@ -55,12 +55,12 @@
       "category": "White Oil",
       "is_core_retail": true,
       "price_lkr": 543.0,
-      "previous_price_lkr": 528.0,
-      "delta_lkr": 15.0,
-      "delta_pct": 2.84,
-      "status": "increased",
+      "previous_price_lkr": 543.0,
+      "delta_lkr": 0.0,
+      "delta_pct": 0.0,
+      "status": "no_change",
       "last_changed_date": "2026-11-02",
-      "days_since_last_change": 0
+      "days_since_last_change": 27
     },
     "LK": {
       "code": "LK",
@@ -73,7 +73,7 @@
       "delta_pct": 0.0,
       "status": "no_change",
       "last_changed_date": "2026-05-31",
-      "days_since_last_change": 155
+      "days_since_last_change": 182
     },
     "LIK": {
       "code": "LIK",
@@ -86,7 +86,7 @@
       "delta_pct": 0.0,
       "status": "no_change",
       "last_changed_date": "2026-08-05",
-      "days_since_last_change": 89
+      "days_since_last_change": 116
     },
     "FUR. 800": {
       "code": "FUR. 800",
@@ -99,7 +99,7 @@
       "delta_pct": 0.0,
       "status": "no_change",
       "last_changed_date": "2026-08-05",
-      "days_since_last_change": 89
+      "days_since_last_change": 116
     },
     "FUR 1500 (H)": {
       "code": "FUR 1500 (H)",
@@ -112,7 +112,7 @@
       "delta_pct": 0.0,
       "status": "no_change",
       "last_changed_date": "2026-08-05",
-      "days_since_last_change": 89
+      "days_since_last_change": 116
     },
     "FUR 1500 (L)": {
       "code": "FUR 1500 (L)",
@@ -125,7 +125,7 @@
       "delta_pct": 0.0,
       "status": "no_change",
       "last_changed_date": "2026-08-05",
-      "days_since_last_change": 89
+      "days_since_last_change": 116
     }
   },
   "all_time_high": {
@@ -153,9 +153,10 @@
     "LSD": {
       "price_lkr": 543.0,
       "dates": [
-        "2026-11-02"
+        "2026-11-02",
+        "2026-11-29"
       ],
-      "latest_date": "2026-11-02"
+      "latest_date": "2026-11-29"
     },
     "LK": {
       "price_lkr": 365.0,
@@ -295,7 +296,7 @@
     }
   },
   "summary_stats": {
-    "revisions_last_12_months": 13,
+    "revisions_last_12_months": 14,
     "grades": {
       "LP 95": {
         "price_changes_last_12_months": 7,
@@ -309,21 +310,21 @@
         "yoy_baseline_price_lkr": 335.0,
         "min_12m_lkr": 340.0,
         "max_12m_lkr": 495.0,
-        "avg_12m_lkr": 437.69
+        "avg_12m_lkr": 441.43
       },
       "LP 92": {
-        "price_changes_last_12_months": 10,
-        "ytd_change_lkr": 130.0,
-        "ytd_change_pct": 44.22,
+        "price_changes_last_12_months": 11,
+        "ytd_change_lkr": 100.0,
+        "ytd_change_pct": 34.01,
         "ytd_baseline_date": "2025-11-01",
         "ytd_baseline_price_lkr": 294.0,
-        "yoy_change_lkr": 130.0,
-        "yoy_change_pct": 44.22,
+        "yoy_change_lkr": 100.0,
+        "yoy_change_pct": 34.01,
         "yoy_baseline_date": "2025-11-01",
         "yoy_baseline_price_lkr": 294.0,
         "min_12m_lkr": 292.0,
         "max_12m_lkr": 434.0,
-        "avg_12m_lkr": 377.0
+        "avg_12m_lkr": 378.21
       },
       "LAD": {
         "price_changes_last_12_months": 10,
@@ -337,7 +338,7 @@
         "yoy_baseline_price_lkr": 277.0,
         "min_12m_lkr": 277.0,
         "max_12m_lkr": 407.0,
-        "avg_12m_lkr": 356.77
+        "avg_12m_lkr": 359.64
       },
       "LSD": {
         "price_changes_last_12_months": 8,
@@ -351,7 +352,7 @@
         "yoy_baseline_price_lkr": 318.0,
         "min_12m_lkr": 323.0,
         "max_12m_lkr": 543.0,
-        "avg_12m_lkr": 435.0
+        "avg_12m_lkr": 442.71
       },
       "LK": {
         "price_changes_last_12_months": 5,
@@ -365,7 +366,7 @@
         "yoy_baseline_price_lkr": 180.0,
         "min_12m_lkr": 182.0,
         "max_12m_lkr": 285.0,
-        "avg_12m_lkr": 248.15
+        "avg_12m_lkr": 250.79
       },
       "LIK": {
         "price_changes_last_12_months": 2,
@@ -379,7 +380,7 @@
         "yoy_baseline_price_lkr": 193.0,
         "min_12m_lkr": 193.0,
         "max_12m_lkr": 434.0,
-        "avg_12m_lkr": 325.31
+        "avg_12m_lkr": 329.36
       },
       "FUR. 800": {
         "price_changes_last_12_months": 2,
@@ -393,7 +394,7 @@
         "yoy_baseline_price_lkr": 194.0,
         "min_12m_lkr": 194.0,
         "max_12m_lkr": 332.0,
-        "avg_12m_lkr": 275.85
+        "avg_12m_lkr": 279.14
       },
       "FUR 1500 (H)": {
         "price_changes_last_12_months": 2,
@@ -407,7 +408,7 @@
         "yoy_baseline_price_lkr": 194.0,
         "min_12m_lkr": 194.0,
         "max_12m_lkr": 332.0,
-        "avg_12m_lkr": 275.85
+        "avg_12m_lkr": 279.14
       },
       "FUR 1500 (L)": {
         "price_changes_last_12_months": 2,
@@ -421,7 +422,7 @@
         "yoy_baseline_price_lkr": 194.0,
         "min_12m_lkr": 194.0,
         "max_12m_lkr": 332.0,
-        "avg_12m_lkr": 275.85
+        "avg_12m_lkr": 279.14
       }
     }
   },
@@ -5229,6 +5230,32 @@
         "LP 92": 2.42,
         "LAD": 1.28,
         "LSD": 2.84,
+        "LK": 0.0,
+        "LIK": 0.0,
+        "FUR. 800": 0.0,
+        "FUR 1500 (H)": 0.0,
+        "FUR 1500 (L)": 0.0
+      }
+    },
+    {
+      "date": "2026-11-29",
+      "date_label": "29.11.2026",
+      "prices": {
+        "LP 95": 490.0,
+        "LP 92": 394.0,
+        "LAD": 397.0,
+        "LSD": 543.0,
+        "LK": 285.0,
+        "LIK": 382.0,
+        "FUR. 800": 322.0,
+        "FUR 1500 (H)": 322.0,
+        "FUR 1500 (L)": 322.0
+      },
+      "pct_change": {
+        "LP 95": 0.0,
+        "LP 92": -7.08,
+        "LAD": 0.0,
+        "LSD": 0.0,
         "LK": 0.0,
         "LIK": 0.0,
         "FUR. 800": 0.0,
