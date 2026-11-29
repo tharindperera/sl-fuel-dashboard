@@ -221,6 +221,15 @@ class TestKpiMathAndPipelineModes(unittest.TestCase):
         self.assertEqual(trends["active_tracking_count"], 5)
         self.assertEqual(trends["latest_revision_date"], "2026-03-01")
 
+        # All current rate cards share the active tariff revision effective date (2026-03-01)
+        all_cards = [
+            item
+            for items in kpis["current_rates"]["categories"].values()
+            for item in items
+        ]
+        self.assertEqual(len(all_cards), 9)
+        self.assertTrue(all(card["effective_from_date"] == "2026-03-01" for card in all_cards))
+
         # LP 95 dropped 550 -> 500 (-50, -9.09%), all-time high tied on 2025-12-01 & 2026-01-01
         lp95 = trends["latest_tariffs"]["LP 95"]
         self.assertEqual(lp95["delta_lkr"], -50.0)

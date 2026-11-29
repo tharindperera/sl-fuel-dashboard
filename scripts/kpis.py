@@ -115,7 +115,6 @@ def build_current_rates_payload(
     """Build payload for `data/current_rates.json`."""
     latest = revisions[-1]
     previous = revisions[-2] if len(revisions) >= 2 else latest
-    last_changed = _compute_last_changed_dates(revisions)
 
     categories: dict[str, list[dict[str, Any]]] = {
         "White Oil": [],
@@ -139,11 +138,11 @@ def build_current_rates_payload(
         else:
             direction = "unchanged"
 
-        eff_date_str = last_changed[spec.code].isoformat()
+        eff_date_str = latest.iso_date
         eff_time_str = "00:00"
         if current_quotes and spec.code in current_quotes:
             quote = current_quotes[spec.code]
-            if abs(quote.price - price) < 1e-6:
+            if abs(quote.price - price) < 1e-6 and quote.effective_date >= latest.parsed_date:
                 eff_date_str = quote.effective_date.isoformat()
                 eff_time_str = quote.effective_time
 
