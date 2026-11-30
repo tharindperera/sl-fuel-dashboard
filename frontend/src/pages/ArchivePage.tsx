@@ -145,9 +145,9 @@ export function ArchivePage({
         {/* Archive Section Header */}
         <div className="mb-6 flex flex-col justify-between gap-5 rounded-lg border border-gray-200 bg-slate-50/80 p-5 sm:flex-row sm:items-center sm:p-6 dark:border-slate-800 dark:bg-slate-800/50">
           <div>
-            <div className="mb-2 flex items-start gap-2">
-              <span className="mt-1 inline-block h-2.5 w-2.5 shrink-0 rounded-sm bg-brand-primary dark:bg-sky-400" />
-              <span className="font-heading text-xs font-bold tracking-wider text-slate-500 dark:text-slate-400">
+            <div className="mb-2 inline-flex items-center gap-2">
+              <span className="inline-block h-2.5 w-2.5 rounded-sm bg-brand-primary dark:bg-sky-400" />
+              <span className="font-heading text-xs font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400">
                 {strings.archive.sectionEyebrow}
               </span>
             </div>
@@ -156,6 +156,9 @@ export function ArchivePage({
             </h2>
             <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
               {strings.archive.sectionSubtitle}
+            </p>
+            <p className="mt-1 text-sm font-medium text-slate-500 dark:text-slate-400">
+              {strings.archive.sectionSourceNote}
             </p>
           </div>
 

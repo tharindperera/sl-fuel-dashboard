@@ -28,6 +28,7 @@ export interface UiStrings {
     sectionEyebrow: string;
     sectionTitle: string;
     sectionSubtitle: string;
+    sectionSourceNote: string;
     exportCsv: string;
   };
   footer: {
@@ -64,10 +65,11 @@ const EN_STRINGS: UiStrings = {
     firstRecordNote: "Earliest fuel record",
     datasetSize: "DATASET SIZE",
     datasetSizeNote: "Fuel price records",
-    sectionEyebrow:
-      "FUEL PRICES ARCHIVE: Retail and industrial fuel tariffs published by the Ceylon Petroleum Corporation (CEYPETCO)",
+    sectionEyebrow: "FUEL PRICES ARCHIVE",
     sectionTitle: "Historical fuel prices",
     sectionSubtitle: "Published price figures in Sri Lankan rupees.",
+    sectionSourceNote:
+      "Retail and industrial fuel tariffs published by the Ceylon Petroleum Corporation (CEYPETCO)",
     exportCsv: "EXPORT CSV",
   },
   footer: {
