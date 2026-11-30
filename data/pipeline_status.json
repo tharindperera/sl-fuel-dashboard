@@ -1,21 +1,21 @@
 {
-  "last_run_sl": "2026-11-29T22:53:40.354092+05:30",
-  "last_run_utc": "2026-11-29T17:23:40.354092+00:00",
-  "mode": "rebuild-kpis",
+  "last_run_sl": "2026-11-30T05:54:23.353697+05:30",
+  "last_run_utc": "2026-11-30T00:24:23.353697+00:00",
+  "mode": "update",
   "sources": {
     "fuel_prices_api": {
       "url": "https://api.ceypetco.gov.lk/api/admin/fuel-prices/active?limit=100",
-      "status": "skipped",
-      "http_status": null,
-      "records_count": null,
+      "status": "ok",
+      "http_status": 200,
+      "records_count": 9,
       "error": null
     },
     "historical_prices_api": {
       "url": "https://api.ceypetco.gov.lk/api/admin/historical-prices/active",
-      "status": "skipped",
-      "http_status": null,
-      "records_count": null,
-      "fuel_records_count": null,
+      "status": "ok",
+      "http_status": 200,
+      "records_count": 226,
+      "fuel_records_count": 185,
       "error": null
     }
   },
@@ -23,5 +23,10 @@
   "new_revisions_added": [],
   "total_csv_rows": 186,
   "latest_revision_date": "2026-11-29",
-  "warnings": []
+  "warnings": [
+    "LP 92: fuel-prices API shows 424.0 (effective 2026-11-02), ignored because historical/CSV has 394 (latest revision 2026-11-29)",
+    "FUR. 800: fuel-prices API shows 332.0 (effective 2026-04-01), ignored because historical/CSV has 322 (latest revision 2026-11-29)",
+    "FUR 1500 (H): fuel-prices API shows 332.0 (effective 2026-04-01), ignored because historical/CSV has 322 (latest revision 2026-11-29)",
+    "FUR 1500 (L): fuel-prices API shows 332.0 (effective 2026-04-01), ignored because historical/CSV has 322 (latest revision 2026-11-29)"
+  ]
 }
