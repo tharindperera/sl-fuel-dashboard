@@ -123,7 +123,7 @@ export function GlobalOilPage({
 
       {/* 5-Card KPI Strip */}
       <section className="grid grid-cols-2 gap-3.5 md:grid-cols-3 lg:grid-cols-5">
-        <div className="flex flex-col justify-between rounded-lg border border-gray-200 bg-white p-4 shadow-xs dark:border-slate-800 dark:bg-slate-900">
+        <div className="flex flex-col justify-between rounded-lg border border-gray-200 bg-white p-4 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-gray-300 hover:shadow-md dark:border-slate-800 dark:bg-slate-900 dark:hover:border-slate-700">
           <span className="font-heading text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
             Actual Benchmark
           </span>
@@ -146,7 +146,7 @@ export function GlobalOilPage({
           </div>
         </div>
 
-        <div className="flex flex-col justify-between rounded-lg border border-gray-200 bg-white p-4 shadow-xs dark:border-slate-800 dark:bg-slate-900">
+        <div className="flex flex-col justify-between rounded-lg border border-gray-200 bg-white p-4 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-gray-300 hover:shadow-md dark:border-slate-800 dark:bg-slate-900 dark:hover:border-slate-700">
           <span className="font-heading text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
             Daily Change
           </span>
@@ -181,7 +181,7 @@ export function GlobalOilPage({
           </div>
         </div>
 
-        <div className="flex flex-col justify-between rounded-lg border border-gray-200 bg-white p-4 shadow-xs dark:border-slate-800 dark:bg-slate-900">
+        <div className="flex flex-col justify-between rounded-lg border border-gray-200 bg-white p-4 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-gray-300 hover:shadow-md dark:border-slate-800 dark:bg-slate-900 dark:hover:border-slate-700">
           <span className="font-heading text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
             Monthly
           </span>
@@ -207,7 +207,7 @@ export function GlobalOilPage({
           </div>
         </div>
 
-        <div className="flex flex-col justify-between rounded-lg border border-gray-200 bg-white p-4 shadow-xs dark:border-slate-800 dark:bg-slate-900">
+        <div className="flex flex-col justify-between rounded-lg border border-gray-200 bg-white p-4 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-gray-300 hover:shadow-md dark:border-slate-800 dark:bg-slate-900 dark:hover:border-slate-700">
           <span className="font-heading text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
             Yearly
           </span>
@@ -236,7 +236,7 @@ export function GlobalOilPage({
         {/* 5th Dark Highlight Card: Statistical Trend Outlook */}
         <div
           title={kpis.trend_outlook.methodology}
-          className="col-span-2 flex flex-col justify-between rounded-lg bg-slate-900 p-4 text-white shadow-sm md:col-span-1 dark:border dark:border-slate-700 dark:bg-slate-950"
+          className="col-span-2 flex flex-col justify-between rounded-lg bg-slate-900 p-4 text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md md:col-span-1 dark:border dark:border-slate-700 dark:bg-slate-950 dark:hover:border-slate-600"
         >
           <div className="flex items-center justify-between gap-2">
             <span className="font-heading text-[11px] font-bold uppercase tracking-wider text-amber-400">

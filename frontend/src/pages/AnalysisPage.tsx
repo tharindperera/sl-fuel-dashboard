@@ -162,7 +162,7 @@ export function AnalysisPage({ data, loading, error, onRetry }: AnalysisPageProp
 
       {/* 4 Executive Insight Cards */}
       <section className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-        <article className="brand-top-border rounded-xl border border-gray-200 bg-white p-5 shadow-xs dark:border-slate-800 dark:bg-slate-900">
+        <article className="brand-top-border rounded-xl border border-gray-200 bg-white p-5 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-gray-300 hover:shadow-md dark:border-slate-800 dark:bg-slate-900 dark:hover:border-slate-700">
           <div className="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
             <span>Top YTD Mover</span>
             <TrendingUp className="h-4 w-4 text-brand-primary dark:text-sky-400" aria-hidden="true" />
@@ -186,7 +186,7 @@ export function AnalysisPage({ data, loading, error, onRetry }: AnalysisPageProp
           </p>
         </article>
 
-        <article className="brand-top-border rounded-xl border border-gray-200 bg-white p-5 shadow-xs dark:border-slate-800 dark:bg-slate-900">
+        <article className="brand-top-border rounded-xl border border-gray-200 bg-white p-5 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-gray-300 hover:shadow-md dark:border-slate-800 dark:bg-slate-900 dark:hover:border-slate-700">
           <div className="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
             <span>Most Active (12M)</span>
             <Activity className="h-4 w-4 text-[#0055ff] dark:text-blue-400" aria-hidden="true" />
@@ -207,7 +207,7 @@ export function AnalysisPage({ data, loading, error, onRetry }: AnalysisPageProp
           </p>
         </article>
 
-        <article className="brand-top-border rounded-xl border border-gray-200 bg-white p-5 shadow-xs dark:border-slate-800 dark:bg-slate-900">
+        <article className="brand-top-border rounded-xl border border-gray-200 bg-white p-5 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-gray-300 hover:shadow-md dark:border-slate-800 dark:bg-slate-900 dark:hover:border-slate-700">
           <div className="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
             <span>Octane Spread</span>
             <Layers className="h-4 w-4 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
@@ -235,7 +235,7 @@ export function AnalysisPage({ data, loading, error, onRetry }: AnalysisPageProp
           </p>
         </article>
 
-        <article className="brand-top-border rounded-xl border border-gray-200 bg-white p-5 shadow-xs dark:border-slate-800 dark:bg-slate-900">
+        <article className="brand-top-border rounded-xl border border-gray-200 bg-white p-5 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-gray-300 hover:shadow-md dark:border-slate-800 dark:bg-slate-900 dark:hover:border-slate-700">
           <div className="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
             <span>Diesel Spread</span>
             <BarChart3 className="h-4 w-4 text-purple-600 dark:text-purple-400" aria-hidden="true" />
