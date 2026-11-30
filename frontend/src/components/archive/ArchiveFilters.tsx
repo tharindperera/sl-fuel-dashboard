@@ -72,7 +72,7 @@ export function ArchiveFilters({
               id="filter-year"
               value={selectedYear}
               onChange={(e) => onYearChange(e.target.value)}
-              className="tabular-nums w-full cursor-pointer appearance-none rounded border border-gray-300 bg-slate-50 py-2.5 pr-10 pl-4 text-sm font-medium text-slate-800 transition-colors focus:border-brand-primary focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-primary/20 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+              className="tabular-nums w-full cursor-pointer appearance-none rounded border border-gray-300 bg-slate-50 py-2.5 pr-10 pl-4 text-sm font-medium text-slate-800 transition-colors focus:border-brand-primary focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-primary/20 dark:border-slate-700 dark:bg-slate-800 dark:text-white dark:focus:bg-slate-800"
             >
               <option value="all">All years</option>
               {availableYears.map((yr) => (
@@ -102,7 +102,7 @@ export function ArchiveFilters({
               id="filter-product"
               value={selectedProduct}
               onChange={(e) => onProductChange(e.target.value)}
-              className="w-full cursor-pointer appearance-none rounded border border-gray-300 bg-slate-50 py-2.5 pr-10 pl-4 text-sm font-medium text-slate-800 transition-colors focus:border-brand-primary focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-primary/20 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+              className="w-full cursor-pointer appearance-none rounded border border-gray-300 bg-slate-50 py-2.5 pr-10 pl-4 text-sm font-medium text-slate-800 transition-colors focus:border-brand-primary focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-primary/20 dark:border-slate-700 dark:bg-slate-800 dark:text-white dark:focus:bg-slate-800"
             >
               <option value="all">All products</option>
               {products.map((prod) => (

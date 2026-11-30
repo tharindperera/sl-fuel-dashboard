@@ -449,7 +449,7 @@ export function OilChartCard({
                 setDropdownOpen(true);
               }}
               placeholder="Switch commodity..."
-              className="w-44 rounded-lg border border-gray-300 bg-slate-50 py-1.5 pr-3 pl-8 text-xs font-medium text-slate-800 placeholder:text-slate-400 focus:border-brand-primary focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+              className="w-44 rounded-lg border border-gray-300 bg-slate-50 py-1.5 pr-3 pl-8 text-xs font-medium text-slate-800 placeholder:text-slate-400 focus:border-brand-primary focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:focus:bg-slate-800"
             />
             {dropdownOpen && (
               <div className="absolute left-0 z-30 mt-1 w-56 rounded-lg border border-gray-200 bg-white py-1 shadow-lg dark:border-slate-700 dark:bg-slate-900">
