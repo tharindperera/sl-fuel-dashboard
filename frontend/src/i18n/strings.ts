@@ -13,6 +13,7 @@ export interface UiStrings {
   home: {
     title: string;
     subtitle: string;
+    sourceNote: string;
     liveStatusTitle: string;
     productCategoryEyebrow: string;
   };
@@ -49,6 +50,8 @@ const EN_STRINGS: UiStrings = {
   home: {
     title: "Current market rates",
     subtitle: "Current rates for retail and industrial fuel products",
+    sourceNote:
+      "Retail and industrial fuel tariffs published by the Ceylon Petroleum Corporation (CEYPETCO)",
     liveStatusTitle: "Current pricing",
     productCategoryEyebrow: "PRODUCT CATEGORY",
   },
@@ -61,7 +64,8 @@ const EN_STRINGS: UiStrings = {
     firstRecordNote: "Earliest fuel record",
     datasetSize: "DATASET SIZE",
     datasetSizeNote: "Fuel price records",
-    sectionEyebrow: "FUEL PRICES ARCHIVE",
+    sectionEyebrow:
+      "FUEL PRICES ARCHIVE: Retail and industrial fuel tariffs published by the Ceylon Petroleum Corporation (CEYPETCO)",
     sectionTitle: "Historical fuel prices",
     sectionSubtitle: "Published price figures in Sri Lankan rupees.",
     exportCsv: "EXPORT CSV",

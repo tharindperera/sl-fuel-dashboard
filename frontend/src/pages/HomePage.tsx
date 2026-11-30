@@ -58,6 +58,9 @@ export function HomePage({ data, loading, error, onRetry, strings }: HomePagePro
           <p className="mt-2.5 text-base font-medium text-slate-500 dark:text-slate-400">
             {strings.home.subtitle}
           </p>
+          <p className="mt-1 text-sm font-medium text-slate-500 dark:text-slate-400">
+            {strings.home.sourceNote}
+          </p>
         </div>
 
         <div className="flex items-center gap-3.5 self-start rounded border border-gray-200 bg-white px-5 py-3.5 shadow-xs dark:border-slate-800 dark:bg-slate-900">
