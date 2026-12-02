@@ -62,7 +62,19 @@ jobs:
           fi
           git commit -m "chore(data): update fuel prices for ${UPDATE_DATE}"
           for attempt in 1 2 3; do
-            git pull --rebase origin main && git push && exit 0
+            if git pull --rebase origin main; then
+              git push && exit 0
+            else
+              git rebase --abort || true
+              git reset --hard origin/main
+              python -m scripts.update_fuel_prices --verbose
+              git add cpc_petroleum_prices_original.csv data/current_rates.json data/archive_meta.json data/trends_kpis.json data/monthly_aggregated.json data/annual_aggregated.json data/pipeline_status.json
+              if git diff --cached --quiet; then
+                echo "Nothing staged to commit after rebase recovery."
+                exit 0
+              fi
+              git commit -m "chore(data): update fuel prices for ${UPDATE_DATE}"
+            fi
             sleep 2
           done
           exit 1

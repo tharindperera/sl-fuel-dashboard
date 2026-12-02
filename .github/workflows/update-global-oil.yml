@@ -54,6 +54,9 @@ jobs:
 
       - name: Commit and push global oil data
         if: steps.changes.outputs.changed == 'true'
+        env:
+          EIA_API_KEY: ${{ secrets.EIA_API_KEY }}
+          TWELVEDATA_API_KEY: ${{ secrets.TWELVEDATA_API_KEY }}
         run: |
           UPDATE_DATE=$(TZ="Asia/Colombo" date +%Y-%m-%d)
           git config user.name "github-actions[bot]"
@@ -65,7 +68,19 @@ jobs:
           fi
           git commit -m "chore(data): update global crude oil metrics for ${UPDATE_DATE}"
           for attempt in 1 2 3; do
-            git pull --rebase origin main && git push && exit 0
+            if git pull --rebase origin main; then
+              git push && exit 0
+            else
+              git rebase --abort || true
+              git reset --hard origin/main
+              python -m scripts.update_global_oil --verbose
+              git add data/global_oil_kpis.json data/brent_history.json data/brent_intraday.json
+              if git diff --cached --quiet; then
+                echo "Nothing staged to commit after rebase recovery."
+                exit 0
+              fi
+              git commit -m "chore(data): update global crude oil metrics for ${UPDATE_DATE}"
+            fi
             sleep 2
           done
           exit 1
