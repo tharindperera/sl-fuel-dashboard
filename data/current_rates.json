@@ -1,6 +1,6 @@
 {
-  "last_checked_sl": "2026-12-02T20:40:41.036406+05:30",
-  "last_checked_utc": "2026-12-02T15:10:41.036406+00:00",
+  "last_checked_sl": "2026-12-02T23:00:32.161296+05:30",
+  "last_checked_utc": "2026-12-02T17:30:32.161296+00:00",
   "latest_revision_date": "2026-11-30",
   "active_period_label": "Effective from 30 Nov 2026",
   "categories": {
@@ -30,10 +30,10 @@
         "unit": "per litre",
         "effective_from_date": "2026-11-30",
         "effective_from_time": "00:00",
-        "previous_price_lkr": 394.0,
-        "delta_lkr": 0.0,
-        "delta_pct": 0.0,
-        "change_direction": "unchanged"
+        "previous_price_lkr": 424.0,
+        "delta_lkr": -30.0,
+        "delta_pct": -7.08,
+        "change_direction": "down"
       },
       {
         "display_order": 3,

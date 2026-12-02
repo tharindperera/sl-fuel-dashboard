@@ -29,12 +29,12 @@
       "category": "White Oil",
       "is_core_retail": true,
       "price_lkr": 394.0,
-      "previous_price_lkr": 394.0,
-      "delta_lkr": 0.0,
-      "delta_pct": 0.0,
-      "status": "no_change",
-      "last_changed_date": "2026-11-29",
-      "days_since_last_change": 1
+      "previous_price_lkr": 424.0,
+      "delta_lkr": -30.0,
+      "delta_pct": -7.08,
+      "status": "decreased",
+      "last_changed_date": "2026-11-30",
+      "days_since_last_change": 0
     },
     "LAD": {
       "code": "LAD",
@@ -154,7 +154,6 @@
       "price_lkr": 543.0,
       "dates": [
         "2026-11-02",
-        "2026-11-29",
         "2026-11-30"
       ],
       "latest_date": "2026-11-30"
@@ -297,7 +296,7 @@
     }
   },
   "summary_stats": {
-    "revisions_last_12_months": 15,
+    "revisions_last_12_months": 14,
     "grades": {
       "LP 95": {
         "price_changes_last_12_months": 7,
@@ -311,7 +310,7 @@
         "yoy_baseline_price_lkr": 335.0,
         "min_12m_lkr": 340.0,
         "max_12m_lkr": 495.0,
-        "avg_12m_lkr": 444.67
+        "avg_12m_lkr": 441.43
       },
       "LP 92": {
         "price_changes_last_12_months": 11,
@@ -325,7 +324,7 @@
         "yoy_baseline_price_lkr": 294.0,
         "min_12m_lkr": 292.0,
         "max_12m_lkr": 434.0,
-        "avg_12m_lkr": 379.27
+        "avg_12m_lkr": 378.21
       },
       "LAD": {
         "price_changes_last_12_months": 10,
@@ -339,7 +338,7 @@
         "yoy_baseline_price_lkr": 277.0,
         "min_12m_lkr": 277.0,
         "max_12m_lkr": 407.0,
-        "avg_12m_lkr": 362.13
+        "avg_12m_lkr": 359.64
       },
       "LSD": {
         "price_changes_last_12_months": 8,
@@ -353,7 +352,7 @@
         "yoy_baseline_price_lkr": 318.0,
         "min_12m_lkr": 323.0,
         "max_12m_lkr": 543.0,
-        "avg_12m_lkr": 449.4
+        "avg_12m_lkr": 442.71
       },
       "LK": {
         "price_changes_last_12_months": 5,
@@ -367,7 +366,7 @@
         "yoy_baseline_price_lkr": 180.0,
         "min_12m_lkr": 182.0,
         "max_12m_lkr": 285.0,
-        "avg_12m_lkr": 253.07
+        "avg_12m_lkr": 250.79
       },
       "LIK": {
         "price_changes_last_12_months": 2,
@@ -381,7 +380,7 @@
         "yoy_baseline_price_lkr": 193.0,
         "min_12m_lkr": 193.0,
         "max_12m_lkr": 434.0,
-        "avg_12m_lkr": 332.87
+        "avg_12m_lkr": 329.36
       },
       "FUR. 800": {
         "price_changes_last_12_months": 2,
@@ -395,7 +394,7 @@
         "yoy_baseline_price_lkr": 194.0,
         "min_12m_lkr": 194.0,
         "max_12m_lkr": 332.0,
-        "avg_12m_lkr": 282.0
+        "avg_12m_lkr": 279.14
       },
       "FUR 1500 (H)": {
         "price_changes_last_12_months": 2,
@@ -409,7 +408,7 @@
         "yoy_baseline_price_lkr": 194.0,
         "min_12m_lkr": 194.0,
         "max_12m_lkr": 332.0,
-        "avg_12m_lkr": 282.0
+        "avg_12m_lkr": 279.14
       },
       "FUR 1500 (L)": {
         "price_changes_last_12_months": 2,
@@ -423,7 +422,7 @@
         "yoy_baseline_price_lkr": 194.0,
         "min_12m_lkr": 194.0,
         "max_12m_lkr": 332.0,
-        "avg_12m_lkr": 282.0
+        "avg_12m_lkr": 279.14
       }
     }
   },
@@ -5239,32 +5238,6 @@
       }
     },
     {
-      "date": "2026-11-29",
-      "date_label": "29.11.2026",
-      "prices": {
-        "LP 95": 490.0,
-        "LP 92": 394.0,
-        "LAD": 397.0,
-        "LSD": 543.0,
-        "LK": 285.0,
-        "LIK": 382.0,
-        "FUR. 800": 322.0,
-        "FUR 1500 (H)": 322.0,
-        "FUR 1500 (L)": 322.0
-      },
-      "pct_change": {
-        "LP 95": 0.0,
-        "LP 92": -7.08,
-        "LAD": 0.0,
-        "LSD": 0.0,
-        "LK": 0.0,
-        "LIK": 0.0,
-        "FUR. 800": 0.0,
-        "FUR 1500 (H)": 0.0,
-        "FUR 1500 (L)": 0.0
-      }
-    },
-    {
       "date": "2026-11-30",
       "date_label": "30.11.2026",
       "prices": {
@@ -5280,7 +5253,7 @@
       },
       "pct_change": {
         "LP 95": 0.0,
-        "LP 92": 0.0,
+        "LP 92": -7.08,
         "LAD": 0.0,
         "LSD": 0.0,
         "LK": 0.0,

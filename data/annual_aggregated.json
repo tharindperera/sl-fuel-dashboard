@@ -1,6 +1,6 @@
 {
-  "generated_at_sl": "2026-12-01T14:05:26.463196+05:30",
-  "generated_at_utc": "2026-12-01T08:35:26.463196+00:00",
+  "generated_at_sl": "2026-12-02T23:00:32.161296+05:30",
+  "generated_at_utc": "2026-12-02T17:30:32.161296+00:00",
   "latest_revision_date": "2026-11-30",
   "total_years": 37,
   "products": [
@@ -72,7 +72,7 @@
     {
       "year": 2026,
       "months_covered": 12,
-      "revisions_in_year": 15,
+      "revisions_in_year": 14,
       "is_ytd": false,
       "grades": {
         "LP 95": {
