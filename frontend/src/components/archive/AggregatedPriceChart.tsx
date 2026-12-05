@@ -8,11 +8,22 @@ export interface AggregatedChartPoint {
   label: string; // "Nov 2026" or "2026"
   prices: Record<string, number | null>;
   pctChange: Record<string, number | null>;
+  provisionalCounts?: Record<string, number>;
+}
+
+export interface AggregatedCommoditySeries {
+  code: string;
+  shortLabel: string;
+  unit: string;
+  decimals: number;
+  color: string;
 }
 
 interface AggregatedPriceChartProps {
   mode: "monthly" | "annual";
   pointsChronological: AggregatedChartPoint[]; // oldest -> newest
+  commoditySeries?: AggregatedCommoditySeries[];
+  defaultCommodity?: string;
 }
 
 type ChartMetric = "val" | "pct";
@@ -20,9 +31,9 @@ type ChartView = "line" | "area";
 
 const CORE_RETAIL_CODES = ["LP 92", "LP 95", "LAD", "LSD", "LK"] as const;
 
-function buildNiceTicks(minVal: number, maxVal: number, count = 6): number[] {
+function buildNiceTicks(minVal: number, maxVal: number, minPad: number, count = 6): number[] {
   if (minVal === maxVal) {
-    const pad = Math.max(Math.abs(minVal) * 0.1, 10);
+    const pad = Math.max(Math.abs(minVal) * 0.1, minPad);
     minVal -= pad;
     maxVal += pad;
   }
@@ -37,16 +48,25 @@ function buildNiceTicks(minVal: number, maxVal: number, count = 6): number[] {
 
   const start = Math.floor(minVal / niceStep) * niceStep;
   const end = Math.ceil(maxVal / niceStep) * niceStep;
+  const decimals = Math.max(2, -Math.floor(Math.log10(niceStep)));
   const ticks: number[] = [];
   for (let v = start; v <= end + niceStep * 0.001; v += niceStep) {
-    ticks.push(Number(v.toFixed(2)));
+    ticks.push(Number(v.toFixed(decimals)));
   }
   return ticks;
 }
 
-export function AggregatedPriceChart({ mode, pointsChronological }: AggregatedPriceChartProps) {
+export function AggregatedPriceChart({
+  mode,
+  pointsChronological,
+  commoditySeries,
+  defaultCommodity,
+}: AggregatedPriceChartProps) {
   const uid = useId().replace(/:/g, "");
   const isMonthly = mode === "monthly";
+  const isGlobal = Boolean(commoditySeries);
+  const defaultSeries = commoditySeries?.find((series) => series.code === defaultCommodity)
+    ?? commoditySeries?.[0];
 
   const firstKey = pointsChronological[0]?.key ?? "";
   const latestKey = pointsChronological[pointsChronological.length - 1]?.key ?? "";
@@ -60,7 +80,7 @@ export function AggregatedPriceChart({ mode, pointsChronological }: AggregatedPr
 
   const [metric, setMetric] = useState<ChartMetric>("val");
   const [view, setView] = useState<ChartView>("line");
-  const [fuelTypeFilter, setFuelTypeFilter] = useState<string>("all");
+  const [seriesFilter, setSeriesFilter] = useState(defaultSeries?.code ?? "all");
   const [includeIndustrial, setIncludeIndustrial] = useState(false);
   const [preset, setPreset] = useState<string>(isMonthly ? "12m" : "10y");
   const [draftStart, setDraftStart] = useState<string>(defaultStartKey);
@@ -70,10 +90,18 @@ export function AggregatedPriceChart({ mode, pointsChronological }: AggregatedPr
   const [hiddenCodes, setHiddenCodes] = useState<Record<string, boolean>>({});
   const [hoverIdx, setHoverIdx] = useState<number | null>(null);
 
+  const allCodes = useMemo(() => commoditySeries?.map((series) => series.code) ?? ALL_GRADE_CODES, [commoditySeries]);
+  const commoditiesByCode = useMemo(
+    () => new Map(commoditySeries?.map((series) => [series.code, series])),
+    [commoditySeries]
+  );
+  const activeCommodity = commoditiesByCode.get(seriesFilter);
+  const getSeriesVisual = (code: string) => ({ ...getGradeVisual(code), ...commoditiesByCode.get(code) });
+
   const legendCodes = useMemo(() => {
-    if (fuelTypeFilter !== "all") return [fuelTypeFilter];
-    return includeIndustrial ? [...ALL_GRADE_CODES] : [...CORE_RETAIL_CODES];
-  }, [fuelTypeFilter, includeIndustrial]);
+    if (seriesFilter !== "all") return [seriesFilter];
+    return isGlobal || includeIndustrial ? allCodes : CORE_RETAIL_CODES;
+  }, [allCodes, includeIndustrial, isGlobal, seriesFilter]);
 
   const visibleCodes = useMemo(
     () => legendCodes.filter((code) => !hiddenCodes[code]),
@@ -124,7 +152,7 @@ export function AggregatedPriceChart({ mode, pointsChronological }: AggregatedPr
   };
 
   const handleReset = () => {
-    setFuelTypeFilter("all");
+    setSeriesFilter(defaultSeries?.code ?? "all");
     setIncludeIndustrial(false);
     setPreset(isMonthly ? "12m" : "10y");
     setDraftStart(defaultStartKey);
@@ -133,6 +161,14 @@ export function AggregatedPriceChart({ mode, pointsChronological }: AggregatedPr
     setAppliedEnd(latestKey);
     setHiddenCodes({});
     setHoverIdx(null);
+  };
+
+  const handleMetricChange = (nextMetric: ChartMetric) => {
+    if (nextMetric === "val" && defaultSeries && seriesFilter === "all") {
+      setSeriesFilter(defaultSeries.code);
+      setHiddenCodes({});
+    }
+    setMetric(nextMetric);
   };
 
   const toggleSeriesCode = (code: string) => {
@@ -174,9 +210,9 @@ export function AggregatedPriceChart({ mode, pointsChronological }: AggregatedPr
       minV = Math.min(minV, 0);
       maxV = Math.max(maxV, 0);
     }
-    const ticks = buildNiceTicks(minV, maxV, 6);
+    const ticks = buildNiceTicks(minV, maxV, isGlobal && metric === "val" ? 0.01 : 10);
     return { yMin: ticks[0], yMax: ticks[ticks.length - 1], yTicks: ticks };
-  }, [filteredPoints, visibleCodes, metric]);
+  }, [filteredPoints, visibleCodes, metric, isGlobal]);
 
   const xForIndex = (idx: number): number => {
     if (filteredPoints.length <= 1) return padLeft + plotW / 2;
@@ -205,6 +241,7 @@ export function AggregatedPriceChart({ mode, pointsChronological }: AggregatedPr
 
   const activePoint =
     hoverIdx !== null && filteredPoints[hoverIdx] ? filteredPoints[hoverIdx] : null;
+  const activeHasProvisional = visibleCodes.some((code) => (activePoint?.provisionalCounts?.[code] ?? 0) > 0);
 
   const handleSvgPointerMove = (clientX: number, rect: DOMRect) => {
     if (filteredPoints.length === 0) return;
@@ -217,22 +254,31 @@ export function AggregatedPriceChart({ mode, pointsChronological }: AggregatedPr
   };
 
   const handleExportChartData = () => {
-    const suffix = metric === "val" ? "(LKR Avg)" : "(% Change)";
-    const headers = [isMonthly ? "Month" : "Year", ...visibleCodes.map((c) => `${c} ${suffix}`)];
+    const suffix = metric === "val" ? `(${activeCommodity?.unit ?? "LKR"} Avg)` : "(% Change)";
+    const headers = [
+      isMonthly ? "Month" : "Year",
+      ...visibleCodes.flatMap((code) => {
+        const label = commoditiesByCode.get(code)?.shortLabel ?? code;
+        const header = `${label} ${suffix}`;
+        return isGlobal ? [header, `${label} Provisional Observations`] : [header];
+      }),
+    ];
     const csvRows = filteredPoints.map((pt) => {
       const map = metric === "val" ? pt.prices : pt.pctChange;
       return [
         pt.key,
-        ...visibleCodes.map((c) => {
-          const val = map[c];
-          return val === null || val === undefined ? "" : String(val);
+        ...visibleCodes.flatMap((code) => {
+          const value = map[code];
+          if (!isGlobal) return [value == null ? "" : String(value)];
+          const decimals = metric === "val" ? (activeCommodity?.decimals ?? 2) : 2;
+          return [value?.toFixed(decimals) ?? "", String(pt.provisionalCounts?.[code] ?? 0)];
         }),
       ];
     });
     exportTabularCsv(
       headers,
       csvRows,
-      `cpc_${mode}_chart_${metric}_${appliedStart}_to_${appliedEnd}.csv`
+      `${isGlobal ? "global_energy" : "cpc"}_${mode}_chart_${metric}_${appliedStart}_to_${appliedEnd}.csv`
     );
   };
 
@@ -270,7 +316,8 @@ export function AggregatedPriceChart({ mode, pointsChronological }: AggregatedPr
             <button
               type="button"
               data-metric-btn="val"
-              onClick={() => setMetric("val")}
+              aria-pressed={metric === "val"}
+              onClick={() => handleMetricChange("val")}
               className={`inline-flex cursor-pointer items-center gap-1.5 rounded px-2.5 py-1 font-heading text-xs font-bold uppercase tracking-wider whitespace-nowrap transition-all ${
                 metric === "val"
                   ? "bg-slate-900 text-white shadow-xs dark:bg-brand-primary"
@@ -278,12 +325,13 @@ export function AggregatedPriceChart({ mode, pointsChronological }: AggregatedPr
               }`}
             >
               <Banknote className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Rs. Values</span>
+              <span>{isGlobal ? "USD Prices" : "Rs. Values"}</span>
             </button>
             <button
               type="button"
               data-metric-btn="pct"
-              onClick={() => setMetric("pct")}
+              aria-pressed={metric === "pct"}
+              onClick={() => handleMetricChange("pct")}
               className={`inline-flex cursor-pointer items-center gap-1.5 rounded px-2.5 py-1 font-heading text-xs font-bold uppercase tracking-wider whitespace-nowrap transition-all ${
                 metric === "pct"
                   ? "bg-slate-900 text-white shadow-xs dark:bg-brand-primary"
@@ -304,6 +352,7 @@ export function AggregatedPriceChart({ mode, pointsChronological }: AggregatedPr
             <button
               type="button"
               data-view-btn="line"
+              aria-pressed={view === "line"}
               onClick={() => setView("line")}
               className={`inline-flex cursor-pointer items-center gap-1.5 rounded px-2.5 py-1 font-heading text-xs font-bold uppercase tracking-wider whitespace-nowrap transition-all ${
                 view === "line"
@@ -317,6 +366,7 @@ export function AggregatedPriceChart({ mode, pointsChronological }: AggregatedPr
             <button
               type="button"
               data-view-btn="area"
+              aria-pressed={view === "area"}
               onClick={() => setView("area")}
               className={`inline-flex cursor-pointer items-center gap-1.5 rounded px-2.5 py-1 font-heading text-xs font-bold uppercase tracking-wider whitespace-nowrap transition-all ${
                 view === "area"
@@ -348,21 +398,23 @@ export function AggregatedPriceChart({ mode, pointsChronological }: AggregatedPr
             htmlFor={`${uid}-fuel-type`}
             className="block font-heading text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400"
           >
-            Fuel Type
+            {isGlobal ? "Commodity" : "Fuel Type"}
           </label>
           <select
             id={`${uid}-fuel-type`}
-            value={fuelTypeFilter}
+            value={seriesFilter}
             onChange={(e) => {
-              setFuelTypeFilter(e.target.value);
+              setSeriesFilter(e.target.value);
               setHiddenCodes({});
             }}
             className="w-full cursor-pointer rounded-lg border border-gray-300 bg-slate-50 px-3 py-2 font-heading text-xs font-semibold text-slate-800 focus:border-brand-primary focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
           >
-            <option value="all">All fuel types</option>
-            {ALL_GRADE_CODES.map((code) => (
+            {(!isGlobal || metric === "pct") && (
+              <option value="all">{isGlobal ? "All commodities" : "All fuel types"}</option>
+            )}
+            {allCodes.map((code) => (
               <option key={code} value={code}>
-                {code} — {getGradeVisual(code).shortLabel}
+                {commoditiesByCode.get(code)?.shortLabel ?? `${code} — ${getGradeVisual(code).shortLabel}`}
               </option>
             ))}
           </select>
@@ -489,7 +541,7 @@ export function AggregatedPriceChart({ mode, pointsChronological }: AggregatedPr
       <div className="flex flex-wrap items-center justify-between gap-3 border-y border-gray-200/80 py-2.5 dark:border-slate-800">
         <div className="flex flex-wrap items-center gap-2">
           {legendCodes.map((code) => {
-            const vis = getGradeVisual(code);
+            const vis = getSeriesVisual(code);
             const isHidden = Boolean(hiddenCodes[code]);
             return (
               <button
@@ -513,7 +565,12 @@ export function AggregatedPriceChart({ mode, pointsChronological }: AggregatedPr
           })}
         </div>
 
-        {fuelTypeFilter === "all" && (
+        {isGlobal && metric === "val" && commoditySeries && commoditySeries.length > 1 && (
+          <p className="text-xs text-slate-600 dark:text-slate-400">
+            Use % Change to compare commodities with different units.
+          </p>
+        )}
+        {!isGlobal && seriesFilter === "all" && (
           <button
             type="button"
             onClick={() => setIncludeIndustrial((prev) => !prev)}
@@ -547,7 +604,7 @@ export function AggregatedPriceChart({ mode, pointsChronological }: AggregatedPr
               </div>
               <div className="space-y-1 text-xs font-mono">
                 {visibleCodes.map((code) => {
-                  const vis = getGradeVisual(code);
+                  const vis = getSeriesVisual(code);
                   const val =
                     metric === "val" ? activePoint.prices[code] : activePoint.pctChange[code];
                   return (
@@ -563,13 +620,18 @@ export function AggregatedPriceChart({ mode, pointsChronological }: AggregatedPr
                         {val === null || val === undefined
                           ? "—"
                           : metric === "val"
-                          ? `Rs. ${val}`
-                          : `${val > 0 ? "+" : ""}${val}%`}
+                          ? activeCommodity
+                            ? `${val.toFixed(activeCommodity.decimals)} ${activeCommodity.unit}`
+                            : `Rs. ${val}`
+                          : `${val > 0 ? "+" : ""}${isGlobal ? val.toFixed(2) : val}%`}
                       </span>
                     </div>
                   );
                 })}
               </div>
+              {activeHasProvisional && (
+                <p className="mt-2 text-[11px] font-semibold text-amber-300">Includes provisional observations</p>
+              )}
             </div>
           )}
 
@@ -577,7 +639,7 @@ export function AggregatedPriceChart({ mode, pointsChronological }: AggregatedPr
             <svg
               viewBox={`0 0 ${svgWidth} ${svgHeight}`}
               role="img"
-              aria-label={isMonthly ? "Monthly Aggregated Fuel Price Chart" : "Annual Aggregated Fuel Price Chart"}
+              aria-label={`${isMonthly ? "Monthly" : "Annual"} Aggregated ${isGlobal ? "Commodity" : "Fuel"} Price Chart`}
               className="h-[270px] w-full min-w-[600px] select-none sm:h-[330px]"
               onMouseMove={(e) =>
                 handleSvgPointerMove(e.clientX, e.currentTarget.getBoundingClientRect())
@@ -594,7 +656,7 @@ export function AggregatedPriceChart({ mode, pointsChronological }: AggregatedPr
             >
               <defs>
                 {visibleCodes.map((code) => {
-                  const vis = getGradeVisual(code);
+                  const vis = getSeriesVisual(code);
                   const safeCode = code.replace(/[^a-zA-Z0-9]/g, "");
                   return (
                     <linearGradient
@@ -646,7 +708,7 @@ export function AggregatedPriceChart({ mode, pointsChronological }: AggregatedPr
                 transform={`rotate(-90 14 ${padTop + plotH / 2})`}
                 className="fill-slate-400 font-heading text-[10px] font-bold uppercase tracking-widest"
               >
-                {metric === "val" ? "Avg Price (Rs.)" : "% Change"}
+                {metric === "val" ? `Avg Price (${activeCommodity?.unit ?? "Rs."})` : "% Change"}
               </text>
 
               {xTickIndices.map((idx) => {
@@ -684,7 +746,7 @@ export function AggregatedPriceChart({ mode, pointsChronological }: AggregatedPr
               )}
 
               {visibleCodes.map((code) => {
-                const vis = getGradeVisual(code);
+                const vis = getSeriesVisual(code);
                 const safeCode = code.replace(/[^a-zA-Z0-9]/g, "");
                 const segments: { x: number; y: number }[][] = [];
                 let currentSeg: { x: number; y: number }[] = [];

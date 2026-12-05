@@ -9,6 +9,7 @@ import type {
 import { ArchiveSkeleton } from "../components/home/SkeletonGrid";
 import { BenchmarkSpecsSheet } from "../components/oil/BenchmarkSpecsSheet";
 import { CommodityComparisonTable } from "../components/oil/CommodityComparisonTable";
+import { OilAggregatedPriceViews } from "../components/oil/OilAggregatedPriceViews";
 import { OilChartCard } from "../components/oil/OilChartCard";
 import { formatColomboDate, formatColomboTimestamp } from "../utils/formatters";
 
@@ -21,6 +22,8 @@ interface GlobalOilPageProps {
   onRetry: () => void;
   theme: ThemeMode;
 }
+
+const kpiHover = "transition-[border-color,box-shadow,translate] duration-200 hover:border-sky-400 hover:shadow-md motion-safe:hover:-translate-y-0.5 dark:hover:border-sky-500/70 dark:hover:shadow-sky-950/60";
 
 function formatSignedChange(value: number): string {
   return `${value >= 0 ? "+" : ""}${value.toFixed(2)}`;
@@ -125,7 +128,7 @@ export function GlobalOilPage({
       </section>
 
       <section className="space-y-3.5" aria-labelledby="brent-quote">
-        <div className="overflow-hidden rounded-lg border border-gray-200 bg-white shadow-xs md:grid md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] dark:border-slate-800 dark:bg-slate-900">
+        <div className={`overflow-hidden rounded-lg border border-gray-200 bg-white shadow-xs md:grid md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] dark:border-slate-800 dark:bg-slate-900 ${kpiHover}`}>
           <div className="flex flex-col justify-center px-4 py-3.5 sm:px-5">
             <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
               <h2
@@ -185,7 +188,7 @@ export function GlobalOilPage({
           {priceChanges.map(({ label, value, unit, period }) => (
             <div
               key={label}
-              className="min-w-0 rounded-lg border border-gray-200 bg-white p-3 shadow-xs sm:p-4 dark:border-slate-800 dark:bg-slate-900"
+              className={`min-w-0 rounded-lg border border-gray-200 bg-white p-3 shadow-xs sm:p-4 dark:border-slate-800 dark:bg-slate-900 ${kpiHover}`}
             >
               <h3 className="font-heading text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400">
                 {label}
@@ -208,7 +211,7 @@ export function GlobalOilPage({
 
           <div
             title={kpis.trend_outlook.methodology}
-            className="min-w-0 rounded-lg border border-slate-900 bg-slate-900 p-3 text-white shadow-xs sm:p-4 dark:border-slate-700 dark:bg-slate-950"
+            className={`min-w-0 rounded-lg border border-slate-900 bg-slate-900 p-3 text-white shadow-xs sm:p-4 dark:border-slate-700 dark:bg-slate-950 ${kpiHover}`}
           >
             <h3 className="font-heading text-xs font-bold uppercase tracking-wider text-amber-300">
               {kpis.trend_outlook.label}
@@ -237,6 +240,12 @@ export function GlobalOilPage({
 
       {/* Technical Data Sheet & Attribution */}
       <BenchmarkSpecsSheet kpis={kpis} />
+
+      <OilAggregatedPriceViews
+        history={history}
+        commodities={kpis.comparison_table}
+        selectedCommodity={selectedCommodity}
+      />
 
       {/* Global Energy Commodities Comparison Table */}
       <CommodityComparisonTable
