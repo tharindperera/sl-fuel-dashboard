@@ -26,16 +26,21 @@ export function formatIsoToDisplayDate(isoDate: string): string {
   return `${match[3]}-${match[2]}-${match[1]}`;
 }
 
+const colomboDateFormat = new Intl.DateTimeFormat("en-GB", {
+  timeZone: "Asia/Colombo",
+  day: "2-digit",
+  month: "short",
+  year: "numeric",
+});
+
+export function formatColomboDate(isoDate: string): string {
+  const parsed = new Date(isoDate);
+  return Number.isNaN(parsed.getTime()) ? isoDate : colomboDateFormat.format(parsed);
+}
+
 export function formatColomboTimestamp(isoTimestamp: string): string {
   const parsed = new Date(isoTimestamp);
   if (Number.isNaN(parsed.getTime())) return isoTimestamp;
-
-  const datePart = new Intl.DateTimeFormat("en-GB", {
-    timeZone: "Asia/Colombo",
-    day: "2-digit",
-    month: "short",
-    year: "numeric",
-  }).format(parsed);
 
   const timePart = new Intl.DateTimeFormat("en-GB", {
     timeZone: "Asia/Colombo",
@@ -44,7 +49,7 @@ export function formatColomboTimestamp(isoTimestamp: string): string {
     hour12: false,
   }).format(parsed);
 
-  return `${datePart} · ${timePart} SLST`;
+  return `${colomboDateFormat.format(parsed)} · ${timePart} SLST`;
 }
 
 export function parseCsvDateInfo(dateLabel: string): { isoDate: string; year: number } {
