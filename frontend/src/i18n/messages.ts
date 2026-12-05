@@ -346,4 +346,5 @@ export const messages = {
   "Last Pipeline Check": ["අවසන් දත්ත පරීක්ෂාව", "கடைசித் தரவுச் சரிபார்ப்பு"],
   "Data & Open-Source Attributions": ["දත්ත සහ විවෘත මූලාශ්‍ර සඳහා සඳහන් කිරීම්", "தரவு மற்றும் திறந்த மூல ஆதாரக் குறிப்புகள்"],
   "Global energy series:": ["ගෝලීය බලශක්ති දත්ත මූලාශ්‍රය:", "உலகளாவிய எரிசக்தித் தரவு ஆதாரம்:"],
+  "Invalid dashboard data at {field}.": ["{field} හි අවලංගු දත්ත ඇත.", "{field} இல் செல்லாத தரவு உள்ளது."],
 } as const;

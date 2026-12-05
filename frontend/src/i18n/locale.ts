@@ -1,6 +1,7 @@
 import { createContext, useContext } from "react";
 import type { LanguageCode } from "../types/fuel";
 import { createCalendarDateFormatter } from "../utils/formatters";
+import { InvalidDashboardDataError } from "../utils/dataValidation";
 import { messages } from "./messages";
 
 type Message = keyof typeof messages;
@@ -24,6 +25,12 @@ function createLocale(language: LanguageCode, locale: string) {
     locale,
     t,
     label: (value: string) => Object.hasOwn(messages, value) ? t(value as Message) : value,
+    dataError: (error: Error | null, fallback: string) => {
+      if (language === "en" && error?.message) return error.message;
+      return error instanceof InvalidDashboardDataError
+        ? t("Invalid dashboard data at {field}.", { field: error.field })
+        : fallback;
+    },
     month: (key: string) => formatMonth(new Date(`${key}-01T00:00:00Z`)),
     number: (value: number) => numberFormat.format(value),
   };

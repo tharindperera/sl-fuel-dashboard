@@ -101,6 +101,8 @@ export function App() {
             loading={archiveState.loading}
             error={archiveState.error}
             onRetry={archiveState.reload}
+            aggregatesError={archiveState.aggregatesError}
+            onRetryAggregates={archiveState.reloadAggregates}
             strings={strings}
           />
         )}
@@ -131,6 +133,8 @@ export function App() {
             loading={globalOilState.loading}
             error={globalOilState.error}
             onRetry={globalOilState.reload}
+            intradayError={globalOilState.intradayError}
+            onRetryIntraday={globalOilState.reloadIntraday}
             theme={theme}
           />
         )}
@@ -141,7 +145,9 @@ export function App() {
       <AboutPortalModal
         returnFocusTo={aboutTrigger}
         onClose={() => setAboutTrigger(null)}
-        pipelineStatus={pipelineStatus}
+        pipelineStatus={pipelineStatus.data}
+        pipelineError={pipelineStatus.error}
+        onRetryPipeline={pipelineStatus.reload}
       />
     </div>
   );

@@ -15,6 +15,7 @@ import { ArchiveFilters } from "../components/archive/ArchiveFilters";
 import { ArchiveHero } from "../components/archive/ArchiveHero";
 import { ArchiveTable, type SortDirection } from "../components/archive/ArchiveTable";
 import { ArchiveSkeleton } from "../components/home/SkeletonGrid";
+import { OptionalDataIssue } from "../components/layout/OptionalDataIssue";
 
 interface ArchivePageProps {
   meta: ArchiveMetaData | null;
@@ -22,8 +23,10 @@ interface ArchivePageProps {
   monthly: MonthlyAggregatedData | null;
   annual: AnnualAggregatedData | null;
   loading: boolean;
-  error: string | null;
+  error: Error | null;
   onRetry: () => void;
+  aggregatesError: Error | null;
+  onRetryAggregates: () => void;
   strings: UiStrings;
 }
 
@@ -35,9 +38,11 @@ export function ArchivePage({
   loading,
   error,
   onRetry,
+  aggregatesError,
+  onRetryAggregates,
   strings,
 }: ArchivePageProps) {
-  const { t, language } = useLanguage();
+  const { t, dataError } = useLanguage();
   const [dateQuery, setDateQuery] = useState("");
   const [selectedYear, setSelectedYear] = useState("all");
   const [selectedProduct, setSelectedProduct] = useState("all");
@@ -87,8 +92,8 @@ export function ArchivePage({
         <h2 className="mt-3 font-heading text-xl font-bold text-slate-900 dark:text-white">
           {t("Unable to load historical price archive")}
         </h2>
-        <p className="mt-1.5 text-sm text-slate-500 dark:text-slate-400">
-          {(language === "en" && error) || t("Archive dataset is currently unavailable.")}
+        <p className="mt-1.5 break-words text-sm text-slate-500 dark:text-slate-400">
+          {dataError(error, t("Archive dataset is currently unavailable."))}
         </p>
         <button
           type="button"
@@ -222,6 +227,11 @@ export function ArchivePage({
         />
       </section>
 
+      {aggregatesError && (
+        <div className="mt-8 empty:hidden">
+          <OptionalDataIssue error={aggregatesError} onRetry={onRetryAggregates} />
+        </div>
+      )}
       <AggregatedPriceViews monthly={monthly} annual={annual} />
     </div>
   );

@@ -22,7 +22,7 @@ import { ArchiveSkeleton } from "../components/home/SkeletonGrid";
 interface TrendsPageProps {
   data: TrendsKpisData | null;
   loading: boolean;
-  error: string | null;
+  error: Error | null;
   onRetry: () => void;
 }
 
@@ -43,7 +43,7 @@ function getGradeIcon(code: string) {
 }
 
 export function TrendsPage({ data, loading, error, onRetry }: TrendsPageProps) {
-  const { t, label, language } = useLanguage();
+  const { t, label, dataError } = useLanguage();
   const [showAllGrades, setShowAllGrades] = useState(false);
 
   if (loading) {
@@ -57,8 +57,8 @@ export function TrendsPage({ data, loading, error, onRetry }: TrendsPageProps) {
         <h2 className="mt-3 font-heading text-xl font-bold text-slate-900 dark:text-white">
           {t("Unable to load fuel price trends")}
         </h2>
-        <p className="mt-1.5 text-sm text-slate-500 dark:text-slate-400">
-          {(language === "en" && error) || t("Trends KPI data is currently unavailable.")}
+        <p className="mt-1.5 break-words text-sm text-slate-500 dark:text-slate-400">
+          {dataError(error, t("Trends KPI data is currently unavailable."))}
         </p>
         <button
           type="button"

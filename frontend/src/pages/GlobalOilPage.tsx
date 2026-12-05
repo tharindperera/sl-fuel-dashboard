@@ -8,6 +8,7 @@ import type {
   GlobalOilKpisData,
 } from "../types/oil";
 import { ArchiveSkeleton } from "../components/home/SkeletonGrid";
+import { OptionalDataIssue } from "../components/layout/OptionalDataIssue";
 import { BenchmarkSpecsSheet } from "../components/oil/BenchmarkSpecsSheet";
 import { CommodityComparisonTable } from "../components/oil/CommodityComparisonTable";
 import { OilAggregatedPriceViews } from "../components/oil/OilAggregatedPriceViews";
@@ -19,8 +20,10 @@ interface GlobalOilPageProps {
   history: CommodityHistoryData | null;
   intraday: BrentIntradayData | null;
   loading: boolean;
-  error: string | null;
+  error: Error | null;
   onRetry: () => void;
+  intradayError: Error | null;
+  onRetryIntraday: () => void;
   theme: ThemeMode;
 }
 
@@ -37,9 +40,11 @@ export function GlobalOilPage({
   loading,
   error,
   onRetry,
+  intradayError,
+  onRetryIntraday,
   theme,
 }: GlobalOilPageProps) {
-  const { t, label, language, locale } = useLanguage();
+  const { t, label, dataError, locale } = useLanguage();
   const [selectedCommodity, setSelectedCommodity] = useState("brent");
 
   if (loading) {
@@ -53,8 +58,8 @@ export function GlobalOilPage({
         <h2 className="mt-3 font-heading text-xl font-bold text-slate-900 dark:text-white">
           {t("Unable to load Global Crude Oil benchmarks")}
         </h2>
-        <p className="mt-1.5 text-sm text-slate-500 dark:text-slate-400">
-          {(language === "en" && error) || t("Global oil data files are currently unavailable.")}
+        <p className="mt-1.5 break-words text-sm text-slate-500 dark:text-slate-400">
+          {dataError(error, t("Global oil data files are currently unavailable."))}
         </p>
         <button
           type="button"
@@ -238,6 +243,7 @@ export function GlobalOilPage({
         intraday={intraday}
         theme={theme}
       />
+      <OptionalDataIssue error={intradayError} onRetry={onRetryIntraday} />
 
       {/* Technical Data Sheet & Attribution */}
       <BenchmarkSpecsSheet kpis={kpis} />

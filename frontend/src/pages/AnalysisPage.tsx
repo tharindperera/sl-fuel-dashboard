@@ -17,14 +17,14 @@ import { ArchiveSkeleton } from "../components/home/SkeletonGrid";
 interface AnalysisPageProps {
   data: TrendsKpisData | null;
   loading: boolean;
-  error: string | null;
+  error: Error | null;
   onRetry: () => void;
 }
 
 type CategoryFilter = "all" | "White Oil" | "Black Oil";
 
 export function AnalysisPage({ data, loading, error, onRetry }: AnalysisPageProps) {
-  const { t, label, language } = useLanguage();
+  const { t, label, dataError } = useLanguage();
   const [categoryFilter, setCategoryFilter] = useState<CategoryFilter>("all");
   const [hoveredYear, setHoveredYear] = useState<{ year: string; count: number } | null>(null);
 
@@ -100,8 +100,8 @@ export function AnalysisPage({ data, loading, error, onRetry }: AnalysisPageProp
         <h2 className="mt-3 font-heading text-xl font-bold text-slate-900 dark:text-white">
           {t("Unable to load tariff analysis")}
         </h2>
-        <p className="mt-1.5 text-sm text-slate-500 dark:text-slate-400">
-          {(language === "en" && error) || t("Analytics data is currently unavailable.")}
+        <p className="mt-1.5 break-words text-sm text-slate-500 dark:text-slate-400">
+          {dataError(error, t("Analytics data is currently unavailable."))}
         </p>
         <button
           type="button"

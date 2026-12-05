@@ -15,6 +15,7 @@ import type {
   OilHistoryPoint,
 } from "../types/oil";
 import { parseCsvDateInfo, parseHistoricalCell } from "./formatters";
+import { dashboardValidators, InvalidDashboardDataError } from "./dataValidation";
 
 function assetUrl(relativePath: string): string {
   const base = import.meta.env.BASE_URL || "./";
@@ -22,12 +23,23 @@ function assetUrl(relativePath: string): string {
   return `${normalizedBase}${relativePath.replace(/^\/+/, "")}`;
 }
 
-async function fetchJson<T>(relativePath: string): Promise<T> {
+type DashboardFile = keyof typeof dashboardValidators;
+
+async function fetchJson<File extends DashboardFile>(
+  relativePath: File
+): Promise<ReturnType<typeof dashboardValidators[File]>> {
   const response = await fetch(assetUrl(relativePath), { cache: "no-cache" });
   if (!response.ok) {
     throw new Error(`Failed to load ${relativePath} (HTTP ${response.status})`);
   }
-  return (await response.json()) as T;
+  let payload: unknown;
+  try {
+    payload = await response.json();
+  } catch (error) {
+    if (error instanceof SyntaxError) throw new InvalidDashboardDataError(relativePath, "valid JSON");
+    throw error;
+  }
+  return dashboardValidators[relativePath](payload, relativePath) as ReturnType<typeof dashboardValidators[File]>;
 }
 
 /**
@@ -87,15 +99,15 @@ function parseCsvMatrix(csvText: string): string[][] {
 }
 
 export async function fetchCurrentRates(): Promise<CurrentRatesData> {
-  return fetchJson<CurrentRatesData>("data/current_rates.json");
+  return fetchJson("data/current_rates.json");
 }
 
 export async function fetchPipelineStatus(): Promise<PipelineStatusData> {
-  return fetchJson<PipelineStatusData>("data/pipeline_status.json");
+  return fetchJson("data/pipeline_status.json");
 }
 
 export async function fetchTrendsKpis(): Promise<TrendsKpisData> {
-  return fetchJson<TrendsKpisData>("data/trends_kpis.json");
+  return fetchJson("data/trends_kpis.json");
 }
 
 export async function fetchAggregatedArchives(): Promise<{
@@ -103,8 +115,8 @@ export async function fetchAggregatedArchives(): Promise<{
   annual: AnnualAggregatedData;
 }> {
   const [monthly, annual] = await Promise.all([
-    fetchJson<MonthlyAggregatedData>("data/monthly_aggregated.json"),
-    fetchJson<AnnualAggregatedData>("data/annual_aggregated.json"),
+    fetchJson("data/monthly_aggregated.json"),
+    fetchJson("data/annual_aggregated.json"),
   ]);
   return { monthly, annual };
 }
@@ -136,14 +148,22 @@ export async function fetchGlobalOilBundle(): Promise<{
   history: CommodityHistoryData;
 }> {
   const [kpis, history] = await Promise.all([
-    fetchJson<GlobalOilKpisData>("data/global_oil_kpis.json"),
-    fetchJson<CommodityHistoryData>("data/brent_history.json"),
+    fetchJson("data/global_oil_kpis.json"),
+    fetchJson("data/brent_history.json"),
   ]);
+  if (!kpis.comparison_table.some(({ id }) => id === "brent")) {
+    throw new InvalidDashboardDataError("data/global_oil_kpis.json.comparison_table", "a Brent benchmark");
+  }
+  for (const { id } of kpis.comparison_table) {
+    if (!history.series[id]?.length) {
+      throw new InvalidDashboardDataError(`data/brent_history.json.series.${id}`, "at least one daily price");
+    }
+  }
   return { kpis, history };
 }
 
 export function fetchBrentIntraday(): Promise<BrentIntradayData> {
-  return fetchJson<BrentIntradayData>("data/brent_intraday.json");
+  return fetchJson("data/brent_intraday.json");
 }
 
 export function exportOilSeriesToCsv(
@@ -212,7 +232,7 @@ export async function fetchArchiveBundle(): Promise<{
   rows: ArchiveRow[];
 }> {
   const [meta, csvResponse] = await Promise.all([
-    fetchJson<ArchiveMetaData>("data/archive_meta.json"),
+    fetchJson("data/archive_meta.json"),
     fetch(assetUrl("cpc_petroleum_prices_original.csv"), { cache: "no-cache" }),
   ]);
 

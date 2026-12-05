@@ -3,6 +3,7 @@ import { useId, useLayoutEffect, useRef, type KeyboardEvent } from "react";
 import { Clock, Database, ShieldCheck, X } from "lucide-react";
 import type { PipelineStatusData } from "../../types/fuel";
 import { formatColomboTimestamp } from "../../utils/formatters";
+import { OptionalDataIssue } from "./OptionalDataIssue";
 
 interface ModalShellProps {
   returnFocusTo: HTMLButtonElement | null;
@@ -97,10 +98,14 @@ export function AboutPortalModal({
   returnFocusTo,
   onClose,
   pipelineStatus,
+  pipelineError,
+  onRetryPipeline,
 }: {
   returnFocusTo: HTMLButtonElement | null;
   onClose: () => void;
   pipelineStatus: PipelineStatusData | null;
+  pipelineError: Error | null;
+  onRetryPipeline: () => void;
 }) {
   const { t, locale } = useLanguage();
   return (
@@ -148,6 +153,8 @@ export function AboutPortalModal({
             </div>
           )}
         </div>
+
+        <OptionalDataIssue error={pipelineError} onRetry={onRetryPipeline} />
 
         <div className="rounded-lg border border-gray-200 bg-white p-3.5 text-xs text-slate-500 space-y-1.5 dark:border-slate-800 dark:bg-slate-950/60 dark:text-slate-400">
           <p className="font-bold uppercase tracking-wide text-slate-700 dark:text-slate-200">

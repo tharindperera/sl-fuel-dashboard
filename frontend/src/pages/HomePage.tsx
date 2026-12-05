@@ -9,13 +9,13 @@ import { HomeSkeletonGrid } from "../components/home/SkeletonGrid";
 interface HomePageProps {
   data: CurrentRatesData | null;
   loading: boolean;
-  error: string | null;
+  error: Error | null;
   onRetry: () => void;
   strings: UiStrings;
 }
 
 export function HomePage({ data, loading, error, onRetry, strings }: HomePageProps) {
-  const { t, language, locale } = useLanguage();
+  const { t, dataError, locale } = useLanguage();
   if (loading) {
     return <HomeSkeletonGrid />;
   }
@@ -27,8 +27,8 @@ export function HomePage({ data, loading, error, onRetry, strings }: HomePagePro
         <h2 className="mt-3 font-heading text-xl font-bold text-slate-900 dark:text-white">
           {t("Unable to load current fuel rates")}
         </h2>
-        <p className="mt-1.5 text-sm text-slate-500 dark:text-slate-400">
-          {(language === "en" && error) || t("Data file is currently unavailable.")}
+        <p className="mt-1.5 break-words text-sm text-slate-500 dark:text-slate-400">
+          {dataError(error, t("Data file is currently unavailable."))}
         </p>
         <button
           type="button"

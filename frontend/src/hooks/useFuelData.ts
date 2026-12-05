@@ -11,7 +11,7 @@ import {
 
 // App keeps these hooks mounted so data and pending requests survive route changes.
 function usePageData<T>(enabled: boolean, fetchData: () => Promise<T>, fallbackError: string) {
-  const [state, setState] = useState<{ data: T | null; loading: boolean; error: string | null }>({
+  const [state, setState] = useState<{ data: T | null; loading: boolean; error: Error | null }>({
     data: null,
     loading: false,
     error: null,
@@ -27,7 +27,7 @@ function usePageData<T>(enabled: boolean, fetchData: () => Promise<T>, fallbackE
       (error: unknown) => setState((previous) => ({
         ...previous,
         loading: false,
-        error: error instanceof Error ? error.message : fallbackError,
+        error: error instanceof Error ? error : new Error(fallbackError),
       }))
     ).finally(() => {
       pending.current = null;
@@ -51,7 +51,7 @@ export function useCurrentRates(enabled: boolean) {
 }
 
 export function usePipelineStatus(enabled: boolean) {
-  return usePageData(enabled, fetchPipelineStatus, "Unable to load pipeline status.").data;
+  return usePageData(enabled, fetchPipelineStatus, "Unable to load pipeline status.");
 }
 
 export function useArchiveData(enabled: boolean) {
@@ -65,6 +65,8 @@ export function useArchiveData(enabled: boolean) {
     annual: aggregates.data?.annual ?? null,
     loading: archive.loading,
     error: archive.error,
+    aggregatesError: aggregates.error,
+    reloadAggregates: aggregates.reload,
     reload: () => {
       if (!aggregates.data) void aggregates.reload();
       return archive.reload();
@@ -86,6 +88,8 @@ export function useGlobalOilData(enabled: boolean) {
     intraday: intraday.data,
     loading: globalOil.loading,
     error: globalOil.error,
+    intradayError: intraday.error,
+    reloadIntraday: intraday.reload,
     reload: () => {
       if (!intraday.data) void intraday.reload();
       return globalOil.reload();
