@@ -2,7 +2,7 @@ import { ArrowRight } from "lucide-react";
 import type { UiStrings } from "../../i18n/strings";
 
 interface FooterProps {
-  onOpenAbout: () => void;
+  onOpenAbout: (trigger: HTMLButtonElement) => void;
   strings: UiStrings;
 }
 
@@ -26,7 +26,7 @@ export function Footer({ onOpenAbout, strings }: FooterProps) {
           <p className="max-w-md text-sm leading-relaxed text-sky-100">{strings.footer.tagline}</p>
           <button
             type="button"
-            onClick={onOpenAbout}
+            onClick={(event) => onOpenAbout(event.currentTarget)}
             className="inline-flex cursor-pointer items-center gap-1.5 pt-1 text-xs font-bold uppercase tracking-wider text-white transition-colors hover:text-sky-100 focus:outline-none focus-visible:underline"
           >
             <span>{strings.footer.aboutPortal}</span>
@@ -36,7 +36,7 @@ export function Footer({ onOpenAbout, strings }: FooterProps) {
 
         <div className="mt-4 flex flex-col gap-2 text-xs text-sky-100/90 sm:flex-row sm:items-center sm:justify-between">
           <p>{strings.footer.copyright}</p>
-          <p className="text-sky-200/90">Data sourced from Ceylon Petroleum Corporation (CEYPETCO)</p>
+          <p className="text-sky-200/90">{strings.footer.source}</p>
         </div>
       </div>
     </footer>

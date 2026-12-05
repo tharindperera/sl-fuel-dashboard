@@ -1,6 +1,8 @@
+import { useLanguage } from "../../i18n/locale";
 export function HomeSkeletonGrid() {
+  const { t } = useLanguage();
   return (
-    <div aria-busy="true" aria-label="Loading current fuel rates" className="space-y-10">
+    <div aria-busy="true" aria-label={t("Loading current fuel rates")} className="space-y-10">
       <div className="flex flex-col justify-between gap-6 border-b border-gray-200/80 pb-10 md:flex-row md:items-start dark:border-slate-800">
         <div className="space-y-3">
           <div className="h-10 w-72 animate-pulse rounded bg-slate-200 dark:bg-slate-800" />
@@ -28,9 +30,9 @@ export function HomeSkeletonGrid() {
   );
 }
 
-export function ArchiveSkeleton() {
+export function ArchiveSkeleton({ label = "Loading historical archive" }: { label?: string }) {
   return (
-    <div aria-busy="true" aria-label="Loading historical archive" className="space-y-8">
+    <div aria-busy="true" aria-label={label} className="space-y-8">
       <div className="h-52 animate-pulse rounded-lg border border-gray-200 bg-white dark:border-slate-800 dark:bg-slate-900" />
       <div className="h-96 animate-pulse rounded-lg border border-gray-200 bg-white dark:border-slate-800 dark:bg-slate-900" />
     </div>

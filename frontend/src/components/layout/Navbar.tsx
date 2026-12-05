@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useLanguage } from "../../i18n/locale";
+import { useRef, useState } from "react";
 import { ArrowRight, ChevronDown, Menu, Moon, Sun, X } from "lucide-react";
 import type { UiStrings } from "../../i18n/strings";
 import type { LanguageCode, RoutePage } from "../../types/fuel";
@@ -11,7 +12,7 @@ interface NavbarProps {
   onLanguageChange: (lang: LanguageCode) => void;
   theme: ThemeMode;
   onToggleTheme: () => void;
-  onOpenAbout: () => void;
+  onOpenAbout: (trigger: HTMLButtonElement) => void;
   strings: UiStrings;
 }
 
@@ -25,7 +26,9 @@ export function Navbar({
   onOpenAbout,
   strings,
 }: NavbarProps) {
+  const { t } = useLanguage();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const mobileMenuButton = useRef<HTMLButtonElement>(null);
 
   const navItems: { id: RoutePage; label: string }[] = [
     { id: "home", label: strings.nav.home },
@@ -67,7 +70,7 @@ export function Navbar({
         </button>
 
         {/* Center Navigation Links (Desktop) */}
-        <nav aria-label="Primary navigation" className="hidden xl:flex items-center gap-5">
+        <nav aria-label={t("Primary navigation")} className="hidden xl:flex items-center gap-5">
           {navItems.map((item) => {
             const isActive = activePage === item.id;
             return (
@@ -99,14 +102,14 @@ export function Navbar({
           {/* Language Selector */}
           <div className="relative hidden sm:block">
             <select
-              aria-label="Select Language"
+              aria-label={t("Select Language")}
               value={language}
               onChange={(e) => onLanguageChange(e.target.value as LanguageCode)}
               className="appearance-none cursor-pointer rounded border border-gray-300 bg-white pl-3 pr-8 py-1.5 text-xs font-semibold text-slate-700 transition-colors hover:border-gray-400 focus:border-brand-primary focus:outline-none focus:ring-2 focus:ring-brand-primary/20 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:border-slate-600"
             >
-              <option value="en">English</option>
-              <option value="si">සිංහල (Sinhala)</option>
-              <option value="ta">தமிழ் (Tamil)</option>
+              <option value="en" lang="en">English</option>
+              <option value="si" lang="si">සිංහල (Sinhala)</option>
+              <option value="ta" lang="ta">தமிழ் (Tamil)</option>
             </select>
             <ChevronDown
               className="pointer-events-none absolute right-2 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-500 dark:text-slate-400"
@@ -118,8 +121,8 @@ export function Navbar({
           <button
             type="button"
             onClick={onToggleTheme}
-            aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
-            title={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+            aria-label={t(theme === "dark" ? "Switch to light mode" : "Switch to dark mode")}
+            title={t(theme === "dark" ? "Switch to light mode" : "Switch to dark mode")}
             className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded border border-gray-300 bg-white text-slate-600 shadow-xs transition-colors duration-150 hover:border-gray-400 hover:bg-slate-50 hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:border-slate-600 dark:hover:bg-slate-700 dark:hover:text-white"
           >
             {theme === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
@@ -128,7 +131,7 @@ export function Navbar({
           {/* About the Portal CTA */}
           <button
             type="button"
-            onClick={onOpenAbout}
+            onClick={(event) => onOpenAbout(event.currentTarget)}
             className="hidden sm:inline-flex cursor-pointer items-center gap-2 rounded bg-brand-primary px-4 py-2 text-xs font-bold uppercase tracking-wider text-white shadow-sm whitespace-nowrap transition-colors duration-150 hover:bg-brand-primary-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900"
           >
             <span>{strings.nav.aboutPortal}</span>
@@ -137,9 +140,10 @@ export function Navbar({
 
           {/* Mobile Drawer Trigger */}
           <button
+            ref={mobileMenuButton}
             type="button"
             onClick={() => setMobileMenuOpen((prev) => !prev)}
-            aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-label={t(mobileMenuOpen ? "Close navigation menu" : "Open navigation menu")}
             aria-expanded={mobileMenuOpen}
             className="inline-flex xl:hidden h-8 w-8 cursor-pointer items-center justify-center rounded border border-gray-300 bg-white text-slate-700 transition-colors hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
           >
@@ -151,7 +155,7 @@ export function Navbar({
       {/* Mobile Navigation Drawer */}
       {mobileMenuOpen && (
         <div className="border-t border-gray-200 bg-white px-4 py-4 xl:hidden dark:border-slate-800 dark:bg-slate-900">
-          <nav aria-label="Mobile navigation" className="flex flex-col space-y-1">
+          <nav aria-label={t("Mobile navigation")} className="flex flex-col space-y-1">
             {navItems.map((item) => {
               const isActive = activePage === item.id;
               return (
@@ -174,20 +178,20 @@ export function Navbar({
 
           <div className="mt-4 flex items-center justify-between gap-3 border-t border-gray-100 pt-4 dark:border-slate-800">
             <select
-              aria-label="Select Language"
+              aria-label={t("Select Language")}
               value={language}
               onChange={(e) => onLanguageChange(e.target.value as LanguageCode)}
               className="flex-1 rounded border border-gray-300 bg-white px-3 py-2 text-xs font-semibold text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
             >
-              <option value="en">English</option>
-              <option value="si">සිංහල (Sinhala)</option>
-              <option value="ta">தமிழ் (Tamil)</option>
+              <option value="en" lang="en">English</option>
+              <option value="si" lang="si">සිංහල (Sinhala)</option>
+              <option value="ta" lang="ta">தமிழ் (Tamil)</option>
             </select>
             <button
               type="button"
-              onClick={() => {
+              onClick={(event) => {
                 setMobileMenuOpen(false);
-                onOpenAbout();
+                onOpenAbout(mobileMenuButton.current ?? event.currentTarget);
               }}
               className="inline-flex items-center gap-1.5 rounded bg-brand-primary px-4 py-2 text-xs font-bold uppercase tracking-wider text-white whitespace-nowrap hover:bg-brand-primary-hover"
             >

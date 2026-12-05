@@ -1,3 +1,4 @@
+import { useLanguage } from "../i18n/locale";
 import { useMemo, useState } from "react";
 import {
   Activity,
@@ -23,8 +24,9 @@ interface AnalysisPageProps {
 type CategoryFilter = "all" | "White Oil" | "Black Oil";
 
 export function AnalysisPage({ data, loading, error, onRetry }: AnalysisPageProps) {
+  const { t, label, language } = useLanguage();
   const [categoryFilter, setCategoryFilter] = useState<CategoryFilter>("all");
-  const [hoveredYear, setHoveredYear] = useState<string | null>(null);
+  const [hoveredYear, setHoveredYear] = useState<{ year: string; count: number } | null>(null);
 
   const analytics = useMemo(() => {
     if (!data) return null;
@@ -88,7 +90,7 @@ export function AnalysisPage({ data, loading, error, onRetry }: AnalysisPageProp
   }, [data]);
 
   if (loading) {
-    return <ArchiveSkeleton />;
+    return <ArchiveSkeleton label={t("Loading tariff analysis")} />;
   }
 
   if (error || !data || !analytics) {
@@ -96,10 +98,10 @@ export function AnalysisPage({ data, loading, error, onRetry }: AnalysisPageProp
       <div className="rounded-lg border border-red-200 bg-white p-8 text-center shadow-xs dark:border-red-900/60 dark:bg-slate-900">
         <AlertCircle className="mx-auto h-10 w-10 text-red-600 dark:text-red-400" />
         <h2 className="mt-3 font-heading text-xl font-bold text-slate-900 dark:text-white">
-          Unable to load tariff analysis
+          {t("Unable to load tariff analysis")}
         </h2>
         <p className="mt-1.5 text-sm text-slate-500 dark:text-slate-400">
-          {error ?? "Analytics data is currently unavailable."}
+          {(language === "en" && error) || t("Analytics data is currently unavailable.")}
         </p>
         <button
           type="button"
@@ -107,7 +109,7 @@ export function AnalysisPage({ data, loading, error, onRetry }: AnalysisPageProp
           className="mt-5 inline-flex cursor-pointer items-center gap-2 rounded bg-brand-primary px-4 py-2 text-xs font-bold uppercase tracking-wider text-white hover:bg-brand-primary-hover"
         >
           <RefreshCw className="h-3.5 w-3.5" />
-          <span>Retry</span>
+          <span>{t("Retry")}</span>
         </button>
       </div>
     );
@@ -124,25 +126,24 @@ export function AnalysisPage({ data, loading, error, onRetry }: AnalysisPageProp
         <div className="max-w-3xl space-y-2">
           <div className="flex flex-wrap items-center gap-2 font-heading text-xs font-bold uppercase tracking-wider text-brand-primary dark:text-sky-400">
             <span className="inline-block h-2 w-2 rounded-full bg-brand-primary dark:bg-sky-400" />
-            <span>Tariff Intelligence</span>
+            <span>{t("Tariff Intelligence")}</span>
             <span className="text-slate-400">•</span>
             <span className="font-medium text-slate-600 dark:text-slate-400">
-              Comparative Market Analytics
+              {t("Comparative Market Analytics")}
             </span>
           </div>
           <h1 className="font-heading text-3xl sm:text-5xl font-extrabold uppercase leading-none tracking-tight text-slate-900 dark:text-white">
-            Market &amp; Tariff Analysis
+            {t("Market & Tariff Analysis")}
           </h1>
           <p className="text-sm sm:text-base leading-relaxed text-slate-600 dark:text-slate-300">
-            Year-to-date momentum, 12-month volatility ranges, cross-grade price spreads, and
-            historical extremes across all {data.all_grades_count} tracked CEYPETCO fuel grades.
+            {t("Year-to-date momentum, 12-month volatility ranges, cross-grade price spreads, and historical extremes across all {count} tracked CEYPETCO fuel grades.", { count: data.all_grades_count })}
           </p>
         </div>
 
         <div className="flex items-center gap-4 self-start rounded-xl border border-gray-200 bg-white px-5 py-3.5 shadow-xs md:self-end shrink-0 dark:border-slate-800 dark:bg-slate-900">
           <div>
             <p className="font-heading text-[10px] font-bold uppercase tracking-widest text-slate-400 whitespace-nowrap">
-              Latest Revision
+              {t("Latest Revision")}
             </p>
             <p className="tabular-nums mt-0.5 font-mono text-sm font-bold text-slate-900 whitespace-nowrap dark:text-white">
               {data.latest_revision_date}
@@ -151,10 +152,10 @@ export function AnalysisPage({ data, loading, error, onRetry }: AnalysisPageProp
           <div className="h-7 w-px bg-gray-200 dark:bg-slate-800" />
           <div>
             <p className="font-heading text-[10px] font-bold uppercase tracking-widest text-slate-400 whitespace-nowrap">
-              Coverage
+              {t("Coverage")}
             </p>
             <p className="tabular-nums mt-0.5 font-heading text-sm font-bold text-brand-primary whitespace-nowrap dark:text-sky-400">
-              {data.chart_series.length} Revisions
+              {t("{count} Revisions", { count: data.chart_series.length })}
             </p>
           </div>
         </div>
@@ -164,11 +165,11 @@ export function AnalysisPage({ data, loading, error, onRetry }: AnalysisPageProp
       <section className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
         <article className="brand-top-border rounded-xl border border-gray-200 bg-white p-5 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-gray-300 hover:shadow-md dark:border-slate-800 dark:bg-slate-900 dark:hover:border-slate-700">
           <div className="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-            <span>Top YTD Mover</span>
+            <span>{t("Top YTD Mover")}</span>
             <TrendingUp className="h-4 w-4 text-brand-primary dark:text-sky-400" aria-hidden="true" />
           </div>
           <p className="mt-3 font-heading text-lg font-bold text-slate-900 dark:text-white">
-            {analytics.topYtdMover.code} · {analytics.topYtdMover.vis.shortLabel}
+            {analytics.topYtdMover.code} · {label(analytics.topYtdMover.vis.shortLabel)}
           </p>
           <div className="tabular-nums mt-2 flex items-baseline gap-2">
             <span className="font-heading text-2xl font-extrabold text-brand-primary dark:text-sky-400">
@@ -176,40 +177,37 @@ export function AnalysisPage({ data, loading, error, onRetry }: AnalysisPageProp
               {analytics.topYtdMover.stats.ytd_change_pct}%
             </span>
             <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">
-              ({analytics.topYtdMover.stats.ytd_change_lkr > 0 ? "+" : ""}Rs.{" "}
+              ({analytics.topYtdMover.stats.ytd_change_lkr > 0 ? "+" : ""}{t("Rs.")}{" "}
               {analytics.topYtdMover.stats.ytd_change_lkr})
             </span>
           </div>
           <p className="tabular-nums mt-2 text-[11px] text-slate-400 dark:text-slate-500">
-            Since {analytics.topYtdMover.stats.ytd_baseline_date} (Rs.{" "}
-            {analytics.topYtdMover.stats.ytd_baseline_price_lkr})
+            {t("Since {date} (Rs. {price})", {
+              date: analytics.topYtdMover.stats.ytd_baseline_date,
+              price: analytics.topYtdMover.stats.ytd_baseline_price_lkr,
+            })}
           </p>
         </article>
 
         <article className="brand-top-border rounded-xl border border-gray-200 bg-white p-5 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-gray-300 hover:shadow-md dark:border-slate-800 dark:bg-slate-900 dark:hover:border-slate-700">
           <div className="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-            <span>Most Active (12M)</span>
+            <span>{t("Most Active (12M)")}</span>
             <Activity className="h-4 w-4 text-[#0055ff] dark:text-blue-400" aria-hidden="true" />
           </div>
           <p className="mt-3 font-heading text-lg font-bold text-slate-900 dark:text-white">
-            {analytics.mostRevised.code} · {analytics.mostRevised.vis.shortLabel}
+            {analytics.mostRevised.code} · {label(analytics.mostRevised.vis.shortLabel)}
           </p>
-          <div className="tabular-nums mt-2 flex items-baseline gap-2">
-            <span className="font-heading text-2xl font-extrabold text-slate-900 dark:text-white">
-              {analytics.mostRevised.stats.price_changes_last_12_months}
-            </span>
-            <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">
-              price adjustments
-            </span>
-          </div>
+          <p className="tabular-nums mt-2 font-heading text-lg font-bold text-slate-900 dark:text-white">
+            {t("{count} price adjustments", { count: analytics.mostRevised.stats.price_changes_last_12_months })}
+          </p>
           <p className="tabular-nums mt-2 text-[11px] text-slate-400 dark:text-slate-500">
-            Out of {data.summary_stats.revisions_last_12_months} total revisions in last 12 months
+            {t("Out of {count} total revisions in last 12 months", { count: data.summary_stats.revisions_last_12_months })}
           </p>
         </article>
 
         <article className="brand-top-border rounded-xl border border-gray-200 bg-white p-5 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-gray-300 hover:shadow-md dark:border-slate-800 dark:bg-slate-900 dark:hover:border-slate-700">
           <div className="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-            <span>Octane Spread</span>
+            <span>{t("Octane Spread")}</span>
             <Layers className="h-4 w-4 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
           </div>
           <p className="mt-3 font-heading text-lg font-bold text-slate-900 dark:text-white">
@@ -217,7 +215,7 @@ export function AnalysisPage({ data, loading, error, onRetry }: AnalysisPageProp
           </p>
           <div className="tabular-nums mt-2 flex items-baseline gap-2">
             <span className="font-heading text-2xl font-extrabold text-slate-900 dark:text-white">
-              Rs. {analytics.petrolSpread}
+              {t("Rs.")} {analytics.petrolSpread}
             </span>
             <span className="inline-flex items-center gap-0.5 text-xs font-semibold text-slate-500 dark:text-slate-400">
               {analytics.petrolSpreadDelta >= 0 ? (
@@ -226,18 +224,20 @@ export function AnalysisPage({ data, loading, error, onRetry }: AnalysisPageProp
                 <ArrowDownRight className="h-3.5 w-3.5 text-emerald-600" />
               )}
               {analytics.petrolSpreadDelta >= 0 ? "+" : ""}
-              {analytics.petrolSpreadDelta} vs prev
+              {analytics.petrolSpreadDelta} {t("vs prev")}
             </span>
           </div>
           <p className="tabular-nums mt-2 text-[11px] text-slate-400 dark:text-slate-500">
-            Rs. {data.latest_tariffs["LP 95"]?.price_lkr} vs Rs.{" "}
-            {data.latest_tariffs["LP 92"]?.price_lkr}
+            {t("Rs. {first} vs Rs. {second}", {
+              first: data.latest_tariffs["LP 95"]?.price_lkr ?? "—",
+              second: data.latest_tariffs["LP 92"]?.price_lkr ?? "—",
+            })}
           </p>
         </article>
 
         <article className="brand-top-border rounded-xl border border-gray-200 bg-white p-5 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-gray-300 hover:shadow-md dark:border-slate-800 dark:bg-slate-900 dark:hover:border-slate-700">
           <div className="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-            <span>Diesel Spread</span>
+            <span>{t("Diesel Spread")}</span>
             <BarChart3 className="h-4 w-4 text-purple-600 dark:text-purple-400" aria-hidden="true" />
           </div>
           <p className="mt-3 font-heading text-lg font-bold text-slate-900 dark:text-white">
@@ -245,7 +245,7 @@ export function AnalysisPage({ data, loading, error, onRetry }: AnalysisPageProp
           </p>
           <div className="tabular-nums mt-2 flex items-baseline gap-2">
             <span className="font-heading text-2xl font-extrabold text-slate-900 dark:text-white">
-              Rs. {analytics.dieselSpread}
+              {t("Rs.")} {analytics.dieselSpread}
             </span>
             <span className="inline-flex items-center gap-0.5 text-xs font-semibold text-slate-500 dark:text-slate-400">
               {analytics.dieselSpreadDelta >= 0 ? (
@@ -254,12 +254,14 @@ export function AnalysisPage({ data, loading, error, onRetry }: AnalysisPageProp
                 <ArrowDownRight className="h-3.5 w-3.5 text-emerald-600" />
               )}
               {analytics.dieselSpreadDelta >= 0 ? "+" : ""}
-              {analytics.dieselSpreadDelta} vs prev
+              {analytics.dieselSpreadDelta} {t("vs prev")}
             </span>
           </div>
           <p className="tabular-nums mt-2 text-[11px] text-slate-400 dark:text-slate-500">
-            Rs. {data.latest_tariffs["LSD"]?.price_lkr} vs Rs.{" "}
-            {data.latest_tariffs["LAD"]?.price_lkr}
+            {t("Rs. {first} vs Rs. {second}", {
+              first: data.latest_tariffs["LSD"]?.price_lkr ?? "—",
+              second: data.latest_tariffs["LAD"]?.price_lkr ?? "—",
+            })}
           </p>
         </article>
       </section>
@@ -271,18 +273,18 @@ export function AnalysisPage({ data, loading, error, onRetry }: AnalysisPageProp
           <div className="mb-5 flex flex-wrap items-center justify-between gap-2 border-b border-gray-100 pb-3.5 dark:border-slate-800">
             <div>
               <h2 className="font-heading text-lg font-bold uppercase tracking-tight text-slate-900 dark:text-white">
-                12-Month Price Range &amp; Positioning
+                {t("12-Month Price Range & Positioning")}
               </h2>
               <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
-                Current tariff relative to 12-month min, average, and max (Rs. per litre).
+                {t("Current tariff relative to 12-month min, average, and max (Rs. per litre).")}
               </p>
             </div>
             <div className="flex items-center gap-3 text-[11px] font-semibold text-slate-500 dark:text-slate-400">
               <span className="inline-flex items-center gap-1">
-                <span className="h-2.5 w-0.5 bg-slate-500" /> Avg
+                <span className="h-2.5 w-0.5 bg-slate-500" /> {t("Avg")}
               </span>
               <span className="inline-flex items-center gap-1">
-                <span className="h-2.5 w-2.5 rounded-full bg-brand-primary dark:bg-sky-400" /> Current
+                <span className="h-2.5 w-2.5 rounded-full bg-brand-primary dark:bg-sky-400" /> {t("Current")}
               </span>
             </div>
           </div>
@@ -305,15 +307,15 @@ export function AnalysisPage({ data, loading, error, onRetry }: AnalysisPageProp
                         {code}
                       </span>
                       <span className="hidden text-slate-500 sm:inline dark:text-slate-400">
-                        {vis.shortLabel}
+                        {label(vis.shortLabel)}
                       </span>
                     </div>
-                    <div className="tabular-nums flex items-center gap-3 font-mono text-[11px] text-slate-500 dark:text-slate-400">
-                      <span>Min {stats.min_12m_lkr}</span>
-                      <span>Avg {stats.avg_12m_lkr}</span>
-                      <span>Max {stats.max_12m_lkr}</span>
+                    <div className="tabular-nums flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[11px] text-slate-500 dark:text-slate-400">
+                      <span>{t("Min")} {stats.min_12m_lkr}</span>
+                      <span>{t("Avg")} {stats.avg_12m_lkr}</span>
+                      <span>{t("Max")} {stats.max_12m_lkr}</span>
                       <strong className="text-slate-900 dark:text-white">
-                        Now Rs. {tariff.price_lkr}
+                        {t("Now Rs. {price}", { price: tariff.price_lkr })}
                       </strong>
                     </div>
                   </div>
@@ -329,13 +331,13 @@ export function AnalysisPage({ data, loading, error, onRetry }: AnalysisPageProp
                     />
                     {/* 12M Average Marker */}
                     <div
-                      title={`12M Avg: Rs. ${stats.avg_12m_lkr}`}
+                      title={t("12M Avg: Rs. {price}", { price: stats.avg_12m_lkr })}
                       className="absolute -top-1 h-4.5 w-0.5 bg-slate-500 dark:bg-slate-300"
                       style={{ left: `${Math.min(99, Math.max(1, avgPct))}%` }}
                     />
                     {/* Current Price Dot */}
                     <div
-                      title={`Current: Rs. ${tariff.price_lkr}`}
+                      title={t("Current: Rs. {price}", { price: tariff.price_lkr })}
                       className="absolute top-1/2 h-3.5 w-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white shadow-xs dark:border-slate-900"
                       style={{
                         left: `${Math.min(98, Math.max(2, currPct))}%`,
@@ -355,15 +357,15 @@ export function AnalysisPage({ data, loading, error, onRetry }: AnalysisPageProp
             <div className="mb-5 flex items-center justify-between border-b border-gray-100 pb-3.5 dark:border-slate-800">
               <div>
                 <h2 className="font-heading text-lg font-bold uppercase tracking-tight text-slate-900 dark:text-white">
-                  Annual Revision Cadence
+                  {t("Annual Revision Cadence")}
                 </h2>
                 <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
-                  Official CEYPETCO tariff notifications per year (last 14 active years).
+                  {t("Official CEYPETCO tariff notifications per year (last 14 active years).")}
                 </p>
               </div>
               {hoveredYear && (
                 <span className="tabular-nums rounded bg-slate-900 px-2 py-0.5 font-mono text-xs font-bold text-white dark:bg-slate-800">
-                  {hoveredYear}
+                  {t("{year}: {count} revisions", hoveredYear)}
                 </span>
               )}
             </div>
@@ -375,7 +377,7 @@ export function AnalysisPage({ data, loading, error, onRetry }: AnalysisPageProp
                 return (
                   <div
                     key={year}
-                    onMouseEnter={() => setHoveredYear(`${year}: ${count} revisions`)}
+                    onMouseEnter={() => setHoveredYear({ year, count })}
                     onMouseLeave={() => setHoveredYear(null)}
                     className="group flex flex-1 flex-col items-center gap-1.5"
                   >
@@ -402,8 +404,7 @@ export function AnalysisPage({ data, loading, error, onRetry }: AnalysisPageProp
           </div>
 
           <p className="mt-4 border-t border-gray-100 pt-3 text-xs text-slate-500 dark:border-slate-800 dark:text-slate-400">
-            Notice the 2022–2024 shift from infrequent discretionary revisions to Sri Lanka&apos;s
-            monthly formula-based adjustment cadence.
+            {t("Notice the 2022–2024 shift from infrequent discretionary revisions to Sri Lanka's monthly formula-based adjustment cadence.")}
           </p>
         </div>
       </section>
@@ -413,17 +414,16 @@ export function AnalysisPage({ data, loading, error, onRetry }: AnalysisPageProp
         <div className="flex flex-col justify-between gap-4 border-b border-gray-200 bg-slate-50/80 p-5 sm:flex-row sm:items-center dark:border-slate-800 dark:bg-slate-800/40">
           <div>
             <h2 className="font-heading text-xl font-bold tracking-tight text-slate-900 dark:text-white">
-              Comprehensive Grade Performance Matrix
+              {t("Comprehensive Grade Performance Matrix")}
             </h2>
             <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
-              YTD, YoY, 12-month statistics, and all-time historical benchmarks across all fuel
-              grades.
+              {t("YTD, YoY, 12-month statistics, and all-time historical benchmarks across all fuel grades.")}
             </p>
           </div>
 
           <div
             role="group"
-            aria-label="Filter category"
+            aria-label={t("Filter category")}
             className="inline-flex self-start rounded-lg border border-gray-200 bg-white p-1 sm:self-center dark:border-slate-700 dark:bg-slate-900"
           >
             {(["all", "White Oil", "Black Oil"] as CategoryFilter[]).map((cat) => (
@@ -437,7 +437,7 @@ export function AnalysisPage({ data, loading, error, onRetry }: AnalysisPageProp
                     : "text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
                 }`}
               >
-                {cat === "all" ? "All (9)" : cat}
+                {t(cat === "all" ? "All (9)" : cat)}
               </button>
             ))}
           </div>
@@ -448,16 +448,16 @@ export function AnalysisPage({ data, loading, error, onRetry }: AnalysisPageProp
             <thead>
               <tr className="border-b border-slate-800 bg-slate-900 font-heading text-[11px] font-bold uppercase tracking-wider text-slate-200 dark:bg-slate-950">
                 <th className="sticky left-0 z-20 bg-slate-900 py-3.5 px-4 whitespace-nowrap dark:bg-slate-950">
-                  Grade
+                  {t("Grade")}
                 </th>
-                <th className="py-3.5 px-4 text-right whitespace-nowrap">Current (Rs.)</th>
-                <th className="py-3.5 px-4 text-right whitespace-nowrap">Last Changed</th>
-                <th className="py-3.5 px-4 text-right whitespace-nowrap">12M Updates</th>
-                <th className="py-3.5 px-4 text-right whitespace-nowrap">YTD Change</th>
-                <th className="py-3.5 px-4 text-right whitespace-nowrap">YoY Change</th>
-                <th className="py-3.5 px-4 text-right whitespace-nowrap">12M Min / Max</th>
-                <th className="py-3.5 px-4 text-right whitespace-nowrap">All-Time Low</th>
-                <th className="py-3.5 px-4 text-right whitespace-nowrap">All-Time High</th>
+                <th className="py-3.5 px-4 text-right whitespace-nowrap">{t("Current (Rs.)")}</th>
+                <th className="py-3.5 px-4 text-right whitespace-nowrap">{t("Last Changed")}</th>
+                <th className="py-3.5 px-4 text-right whitespace-nowrap">{t("12M Updates")}</th>
+                <th className="py-3.5 px-4 text-right whitespace-nowrap">{t("YTD Change")}</th>
+                <th className="py-3.5 px-4 text-right whitespace-nowrap">{t("YoY Change")}</th>
+                <th className="py-3.5 px-4 text-right whitespace-nowrap">{t("12M Min / Max")}</th>
+                <th className="py-3.5 px-4 text-right whitespace-nowrap">{t("All-Time Low")}</th>
+                <th className="py-3.5 px-4 text-right whitespace-nowrap">{t("All-Time High")}</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-gray-100 dark:divide-slate-800">
@@ -477,7 +477,7 @@ export function AnalysisPage({ data, loading, error, onRetry }: AnalysisPageProp
                           {code}
                         </p>
                         <p className="text-[11px] text-slate-500 dark:text-slate-400">
-                          {tariff.full_name}
+                          {label(tariff.full_name)}
                         </p>
                       </div>
                     </div>
@@ -493,8 +493,8 @@ export function AnalysisPage({ data, loading, error, onRetry }: AnalysisPageProp
                     </p>
                     <p className="text-[11px] text-slate-400">
                       {tariff.days_since_last_change === 0
-                        ? "Latest revision"
-                        : `${tariff.days_since_last_change}d ago`}
+                        ? t("Latest revision")
+                        : t("{count}d ago", { count: tariff.days_since_last_change })}
                     </p>
                   </td>
 
@@ -540,14 +540,14 @@ export function AnalysisPage({ data, loading, error, onRetry }: AnalysisPageProp
 
                   <td className="tabular-nums py-3.5 px-4 text-right whitespace-nowrap">
                     <p className="font-semibold text-slate-900 dark:text-white">
-                      Rs. {atl.price_lkr}
+                      {t("Rs.")} {atl.price_lkr}
                     </p>
                     <p className="font-mono text-[11px] text-slate-400">{atl.date}</p>
                   </td>
 
                   <td className="tabular-nums py-3.5 px-4 text-right whitespace-nowrap">
                     <p className="font-semibold text-brand-primary dark:text-sky-400">
-                      Rs. {ath.price_lkr}
+                      {t("Rs.")} {ath.price_lkr}
                     </p>
                     <p className="font-mono text-[11px] text-slate-400">{ath.latest_date}</p>
                   </td>

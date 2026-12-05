@@ -35,8 +35,15 @@ export interface UiStrings {
     tagline: string;
     aboutPortal: string;
     copyright: string;
+    source: string;
   };
 }
+
+const sourceNotes: Record<LanguageCode, string> = {
+  en: "Retail and industrial fuel tariffs published by the Ceylon Petroleum Corporation (CEYPETCO)",
+  si: "ලංකා ඛනිජ තෙල් නීතිගත සංස්ථාව (CEYPETCO) ප්‍රකාශයට පත් කරන සිල්ලර සහ කාර්මික ඉන්ධන මිල",
+  ta: "இலங்கை பெற்றோலியக் கூட்டுத்தாபனம் (CEYPETCO) வெளியிடும் சில்லறை மற்றும் தொழில்துறை எரிபொருள் விலைகள்",
+};
 
 const EN_STRINGS: UiStrings = {
   nav: {
@@ -51,8 +58,7 @@ const EN_STRINGS: UiStrings = {
   home: {
     title: "Current market rates",
     subtitle: "Current rates for retail and industrial fuel products",
-    sourceNote:
-      "Retail and industrial fuel tariffs published by the Ceylon Petroleum Corporation (CEYPETCO)",
+    sourceNote: sourceNotes.en,
     liveStatusTitle: "Current pricing",
     productCategoryEyebrow: "PRODUCT CATEGORY",
   },
@@ -68,8 +74,7 @@ const EN_STRINGS: UiStrings = {
     sectionEyebrow: "FUEL PRICES ARCHIVE",
     sectionTitle: "Historical fuel prices",
     sectionSubtitle: "Published price figures in Sri Lankan rupees.",
-    sectionSourceNote:
-      "Retail and industrial fuel tariffs published by the Ceylon Petroleum Corporation (CEYPETCO)",
+    sectionSourceNote: sourceNotes.en,
     exportCsv: "EXPORT CSV",
   },
   footer: {
@@ -77,10 +82,10 @@ const EN_STRINGS: UiStrings = {
       "Delivering dependable fuel analytics, market rate tracking, and historical price intelligence.",
     aboutPortal: "ABOUT THE PORTAL",
     copyright: "© 2026 CeylonOctane Analytics. All rights reserved.",
+    source: "Data sourced from Ceylon Petroleum Corporation (CEYPETCO)",
   },
 };
 
-// Structured localization map ready for full Sinhala & Tamil translations in a future pass.
 const DICTIONARY: Record<LanguageCode, UiStrings> = {
   en: EN_STRINGS,
   si: {
@@ -93,11 +98,34 @@ const DICTIONARY: Record<LanguageCode, UiStrings> = {
       analysis: "විශ්ලේෂණය",
       globalOil: "ගෝලීය බොරතෙල් මිල",
       aboutPortal: "පෝටලය ගැන",
+      portalSubtitle: "මිල සහ විශ්ලේෂණ ද්වාරය",
     },
     home: {
-      ...EN_STRINGS.home,
       title: "වත්මන් වෙළඳපොළ මිල ගණන්",
       subtitle: "සිල්ලර සහ කාර්මික ඉන්ධන නිෂ්පාදන සඳහා වත්මන් මිල ගණන්",
+      sourceNote: sourceNotes.si,
+      liveStatusTitle: "වත්මන් මිල",
+      productCategoryEyebrow: "නිෂ්පාදන කාණ්ඩය",
+    },
+    archive: {
+      badge: "මිල ඉතිහාසය",
+      title: "ඓතිහාසික මිල ලේඛනය බලන්න",
+      subtitle: "1990 සිට CeylonOctane Analytics හි පළ කළ ඉන්ධන මිල බලන්න. දිනයක් හෝ ඉන්ධන වර්ගයක් සොයා ගැනීමට පෙරහන් භාවිත කරන්න.",
+      firstRecord: "පළමු වාර්තාව",
+      firstRecordNote: "පැරණිතම ඉන්ධන මිල වාර්තාව",
+      datasetSize: "වාර්තා ගණන",
+      datasetSizeNote: "ඉන්ධන මිල වාර්තා",
+      sectionEyebrow: "ඉන්ධන මිල ලේඛනය",
+      sectionTitle: "ඓතිහාසික ඉන්ධන මිල",
+      sectionSubtitle: "ප්‍රකාශිත මිල ශ්‍රී ලංකා රුපියල්වලින්.",
+      sectionSourceNote: sourceNotes.si,
+      exportCsv: "CSV බාගන්න",
+    },
+    footer: {
+      tagline: "ඉන්ධන මිල නිරීක්ෂණය, විශ්ලේෂණය සහ ඓතිහාසික මිල දත්ත.",
+      aboutPortal: "පෝටලය ගැන",
+      copyright: "© 2026 CeylonOctane Analytics. සියලු හිමිකම් ඇවිරිණි.",
+      source: "දත්ත මූලාශ්‍රය: ලංකා ඛනිජ තෙල් නීතිගත සංස්ථාව (CEYPETCO)",
     },
   },
   ta: {
@@ -110,11 +138,34 @@ const DICTIONARY: Record<LanguageCode, UiStrings> = {
       analysis: "பகுப்பாய்வு",
       globalOil: "உலகளாவிய கச்சா எண்ணெய் விலை",
       aboutPortal: "போர்டல் பற்றி",
+      portalSubtitle: "விலை மற்றும் பகுப்பாய்வுத் தளம்",
     },
     home: {
-      ...EN_STRINGS.home,
       title: "தற்போதைய சந்தை விலைகள்",
       subtitle: "சில்லறை மற்றும் தொழில்துறை எரிபொருள் பொருட்களுக்கான தற்போதைய விலைகள்",
+      sourceNote: sourceNotes.ta,
+      liveStatusTitle: "தற்போதைய விலை",
+      productCategoryEyebrow: "தயாரிப்பு வகை",
+    },
+    archive: {
+      badge: "விலை வரலாறு",
+      title: "வரலாற்று விலைக் காப்பகத்தைப் பாருங்கள்",
+      subtitle: "1990 முதல் CeylonOctane Analytics தளத்தில் வெளியான எரிபொருள் விலைகளைப் பாருங்கள். தேதி அல்லது எரிபொருள் வகையைக் கண்டறிய வடிகட்டிகளைப் பயன்படுத்தவும்.",
+      firstRecord: "முதல் பதிவு",
+      firstRecordNote: "மிகப் பழைய எரிபொருள் விலைப் பதிவு",
+      datasetSize: "பதிவுகளின் எண்ணிக்கை",
+      datasetSizeNote: "எரிபொருள் விலைப் பதிவுகள்",
+      sectionEyebrow: "எரிபொருள் விலைக் காப்பகம்",
+      sectionTitle: "வரலாற்று எரிபொருள் விலைகள்",
+      sectionSubtitle: "இலங்கை ரூபாயில் வெளியிடப்பட்ட விலைகள்.",
+      sectionSourceNote: sourceNotes.ta,
+      exportCsv: "CSV பதிவிறக்கு",
+    },
+    footer: {
+      tagline: "எரிபொருள் விலைக் கண்காணிப்பு, பகுப்பாய்வு மற்றும் வரலாற்று விலைத் தரவு.",
+      aboutPortal: "தளத்தைப் பற்றி",
+      copyright: "© 2026 CeylonOctane Analytics. அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை.",
+      source: "தரவு ஆதாரம்: இலங்கை பெற்றோலியக் கூட்டுத்தாபனம் (CEYPETCO)",
     },
   },
 };

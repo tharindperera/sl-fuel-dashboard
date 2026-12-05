@@ -6,9 +6,11 @@ import {
   useArchiveData,
   useCurrentRates,
   useGlobalOilData,
+  usePipelineStatus,
   useTrendsKpis,
 } from "./hooks/useFuelData";
 import { useTheme } from "./hooks/useTheme";
+import { LanguageContext } from "./i18n/locale";
 import { getStrings } from "./i18n/strings";
 import { AnalysisPage } from "./pages/AnalysisPage";
 import { ArchivePage } from "./pages/ArchivePage";
@@ -36,21 +38,26 @@ function parseHashRoute(): RoutePage {
 export function App() {
   const [activePage, setActivePage] = useState<RoutePage>(parseHashRoute);
   const [language, setLanguage] = useState<LanguageCode>("en");
-  const [aboutOpen, setAboutOpen] = useState(false);
+  const [aboutTrigger, setAboutTrigger] = useState<HTMLButtonElement | null>(null);
 
   const { theme, toggleTheme } = useTheme();
   const strings = getStrings(language);
 
-  const currentRatesState = useCurrentRates();
-  const archiveState = useArchiveData();
-  const trendsState = useTrendsKpis();
-  const globalOilState = useGlobalOilData();
+  const currentRatesState = useCurrentRates(activePage === "home");
+  const pipelineStatus = usePipelineStatus(activePage === "home" || aboutTrigger !== null);
+  const archiveState = useArchiveData(activePage === "archive");
+  const trendsState = useTrendsKpis(activePage === "trends" || activePage === "analysis");
+  const globalOilState = useGlobalOilData(activePage === "global-oil");
 
   useEffect(() => {
     const onHashChange = () => setActivePage(parseHashRoute());
     window.addEventListener("hashchange", onHashChange);
     return () => window.removeEventListener("hashchange", onHashChange);
   }, []);
+
+  useEffect(() => {
+    document.documentElement.lang = language;
+  }, [language]);
 
   const handleNavigate = (page: RoutePage) => {
     setActivePage(page);
@@ -61,7 +68,7 @@ export function App() {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
-  return (
+  const content = (
     <div className="flex min-h-screen flex-col justify-between">
       <Navbar
         activePage={activePage}
@@ -70,7 +77,7 @@ export function App() {
         onLanguageChange={setLanguage}
         theme={theme}
         onToggleTheme={toggleTheme}
-        onOpenAbout={() => setAboutOpen(true)}
+        onOpenAbout={setAboutTrigger}
         strings={strings}
       />
 
@@ -129,14 +136,18 @@ export function App() {
         )}
       </main>
 
-      <Footer onOpenAbout={() => setAboutOpen(true)} strings={strings} />
+      <Footer onOpenAbout={setAboutTrigger} strings={strings} />
 
       <AboutPortalModal
-        open={aboutOpen}
-        onClose={() => setAboutOpen(false)}
-        pipelineStatus={currentRatesState.pipelineStatus}
+        returnFocusTo={aboutTrigger}
+        onClose={() => setAboutTrigger(null)}
+        pipelineStatus={pipelineStatus}
       />
     </div>
+  );
+
+  return (
+    <LanguageContext.Provider value={language}>{content}</LanguageContext.Provider>
   );
 }
 

@@ -10,14 +10,14 @@ export function formatLkr(value: number, decimals = 2): string {
   });
 }
 
-export function formatDeltaRs(delta: number): string {
+export function formatDeltaRs(delta: number, currency = "Rs", unchanged = "No change"): string {
   const abs = Math.abs(delta);
   const formatted = Number.isInteger(abs)
     ? abs.toLocaleString("en-LK")
     : abs.toLocaleString("en-LK", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-  if (delta > 0) return `+Rs ${formatted}`;
-  if (delta < 0) return `-Rs ${formatted}`;
-  return "No change";
+  if (delta > 0) return `+${currency} ${formatted}`;
+  if (delta < 0) return `-${currency} ${formatted}`;
+  return unchanged;
 }
 
 export function formatIsoToDisplayDate(isoDate: string): string {
@@ -26,30 +26,50 @@ export function formatIsoToDisplayDate(isoDate: string): string {
   return `${match[3]}-${match[2]}-${match[1]}`;
 }
 
-const colomboDateFormat = new Intl.DateTimeFormat("en-GB", {
+const colomboDateOptions: Intl.DateTimeFormatOptions = {
   timeZone: "Asia/Colombo",
   day: "2-digit",
   month: "short",
   year: "numeric",
-});
+};
 
-export function formatColomboDate(isoDate: string): string {
-  const parsed = new Date(isoDate);
-  return Number.isNaN(parsed.getTime()) ? isoDate : colomboDateFormat.format(parsed);
+const SINHALA_CALENDAR_MONTHS = [
+  "ජනවාරි", "පෙබරවාරි", "මාර්තු", "අප්‍රේල්", "මැයි", "ජූනි",
+  "ජූලි", "අගෝස්තු", "සැප්තැම්බර්", "ඔක්තෝබර්", "නොවැම්බර්", "දෙසැම්බර්",
+];
+
+export function createCalendarDateFormatter(locale: string, options: Intl.DateTimeFormatOptions) {
+  const formatter = new Intl.DateTimeFormat(locale, options);
+  if (!locale.startsWith("si") || !options.month) return formatter.format;
+
+  const monthNumber = new Intl.DateTimeFormat("en-GB", { month: "numeric", timeZone: options.timeZone });
+  return (date: Date) => {
+    const month = SINHALA_CALENDAR_MONTHS[Number(monthNumber.format(date)) - 1];
+    return formatter.formatToParts(date).map((part) => part.type === "month" ? month : part.value).join("");
+  };
 }
 
-export function formatColomboTimestamp(isoTimestamp: string): string {
+const colomboDateFormat = createCalendarDateFormatter("en-GB", colomboDateOptions);
+
+export function formatColomboDate(isoDate: string, locale = "en-GB"): string {
+  const parsed = new Date(isoDate);
+  if (Number.isNaN(parsed.getTime())) return isoDate;
+  const format = locale === "en-GB" ? colomboDateFormat : createCalendarDateFormatter(locale, colomboDateOptions);
+  return format(parsed);
+}
+
+export function formatColomboTimestamp(isoTimestamp: string, locale = "en-GB"): string {
   const parsed = new Date(isoTimestamp);
   if (Number.isNaN(parsed.getTime())) return isoTimestamp;
 
-  const timePart = new Intl.DateTimeFormat("en-GB", {
+  const timePart = new Intl.DateTimeFormat(locale, {
     timeZone: "Asia/Colombo",
     hour: "2-digit",
     minute: "2-digit",
     hour12: false,
   }).format(parsed);
 
-  return `${colomboDateFormat.format(parsed)} · ${timePart} SLST`;
+  return `${formatColomboDate(isoTimestamp, locale)} · ${timePart} SLST`;
 }
 
 export function parseCsvDateInfo(dateLabel: string): { isoDate: string; year: number } {

@@ -1,7 +1,8 @@
+import { useLanguage } from "../i18n/locale";
 import { AlertCircle, RefreshCw } from "lucide-react";
 import type { UiStrings } from "../i18n/strings";
 import type { CurrentRatesData } from "../types/fuel";
-import { formatColomboTimestamp } from "../utils/formatters";
+import { formatColomboDate, formatColomboTimestamp } from "../utils/formatters";
 import { RateCard } from "../components/home/RateCard";
 import { HomeSkeletonGrid } from "../components/home/SkeletonGrid";
 
@@ -14,6 +15,7 @@ interface HomePageProps {
 }
 
 export function HomePage({ data, loading, error, onRetry, strings }: HomePageProps) {
+  const { t, language, locale } = useLanguage();
   if (loading) {
     return <HomeSkeletonGrid />;
   }
@@ -23,10 +25,10 @@ export function HomePage({ data, loading, error, onRetry, strings }: HomePagePro
       <div className="rounded-lg border border-red-200 bg-white p-8 text-center shadow-xs dark:border-red-900/60 dark:bg-slate-900">
         <AlertCircle className="mx-auto h-10 w-10 text-red-600 dark:text-red-400" />
         <h2 className="mt-3 font-heading text-xl font-bold text-slate-900 dark:text-white">
-          Unable to load current fuel rates
+          {t("Unable to load current fuel rates")}
         </h2>
         <p className="mt-1.5 text-sm text-slate-500 dark:text-slate-400">
-          {error ?? "Data file is currently unavailable."}
+          {(language === "en" && error) || t("Data file is currently unavailable.")}
         </p>
         <button
           type="button"
@@ -34,7 +36,7 @@ export function HomePage({ data, loading, error, onRetry, strings }: HomePagePro
           className="mt-5 inline-flex cursor-pointer items-center gap-2 rounded bg-brand-primary px-4 py-2 text-xs font-bold uppercase tracking-wider text-white hover:bg-brand-primary-hover"
         >
           <RefreshCw className="h-3.5 w-3.5" />
-          <span>Retry</span>
+          <span>{t("Retry")}</span>
         </button>
       </div>
     );
@@ -73,10 +75,10 @@ export function HomePage({ data, loading, error, onRetry, strings }: HomePagePro
               {strings.home.liveStatusTitle}
             </p>
             <p className="mt-0.5 text-[11px] font-medium text-slate-500 dark:text-slate-400">
-              {data.active_period_label}
+              {t("Effective from {date}", { date: formatColomboDate(data.latest_revision_date, locale) })}
             </p>
             <p className="tabular-nums mt-0.5 text-[11px] font-medium text-slate-400 dark:text-slate-500">
-              Synced {formatColomboTimestamp(data.last_checked_sl)}
+              {t("Synced {timestamp}", { timestamp: formatColomboTimestamp(data.last_checked_sl, locale) })}
             </p>
           </div>
         </div>
@@ -96,13 +98,13 @@ export function HomePage({ data, loading, error, onRetry, strings }: HomePagePro
               id="category-white-oil"
               className="font-heading text-2xl font-bold leading-snug text-slate-900 dark:text-white"
             >
-              White Oil
+              {t("White Oil")}
             </h2>
           </div>
         </div>
 
         <div
-          aria-label="White Oil Fuel Rates"
+          aria-label={t("White Oil Fuel Rates")}
           className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3"
         >
           {whiteOil.map((product) => (
@@ -120,19 +122,19 @@ export function HomePage({ data, loading, error, onRetry, strings }: HomePagePro
             </span>
             <div>
               <p className="text-[11px] font-bold uppercase tracking-wider text-brand-primary dark:text-sky-400">
-                INDUSTRIAL &amp; MARINE FUEL
+                {t("INDUSTRIAL & MARINE FUEL")}
               </p>
               <h2
                 id="category-black-oil"
                 className="font-heading text-2xl font-bold leading-snug text-slate-900 dark:text-white"
               >
-                Black Oil
+                {t("Black Oil")}
               </h2>
             </div>
           </div>
 
           <div
-            aria-label="Black Oil Fuel Rates"
+            aria-label={t("Black Oil Fuel Rates")}
             className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3"
           >
             {blackOil.map((product) => (

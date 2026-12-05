@@ -1,3 +1,4 @@
+import { useLanguage } from "../../i18n/locale";
 import { useId, useMemo, useState } from "react";
 import { CalendarRange, ChevronDown, Download, Info, Layers, LineChart } from "lucide-react";
 import type { CommodityComparisonRow, CommodityHistoryData } from "../../types/oil";
@@ -29,6 +30,7 @@ function OilAggregatePanel({
   commodities,
   selectedCommodity,
 }: OilAggregatedPriceViewsProps & { mode: OilAggregateMode }) {
+  const { t, label, language, month } = useLanguage();
   const id = useId();
   const [open, setOpen] = useState(false);
   const [showChart, setShowChart] = useState(false);
@@ -37,7 +39,7 @@ function OilAggregatePanel({
   const [showAllColumns, setShowAllColumns] = useState(false);
   const [page, setPage] = useState(1);
   const monthly = mode === "monthly";
-  const title = monthly ? "Monthly Price Aggregator" : "Annual Price Aggregator";
+  const title = t(monthly ? "Monthly Price Aggregator" : "Annual Price Aggregator");
   const periodLabel = monthly ? "Month" : "Year";
   const changeLabel = monthly ? "MoM" : "YoY";
   const Icon = monthly ? CalendarRange : Layers;
@@ -134,12 +136,12 @@ function OilAggregatePanel({
                 {title}
               </span>
               <span className="mt-0.5 block text-xs text-slate-600 sm:text-sm dark:text-slate-400">
-                {monthly ? "Average daily prices by month" : "Average daily prices by calendar year"}
+                {t(monthly ? "Average daily prices by month" : "Average daily prices by calendar year")}
               </span>
             </span>
           </span>
           <span aria-hidden="true" className="inline-flex shrink-0 items-center gap-1.5 rounded border border-gray-200 bg-slate-50 px-2.5 py-1.5 font-heading text-xs font-bold uppercase tracking-wider text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">
-            <span className="hidden sm:inline">{open ? "Collapse" : "Expand"}</span>
+            <span className="hidden sm:inline">{t(open ? "Collapse" : "Expand")}</span>
             <ChevronDown className={`size-4 motion-safe:transition-transform ${open ? "rotate-180" : ""}`} />
           </span>
         </button>
@@ -151,14 +153,14 @@ function OilAggregatePanel({
             <p className="flex items-start gap-2 rounded-lg border border-sky-100 bg-sky-50 p-3 text-xs leading-relaxed text-slate-700 dark:border-sky-900/60 dark:bg-sky-950/30 dark:text-slate-300">
               <Info className="mt-0.5 size-4 shrink-0 text-brand-primary dark:text-sky-400" aria-hidden="true" />
               <span>
-                Averages use available daily prices and can include provisional quotes.
-                {" "}{monthly ? "MTD means month to date." : "YTD means year to date."}
+                {t("Averages use available daily prices and can include provisional quotes.")}
+                {" "}{t(monthly ? "MTD means month to date." : "YTD means year to date.")}
               </span>
             </p>
 
             <div className="flex flex-wrap items-center gap-2.5">
               <select
-                aria-label={monthly ? "Filter monthly year" : "Filter annual range"}
+                aria-label={t(monthly ? "Filter monthly year" : "Filter annual range")}
                 value={range}
                 onChange={(event) => {
                   setRange(event.target.value);
@@ -166,12 +168,12 @@ function OilAggregatePanel({
                 }}
                 className={controlClass}
               >
-                <option value="all">All years</option>
-                {!monthly && <><option value="10y">Last 10 years</option><option value="5y">Last 5 years</option></>}
+                <option value="all">{t("All years")}</option>
+                {!monthly && <><option value="10y">{t("Last 10 years")}</option><option value="5y">{t("Last 5 years")}</option></>}
                 {years.map((year) => <option key={year} value={year}>{year}</option>)}
               </select>
               <select
-                aria-label={`Filter ${mode} commodity`}
+                aria-label={t(monthly ? "Filter monthly commodity" : "Filter annual commodity")}
                 value={commodityFilter}
                 onChange={(event) => {
                   setCommodityFilter(event.target.value);
@@ -180,8 +182,8 @@ function OilAggregatePanel({
                 }}
                 className={`${controlClass} max-w-full`}
               >
-                <option value="all">All commodities</option>
-                {commodities.map(({ id, name }) => <option key={id} value={id}>{name}</option>)}
+                <option value="all">{t("All commodities")}</option>
+                {commodities.map(({ id, name }) => <option key={id} value={id}>{label(name)}</option>)}
               </select>
               {commodityFilter !== "all" && (
                 <button
@@ -192,13 +194,13 @@ function OilAggregatePanel({
                     setPage(1);
                   }}
                 >
-                  {showAllColumns ? "Focus selected" : "Show all columns"}
+                  {t(showAllColumns ? "Focus selected" : "Show all columns")}
                 </button>
               )}
               <div className="flex flex-wrap gap-2 sm:ml-auto">
                 <button type="button" className={buttonClass} onClick={exportTable} disabled={!filteredPeriods.length}>
                   <Download className="size-4" aria-hidden="true" />
-                  Export CSV
+                  {t("Export CSV")}
                 </button>
                 <button
                   type="button"
@@ -209,7 +211,7 @@ function OilAggregatePanel({
                   disabled={!periods.length}
                 >
                   <LineChart className="size-4" aria-hidden="true" />
-                  {showChart ? "Hide Price Chart" : "Show Price Chart"}
+                  {t(showChart ? "Hide Price Chart" : "Show Price Chart")}
                 </button>
               </div>
             </div>
@@ -219,17 +221,17 @@ function OilAggregatePanel({
                 <div
                   tabIndex={0}
                   role="region"
-                  aria-label={`${title} table`}
+                  aria-label={t("{title} table", { title })}
                   className="overflow-x-auto rounded-lg border border-gray-200 focus-visible:outline-2 focus-visible:outline-brand-primary dark:border-slate-800"
                 >
                   <table className="w-full min-w-max border-collapse text-left text-xs sm:text-sm">
-                    <caption className="sr-only">{monthly ? "Monthly" : "Annual"} average prices</caption>
+                    <caption className="sr-only">{t(monthly ? "Monthly average prices" : "Annual average prices")}</caption>
                     <thead className="bg-slate-50 font-heading text-slate-700 dark:bg-slate-800 dark:text-slate-200">
                       <tr>
-                        <th scope="col" className="px-4 py-3">{periodLabel}</th>
+                        <th scope="col" className="px-4 py-3">{t(periodLabel)}</th>
                         {visibleCommodities.map(({ id, name, unit }) => (
                           <th key={id} scope="col" className="px-4 py-3 text-right">
-                            {name}
+                            {label(name)}
                             <span className="block text-[11px] font-normal text-slate-600 dark:text-slate-400">{unit}</span>
                           </th>
                         ))}
@@ -239,8 +241,8 @@ function OilAggregatePanel({
                       {pageRows.map((period) => (
                         <tr key={period.key} className="hover:bg-slate-50 dark:hover:bg-slate-800/50">
                           <th scope="row" className="whitespace-nowrap px-4 py-3 font-semibold text-slate-900 dark:text-white">
-                            {period.label}
-                            {period.isInProgress && <span className="ml-2 text-xs font-normal text-brand-primary dark:text-sky-400">{monthly ? "MTD" : "YTD"}</span>}
+                            {monthly && language !== "en" ? month(period.key) : period.label}
+                            {period.isInProgress && <span className="ml-2 text-xs font-normal text-brand-primary dark:text-sky-400">{t(monthly ? "MTD" : "YTD")}</span>}
                           </th>
                           {visibleCommodities.map(({ id, decimals }) => (
                             <td
@@ -257,17 +259,21 @@ function OilAggregatePanel({
                 </div>
                 <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600 dark:text-slate-400">
                   <span aria-live="polite">
-                    {start + 1}–{start + pageRows.length} of {filteredPeriods.length} {monthly ? "months" : "years"}
+                    {t(monthly ? "{from}–{to} of {total} months" : "{from}–{to} of {total} years", {
+                      from: start + 1,
+                      to: start + pageRows.length,
+                      total: filteredPeriods.length,
+                    })}
                   </span>
                   <div className="flex gap-2">
-                    <button type="button" className={buttonClass} disabled={currentPage <= 1} onClick={() => setPage(currentPage - 1)}>Previous</button>
-                    <button type="button" className={buttonClass} disabled={currentPage >= totalPages} onClick={() => setPage(currentPage + 1)}>Next</button>
+                    <button type="button" className={buttonClass} disabled={currentPage <= 1} onClick={() => setPage(currentPage - 1)}>{t("Previous")}</button>
+                    <button type="button" className={buttonClass} disabled={currentPage >= totalPages} onClick={() => setPage(currentPage + 1)}>{t("Next")}</button>
                   </div>
                 </div>
               </>
             ) : (
               <p className="rounded-lg border border-dashed border-gray-300 p-6 text-center text-sm text-slate-600 dark:border-slate-700 dark:text-slate-400">
-                No price observations are available for this period.
+                {t("No price observations are available for this period.")}
               </p>
             )}
 
@@ -289,11 +295,12 @@ function OilAggregatePanel({
 }
 
 export function OilAggregatedPriceViews(props: OilAggregatedPriceViewsProps) {
+  const { t } = useLanguage();
   return (
     <section aria-labelledby="oil-aggregated-views-heading" className="space-y-4">
       <h2 id="oil-aggregated-views-heading" className="flex items-center gap-2.5 px-1 font-heading text-sm font-bold uppercase tracking-widest text-slate-600 dark:text-slate-400">
         <span className="size-2.5 rounded-sm bg-brand-primary dark:bg-sky-400" aria-hidden="true" />
-        Aggregated Price Views
+        {t("Aggregated Price Views")}
       </h2>
       <OilAggregatePanel {...props} mode="monthly" />
       <OilAggregatePanel {...props} mode="annual" />

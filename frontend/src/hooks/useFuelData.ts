@@ -1,143 +1,94 @@
-import { useCallback, useEffect, useState } from "react";
-import type {
-  AnnualAggregatedData,
-  ArchiveMetaData,
-  ArchiveRow,
-  CurrentRatesData,
-  MonthlyAggregatedData,
-  PipelineStatusData,
-  TrendsKpisData,
-} from "../types/fuel";
-import type {
-  BrentIntradayData,
-  CommodityHistoryData,
-  GlobalOilKpisData,
-} from "../types/oil";
+import { useCallback, useEffect, useRef, useState } from "react";
 import {
   fetchAggregatedArchives,
   fetchArchiveBundle,
+  fetchBrentIntraday,
   fetchCurrentRates,
   fetchGlobalOilBundle,
   fetchPipelineStatus,
   fetchTrendsKpis,
 } from "../utils/dataLoader";
 
-export function useCurrentRates() {
-  const [data, setData] = useState<CurrentRatesData | null>(null);
-  const [pipelineStatus, setPipelineStatus] = useState<PipelineStatusData | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+// App keeps these hooks mounted so data and pending requests survive route changes.
+function usePageData<T>(enabled: boolean, fetchData: () => Promise<T>, fallbackError: string) {
+  const [state, setState] = useState<{ data: T | null; loading: boolean; error: string | null }>({
+    data: null,
+    loading: false,
+    error: null,
+  });
+  const pending = useRef<Promise<void> | null>(null);
 
-  const load = useCallback(async () => {
-    setLoading(true);
-    setError(null);
-    try {
-      const [rates, status] = await Promise.all([
-        fetchCurrentRates(),
-        fetchPipelineStatus().catch(() => null),
-      ]);
-      setData(rates);
-      setPipelineStatus(status);
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "Unable to load current fuel rates.");
-    } finally {
-      setLoading(false);
-    }
-  }, []);
+  const reload = useCallback(() => {
+    if (pending.current) return pending.current;
+
+    setState((previous) => ({ ...previous, loading: true, error: null }));
+    pending.current = fetchData().then(
+      (data) => setState({ data, loading: false, error: null }),
+      (error: unknown) => setState((previous) => ({
+        ...previous,
+        loading: false,
+        error: error instanceof Error ? error.message : fallbackError,
+      }))
+    ).finally(() => {
+      pending.current = null;
+    });
+    return pending.current;
+  }, [fetchData, fallbackError]);
 
   useEffect(() => {
-    void load();
-  }, [load]);
+    if (enabled && state.data === null) void reload();
+  }, [enabled, reload, state.data]);
 
-  return { data, pipelineStatus, loading, error, reload: load };
+  return {
+    ...state,
+    loading: state.loading || (enabled && state.data === null && state.error === null),
+    reload,
+  };
 }
 
-export function useArchiveData() {
-  const [meta, setMeta] = useState<ArchiveMetaData | null>(null);
-  const [rows, setRows] = useState<ArchiveRow[]>([]);
-  const [monthly, setMonthly] = useState<MonthlyAggregatedData | null>(null);
-  const [annual, setAnnual] = useState<AnnualAggregatedData | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
-
-  const load = useCallback(async () => {
-    setLoading(true);
-    setError(null);
-    try {
-      const [bundle, aggregated] = await Promise.all([
-        fetchArchiveBundle(),
-        fetchAggregatedArchives().catch(() => null),
-      ]);
-      setMeta(bundle.meta);
-      setRows(bundle.rows);
-      if (aggregated) {
-        setMonthly(aggregated.monthly);
-        setAnnual(aggregated.annual);
-      }
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "Unable to load historical price archive.");
-    } finally {
-      setLoading(false);
-    }
-  }, []);
-
-  useEffect(() => {
-    void load();
-  }, [load]);
-
-  return { meta, rows, monthly, annual, loading, error, reload: load };
+export function useCurrentRates(enabled: boolean) {
+  return usePageData(enabled, fetchCurrentRates, "Unable to load current fuel rates.");
 }
 
-export function useTrendsKpis() {
-  const [data, setData] = useState<TrendsKpisData | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
-
-  const load = useCallback(async () => {
-    setLoading(true);
-    setError(null);
-    try {
-      const kpis = await fetchTrendsKpis();
-      setData(kpis);
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "Unable to load trends & KPI analytics.");
-    } finally {
-      setLoading(false);
-    }
-  }, []);
-
-  useEffect(() => {
-    void load();
-  }, [load]);
-
-  return { data, loading, error, reload: load };
+export function usePipelineStatus(enabled: boolean) {
+  return usePageData(enabled, fetchPipelineStatus, "Unable to load pipeline status.").data;
 }
 
-export function useGlobalOilData() {
-  const [kpis, setKpis] = useState<GlobalOilKpisData | null>(null);
-  const [history, setHistory] = useState<CommodityHistoryData | null>(null);
-  const [intraday, setIntraday] = useState<BrentIntradayData | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+export function useArchiveData(enabled: boolean) {
+  const archive = usePageData(enabled, fetchArchiveBundle, "Unable to load historical price archive.");
+  const aggregates = usePageData(enabled, fetchAggregatedArchives, "Unable to load aggregated prices.");
 
-  const load = useCallback(async () => {
-    setLoading(true);
-    setError(null);
-    try {
-      const bundle = await fetchGlobalOilBundle();
-      setKpis(bundle.kpis);
-      setHistory(bundle.history);
-      setIntraday(bundle.intraday);
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "Unable to load global crude oil benchmarks.");
-    } finally {
-      setLoading(false);
-    }
-  }, []);
+  return {
+    meta: archive.data?.meta ?? null,
+    rows: archive.data?.rows ?? [],
+    monthly: aggregates.data?.monthly ?? null,
+    annual: aggregates.data?.annual ?? null,
+    loading: archive.loading,
+    error: archive.error,
+    reload: () => {
+      if (!aggregates.data) void aggregates.reload();
+      return archive.reload();
+    },
+  };
+}
 
-  useEffect(() => {
-    void load();
-  }, [load]);
+export function useTrendsKpis(enabled: boolean) {
+  return usePageData(enabled, fetchTrendsKpis, "Unable to load trends & KPI analytics.");
+}
 
-  return { kpis, history, intraday, loading, error, reload: load };
+export function useGlobalOilData(enabled: boolean) {
+  const globalOil = usePageData(enabled, fetchGlobalOilBundle, "Unable to load global crude oil benchmarks.");
+  const intraday = usePageData(enabled, fetchBrentIntraday, "Unable to load intraday oil prices.");
+
+  return {
+    kpis: globalOil.data?.kpis ?? null,
+    history: globalOil.data?.history ?? null,
+    intraday: intraday.data,
+    loading: globalOil.loading,
+    error: globalOil.error,
+    reload: () => {
+      if (!intraday.data) void intraday.reload();
+      return globalOil.reload();
+    },
+  };
 }

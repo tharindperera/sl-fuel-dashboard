@@ -1,3 +1,4 @@
+import { useLanguage } from "../../i18n/locale";
 import { useMemo, useState } from "react";
 import {
   CalendarRange,
@@ -17,6 +18,7 @@ interface AggregatedPriceViewsProps {
 }
 
 export function AggregatedPriceViews({ monthly, annual }: AggregatedPriceViewsProps) {
+  const { t, label, month, language } = useLanguage();
   // Both aggregators and both Price Chart blocks MUST start collapsed by default.
   const [monthlyOpen, setMonthlyOpen] = useState(false);
   const [annualOpen, setAnnualOpen] = useState(false);
@@ -167,7 +169,7 @@ export function AggregatedPriceViews({ monthly, annual }: AggregatedPriceViewsPr
           id="aggregated-views-heading"
           className="font-heading text-sm font-bold uppercase tracking-widest text-slate-600 dark:text-slate-400"
         >
-          Aggregated Price Views
+          {t("Aggregated Price Views")}
         </h2>
       </div>
 
@@ -187,16 +189,16 @@ export function AggregatedPriceViews({ monthly, annual }: AggregatedPriceViewsPr
               </div>
               <div>
                 <h3 className="font-heading text-lg sm:text-xl font-bold tracking-tight text-slate-900 dark:text-white">
-                  Monthly Price Aggregator
+                  {t("Monthly Price Aggregator")}
                 </h3>
                 <p className="mt-0.5 text-xs sm:text-sm text-slate-500 dark:text-slate-400">
-                  Time-weighted monthly averages with end-of-month rollover logic
+                  {t("Time-weighted monthly averages with end-of-month rollover logic")}
                 </p>
               </div>
             </div>
 
             <span className="inline-flex shrink-0 items-center gap-1.5 rounded border border-gray-200 bg-slate-50 px-3 py-1.5 font-heading text-xs font-bold uppercase tracking-wider text-slate-700 whitespace-nowrap dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">
-              <span>{monthlyOpen ? "Collapse" : "Expand"}</span>
+              <span>{t(monthlyOpen ? "Collapse" : "Expand")}</span>
               <ChevronDown
                 className={`h-4 w-4 transition-transform duration-200 ${
                   monthlyOpen ? "rotate-180" : ""
@@ -213,16 +215,12 @@ export function AggregatedPriceViews({ monthly, annual }: AggregatedPriceViewsPr
             >
               {/* Methodology Info Pill */}
               <div
-                title="Revisions in the final 2 days of a month roll to the 1st of the next month. Multi-revision months are weighted by days held, and zero-revision months carry forward."
                 className="mb-5 flex items-start gap-2.5 rounded-lg border border-blue-100 bg-blue-50/70 px-4 py-3 text-xs leading-relaxed text-slate-700 dark:border-blue-900/50 dark:bg-blue-950/25 dark:text-slate-300"
               >
                 <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#0055ff] dark:text-blue-400" />
                 <span>
-                  <strong>Methodology:</strong> End-of-month revisions (final 2 days, e.g.{" "}
-                  <code className="font-mono">31.05.2026</code>,{" "}
-                  <code className="font-mono">30.06.2026</code>) roll forward to the 1st of the next
-                  month; months with multiple active tariffs are time-weighted by days held;
-                  unchanged months carry forward continuously.
+                  <strong>{t("Methodology:")}</strong>{" "}
+                  {t("Revisions in the final 2 days of a month apply from the first day of the following month. Monthly averages are weighted by the number of days each price was in effect. The previous price carries forward in months without a revision.")}
                 </span>
               </div>
 
@@ -230,7 +228,7 @@ export function AggregatedPriceViews({ monthly, annual }: AggregatedPriceViewsPr
               <div className="mb-5 flex flex-col justify-between gap-4 rounded-lg border border-gray-200 bg-slate-50/80 p-4 lg:flex-row lg:items-center dark:border-slate-800 dark:bg-slate-800/40">
                 <div className="flex flex-wrap items-center gap-3">
                   <select
-                    aria-label="Filter monthly year"
+                    aria-label={t("Filter monthly year")}
                     value={monthlyYearFilter}
                     onChange={(e) => {
                       setMonthlyYearFilter(e.target.value);
@@ -238,7 +236,7 @@ export function AggregatedPriceViews({ monthly, annual }: AggregatedPriceViewsPr
                     }}
                     className="tabular-nums cursor-pointer rounded border border-gray-300 bg-white px-3 py-2 text-xs font-semibold text-slate-800 focus:border-brand-primary focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
                   >
-                    <option value="all">All years</option>
+                    <option value="all">{t("All years")}</option>
                     {monthly.available_years.map((yr) => (
                       <option key={yr} value={String(yr)}>
                         {yr}
@@ -247,7 +245,7 @@ export function AggregatedPriceViews({ monthly, annual }: AggregatedPriceViewsPr
                   </select>
 
                   <select
-                    aria-label="Filter monthly product"
+                    aria-label={t("Filter monthly product")}
                     value={monthlyProductFilter}
                     onChange={(e) => {
                       setMonthlyProductFilter(e.target.value);
@@ -255,10 +253,10 @@ export function AggregatedPriceViews({ monthly, annual }: AggregatedPriceViewsPr
                     }}
                     className="cursor-pointer rounded border border-gray-300 bg-white px-3 py-2 text-xs font-semibold text-slate-800 focus:border-brand-primary focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
                   >
-                    <option value="all">All products</option>
+                    <option value="all">{t("All products")}</option>
                     {monthly.products.map((p) => (
                       <option key={p.code} value={p.code}>
-                        {p.code} — {p.full_name}
+                        {p.code} — {label(p.full_name)}
                       </option>
                     ))}
                   </select>
@@ -269,7 +267,7 @@ export function AggregatedPriceViews({ monthly, annual }: AggregatedPriceViewsPr
                       onClick={() => setMonthlyShowAllCols((prev) => !prev)}
                       className="cursor-pointer rounded border border-gray-300 bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
                     >
-                      {monthlyShowAllCols ? "Focus selected" : "Show all columns"}
+                      {t(monthlyShowAllCols ? "Focus selected" : "Show all columns")}
                     </button>
                   )}
                 </div>
@@ -281,8 +279,7 @@ export function AggregatedPriceViews({ monthly, annual }: AggregatedPriceViewsPr
                   >
                     <span className="h-2 w-2 rounded-full bg-emerald-500" />
                     <span>
-                      {filteredMonths.length}{" "}
-                      {filteredMonths.length === 1 ? "month" : "months"}
+                      {t(filteredMonths.length === 1 ? "{count} month" : "{count} months", { count: filteredMonths.length })}
                     </span>
                   </span>
 
@@ -296,7 +293,7 @@ export function AggregatedPriceViews({ monthly, annual }: AggregatedPriceViewsPr
                       className="h-3.5 w-3.5 text-brand-primary dark:text-sky-400"
                       aria-hidden="true"
                     />
-                    <span>Export CSV</span>
+                    <span>{t("Export CSV")}</span>
                   </button>
 
                   <button
@@ -310,7 +307,7 @@ export function AggregatedPriceViews({ monthly, annual }: AggregatedPriceViewsPr
                     }`}
                   >
                     <LineChart className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span>{monthlyChartOpen ? "Hide Price Chart" : "Show Price Chart"}</span>
+                    <span>{t(monthlyChartOpen ? "Hide Price Chart" : "Show Price Chart")}</span>
                   </button>
                 </div>
               </div>
@@ -322,12 +319,12 @@ export function AggregatedPriceViews({ monthly, annual }: AggregatedPriceViewsPr
                     <thead>
                       <tr className="border-b border-slate-800 bg-slate-900 font-heading text-xs font-bold uppercase tracking-wider text-slate-200 dark:bg-slate-950">
                         <th className="sticky left-0 z-20 bg-slate-900 py-3 px-4 whitespace-nowrap dark:bg-slate-950">
-                          Month
+                          {t("Month")}
                         </th>
                         {monthlyVisibleProducts.map((p) => (
                           <th
                             key={p.code}
-                            title={p.full_name}
+                            title={label(p.full_name)}
                             className="py-3 px-4 text-right whitespace-nowrap"
                           >
                             {p.code}
@@ -343,18 +340,21 @@ export function AggregatedPriceViews({ monthly, annual }: AggregatedPriceViewsPr
                         >
                           <td className="sticky left-0 z-10 bg-white py-3 px-4 font-heading font-bold text-slate-900 whitespace-nowrap shadow-[2px_0_6px_-2px_rgba(15,23,42,0.06)] group-hover:bg-slate-50 dark:bg-slate-900 dark:text-white dark:group-hover:bg-slate-800">
                             <div className="flex items-center gap-2">
-                              <span className="tabular-nums">{row.label}</span>
+                              <span className="tabular-nums">{language === "en" ? row.label : month(row.month)}</span>
                               {row.is_partial_month && (
                                 <span className="rounded bg-amber-100 px-1.5 py-0.5 text-[10px] font-bold uppercase text-amber-800 whitespace-nowrap dark:bg-amber-950/60 dark:text-amber-300">
-                                  Partial
+                                  {t("Partial")}
                                 </span>
                               )}
                               {row.revisions_in_month > 1 && (
                                 <span
-                                  title={`${row.revisions_in_month} revisions in ${row.label}; time-weighted daily average shown.`}
+                                  title={t("{count} revisions in {month}. The average is weighted by the number of days each price was in effect.", {
+                                    count: row.revisions_in_month,
+                                    month: language === "en" ? row.label : month(row.month),
+                                  })}
                                   className="rounded bg-blue-50 px-1.5 py-0.5 text-[10px] font-bold uppercase text-[#0055ff] whitespace-nowrap dark:bg-blue-950/50 dark:text-blue-300"
                                 >
-                                  {row.revisions_in_month} rev
+                                  {t("{count} rev", { count: row.revisions_in_month })}
                                 </span>
                               )}
                             </div>
@@ -363,18 +363,15 @@ export function AggregatedPriceViews({ monthly, annual }: AggregatedPriceViewsPr
                             const val = row.prices[p.code];
                             const simpleVal = row.simple_avg[p.code];
                             const mom = row.mom_pct_change[p.code];
+                            const details = [
+                              val != null && simpleVal != null && val !== simpleVal
+                                ? t("Simple avg: Rs. {price}", { price: simpleVal.toFixed(2) }) : "",
+                              mom != null ? t("MoM: {change}%", { change: `${mom > 0 ? "+" : ""}${mom}` }) : "",
+                            ].filter(Boolean).join(" · ");
                             return (
                               <td
                                 key={p.code}
-                                title={
-                                  val !== null && simpleVal !== null && val !== simpleVal
-                                    ? `Simple avg: Rs. ${simpleVal.toFixed(2)}${
-                                        mom !== null ? ` | MoM: ${mom > 0 ? "+" : ""}${mom}%` : ""
-                                      }`
-                                    : mom !== null
-                                    ? `MoM: ${mom > 0 ? "+" : ""}${mom}%`
-                                    : undefined
-                                }
+                                title={details || undefined}
                                 className="tabular-nums py-3 px-4 text-right font-medium text-slate-900 whitespace-nowrap dark:text-slate-100"
                               >
                                 {val === null || val === undefined ? (
@@ -395,10 +392,10 @@ export function AggregatedPriceViews({ monthly, annual }: AggregatedPriceViewsPr
 
                 {/* Pagination */}
                 <div className="flex flex-wrap items-center justify-between gap-3 border-t border-gray-200 bg-slate-50 px-4 py-3 text-xs text-slate-600 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400">
-                  <span className="tabular-nums whitespace-nowrap">
-                    Page <strong className="text-slate-900 dark:text-white">{monthlyPage}</strong> of{" "}
-                    <strong className="text-slate-900 dark:text-white">{monthlyTotalPages}</strong>{" "}
-                    ({filteredMonths.length} months)
+                  <span className="tabular-nums" aria-live="polite">
+                    {t("Page {page} of {pages} ({count} months)", {
+                      page: monthlyPage, pages: monthlyTotalPages, count: filteredMonths.length,
+                    })}
                   </span>
                   <div className="inline-flex items-center gap-1.5">
                     <button
@@ -407,7 +404,7 @@ export function AggregatedPriceViews({ monthly, annual }: AggregatedPriceViewsPr
                       onClick={() => setMonthlyPage((p) => Math.max(1, p - 1))}
                       className="cursor-pointer rounded border border-gray-300 bg-white px-2.5 py-1 font-semibold text-slate-700 disabled:cursor-not-allowed disabled:text-slate-400 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
                     >
-                      Previous
+                      {t("Previous")}
                     </button>
                     <button
                       type="button"
@@ -415,7 +412,7 @@ export function AggregatedPriceViews({ monthly, annual }: AggregatedPriceViewsPr
                       onClick={() => setMonthlyPage((p) => Math.min(monthlyTotalPages, p + 1))}
                       className="cursor-pointer rounded border border-gray-300 bg-white px-2.5 py-1 font-semibold text-slate-700 disabled:cursor-not-allowed disabled:text-slate-400 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
                     >
-                      Next
+                      {t("Next")}
                     </button>
                   </div>
                 </div>
@@ -446,16 +443,16 @@ export function AggregatedPriceViews({ monthly, annual }: AggregatedPriceViewsPr
               </div>
               <div>
                 <h3 className="font-heading text-lg sm:text-xl font-bold tracking-tight text-slate-900 dark:text-white">
-                  Annual Price Aggregator
+                  {t("Annual Price Aggregator")}
                 </h3>
                 <p className="mt-0.5 text-xs sm:text-sm text-slate-500 dark:text-slate-400">
-                  Calendar-year averages, YoY trends, and revision counts
+                  {t("Calendar-year averages, YoY trends, and revision counts")}
                 </p>
               </div>
             </div>
 
             <span className="inline-flex shrink-0 items-center gap-1.5 rounded border border-gray-200 bg-slate-50 px-3 py-1.5 font-heading text-xs font-bold uppercase tracking-wider text-slate-700 whitespace-nowrap dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">
-              <span>{annualOpen ? "Collapse" : "Expand"}</span>
+              <span>{t(annualOpen ? "Collapse" : "Expand")}</span>
               <ChevronDown
                 className={`h-4 w-4 transition-transform duration-200 ${
                   annualOpen ? "rotate-180" : ""
@@ -474,9 +471,8 @@ export function AggregatedPriceViews({ monthly, annual }: AggregatedPriceViewsPr
               <div className="mb-5 flex items-start gap-2.5 rounded-lg border border-blue-100 bg-blue-50/70 px-4 py-3 text-xs leading-relaxed text-slate-700 dark:border-blue-900/50 dark:bg-blue-950/25 dark:text-slate-300">
                 <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#0055ff] dark:text-blue-400" />
                 <span>
-                  <strong>Methodology:</strong> Mean of the calendar year&apos;s continuous monthly
-                  tariffs across all 9 fuel grades. Hover any cell for yearly Min / Max / YoY %
-                  change; current incomplete calendar years carry a <code className="font-mono">YTD</code> badge.
+                  <strong>{t("Methodology:")}</strong>{" "}
+                  {t("The annual average uses the monthly prices within the calendar year. Each cell shows its annual minimum, maximum, and year-over-year change on hover. Years in progress are marked YTD.")}
                 </span>
               </div>
 
@@ -484,7 +480,7 @@ export function AggregatedPriceViews({ monthly, annual }: AggregatedPriceViewsPr
               <div className="mb-5 flex flex-col justify-between gap-4 rounded-lg border border-gray-200 bg-slate-50/80 p-4 lg:flex-row lg:items-center dark:border-slate-800 dark:bg-slate-800/40">
                 <div className="flex flex-wrap items-center gap-3">
                   <select
-                    aria-label="Filter annual range"
+                    aria-label={t("Filter annual range")}
                     value={annualRangeFilter}
                     onChange={(e) => {
                       setAnnualRangeFilter(e.target.value);
@@ -492,9 +488,9 @@ export function AggregatedPriceViews({ monthly, annual }: AggregatedPriceViewsPr
                     }}
                     className="tabular-nums cursor-pointer rounded border border-gray-300 bg-white px-3 py-2 text-xs font-semibold text-slate-800 focus:border-brand-primary focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
                   >
-                    <option value="all">All years</option>
-                    <option value="10y">Last 10 Years</option>
-                    <option value="5y">Last 5 Years</option>
+                    <option value="all">{t("All years")}</option>
+                    <option value="10y">{t("Last 10 Years")}</option>
+                    <option value="5y">{t("Last 5 Years")}</option>
                     {annual.years.map((y) => (
                       <option key={y.year} value={String(y.year)}>
                         {y.year}
@@ -503,7 +499,7 @@ export function AggregatedPriceViews({ monthly, annual }: AggregatedPriceViewsPr
                   </select>
 
                   <select
-                    aria-label="Filter annual product"
+                    aria-label={t("Filter annual product")}
                     value={annualProductFilter}
                     onChange={(e) => {
                       setAnnualProductFilter(e.target.value);
@@ -511,10 +507,10 @@ export function AggregatedPriceViews({ monthly, annual }: AggregatedPriceViewsPr
                     }}
                     className="cursor-pointer rounded border border-gray-300 bg-white px-3 py-2 text-xs font-semibold text-slate-800 focus:border-brand-primary focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
                   >
-                    <option value="all">All products</option>
+                    <option value="all">{t("All products")}</option>
                     {annual.products.map((p) => (
                       <option key={p.code} value={p.code}>
-                        {p.code} — {p.full_name}
+                        {p.code} — {label(p.full_name)}
                       </option>
                     ))}
                   </select>
@@ -525,7 +521,7 @@ export function AggregatedPriceViews({ monthly, annual }: AggregatedPriceViewsPr
                       onClick={() => setAnnualShowAllCols((prev) => !prev)}
                       className="cursor-pointer rounded border border-gray-300 bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
                     >
-                      {annualShowAllCols ? "Focus selected" : "Show all columns"}
+                      {t(annualShowAllCols ? "Focus selected" : "Show all columns")}
                     </button>
                   )}
                 </div>
@@ -537,7 +533,7 @@ export function AggregatedPriceViews({ monthly, annual }: AggregatedPriceViewsPr
                   >
                     <span className="h-2 w-2 rounded-full bg-emerald-500" />
                     <span>
-                      {filteredYears.length} {filteredYears.length === 1 ? "year" : "years"}
+                      {t(filteredYears.length === 1 ? "{count} year" : "{count} years", { count: filteredYears.length })}
                     </span>
                   </span>
 
@@ -551,7 +547,7 @@ export function AggregatedPriceViews({ monthly, annual }: AggregatedPriceViewsPr
                       className="h-3.5 w-3.5 text-brand-primary dark:text-sky-400"
                       aria-hidden="true"
                     />
-                    <span>Export CSV</span>
+                    <span>{t("Export CSV")}</span>
                   </button>
 
                   <button
@@ -565,7 +561,7 @@ export function AggregatedPriceViews({ monthly, annual }: AggregatedPriceViewsPr
                     }`}
                   >
                     <LineChart className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span>{annualChartOpen ? "Hide Price Chart" : "Show Price Chart"}</span>
+                    <span>{t(annualChartOpen ? "Hide Price Chart" : "Show Price Chart")}</span>
                   </button>
                 </div>
               </div>
@@ -577,13 +573,13 @@ export function AggregatedPriceViews({ monthly, annual }: AggregatedPriceViewsPr
                     <thead>
                       <tr className="border-b border-slate-800 bg-slate-900 font-heading text-xs font-bold uppercase tracking-wider text-slate-200 dark:bg-slate-950">
                         <th className="sticky left-0 z-20 bg-slate-900 py-3 px-4 whitespace-nowrap dark:bg-slate-950">
-                          Year
+                          {t("Year")}
                         </th>
-                        <th className="py-3 px-3 text-right whitespace-nowrap">Revs</th>
+                        <th className="py-3 px-3 text-right whitespace-nowrap">{t("Revs")}</th>
                         {annualVisibleProducts.map((p) => (
                           <th
                             key={p.code}
-                            title={`${p.full_name} (Annual Average Rs.)`}
+                            title={t("{product} (Annual Average Rs.)", { product: label(p.full_name) })}
                             className="py-3 px-4 text-right whitespace-nowrap"
                           >
                             {p.code}
@@ -602,7 +598,7 @@ export function AggregatedPriceViews({ monthly, annual }: AggregatedPriceViewsPr
                               <span className="tabular-nums">{row.year}</span>
                               {row.is_ytd && (
                                 <span className="rounded bg-brand-primary px-1.5 py-0.5 text-[10px] font-bold uppercase text-white whitespace-nowrap">
-                                  YTD
+                                  {t("YTD")}
                                 </span>
                               )}
                             </div>
@@ -613,20 +609,18 @@ export function AggregatedPriceViews({ monthly, annual }: AggregatedPriceViewsPr
                           {annualVisibleProducts.map((p) => {
                             const g = row.grades[p.code];
                             const avg = g?.avg_price;
+                            const details = g && avg != null ? [
+                              t("Min: {min}", { min: g.min_price ?? "—" }),
+                              t("Max: {max}", { max: g.max_price ?? "—" }),
+                            ] : [];
+                            const yoy = g?.yoy_pct_change;
+                            if (yoy != null && details.length) {
+                              details.push(t("YoY: {change}%", { change: `${yoy > 0 ? "+" : ""}${yoy}` }));
+                            }
                             return (
                               <td
                                 key={p.code}
-                                title={
-                                  g && avg !== null
-                                    ? `Min: ${g.min_price} | Max: ${g.max_price}${
-                                        g.yoy_pct_change !== null
-                                          ? ` | YoY: ${g.yoy_pct_change > 0 ? "+" : ""}${
-                                              g.yoy_pct_change
-                                            }%`
-                                          : ""
-                                      }`
-                                    : undefined
-                                }
+                                title={details.length ? details.join(" · ") : undefined}
                                 className="tabular-nums py-3 px-4 text-right font-medium text-slate-900 whitespace-nowrap dark:text-slate-100"
                               >
                                 {avg === null || avg === undefined ? (
@@ -647,10 +641,10 @@ export function AggregatedPriceViews({ monthly, annual }: AggregatedPriceViewsPr
 
                 {/* Pagination */}
                 <div className="flex flex-wrap items-center justify-between gap-3 border-t border-gray-200 bg-slate-50 px-4 py-3 text-xs text-slate-600 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400">
-                  <span className="tabular-nums whitespace-nowrap">
-                    Page <strong className="text-slate-900 dark:text-white">{annualPage}</strong> of{" "}
-                    <strong className="text-slate-900 dark:text-white">{annualTotalPages}</strong> (
-                    {filteredYears.length} years)
+                  <span className="tabular-nums" aria-live="polite">
+                    {t("Page {page} of {pages} ({count} years)", {
+                      page: annualPage, pages: annualTotalPages, count: filteredYears.length,
+                    })}
                   </span>
                   <div className="inline-flex items-center gap-1.5">
                     <button
@@ -659,7 +653,7 @@ export function AggregatedPriceViews({ monthly, annual }: AggregatedPriceViewsPr
                       onClick={() => setAnnualPage((p) => Math.max(1, p - 1))}
                       className="cursor-pointer rounded border border-gray-300 bg-white px-2.5 py-1 font-semibold text-slate-700 disabled:cursor-not-allowed disabled:text-slate-400 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
                     >
-                      Previous
+                      {t("Previous")}
                     </button>
                     <button
                       type="button"
@@ -667,7 +661,7 @@ export function AggregatedPriceViews({ monthly, annual }: AggregatedPriceViewsPr
                       onClick={() => setAnnualPage((p) => Math.min(annualTotalPages, p + 1))}
                       className="cursor-pointer rounded border border-gray-300 bg-white px-2.5 py-1 font-semibold text-slate-700 disabled:cursor-not-allowed disabled:text-slate-400 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
                     >
-                      Next
+                      {t("Next")}
                     </button>
                   </div>
                 </div>

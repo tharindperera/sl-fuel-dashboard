@@ -1,3 +1,4 @@
+import { useLanguage } from "../../i18n/locale";
 import { useId, useMemo, useState } from "react";
 import { AreaChart, Banknote, Download, LineChart, Percent } from "lucide-react";
 import { exportTabularCsv } from "../../utils/dataLoader";
@@ -62,9 +63,11 @@ export function AggregatedPriceChart({
   commoditySeries,
   defaultCommodity,
 }: AggregatedPriceChartProps) {
+  const { t, label, month, language } = useLanguage();
   const uid = useId().replace(/:/g, "");
   const isMonthly = mode === "monthly";
   const isGlobal = Boolean(commoditySeries);
+  const useNativeMonthInput = isMonthly && language !== "si";
   const defaultSeries = commoditySeries?.find((series) => series.code === defaultCommodity)
     ?? commoditySeries?.[0];
 
@@ -282,13 +285,17 @@ export function AggregatedPriceChart({
     );
   };
 
-  const unitLabel = isMonthly
+  const periodCount = isMonthly
     ? filteredPoints.length === 1
-      ? "month"
-      : "months"
+      ? "{count} month"
+      : "{count} months"
     : filteredPoints.length === 1
-    ? "year"
-    : "years";
+    ? "{count} year"
+    : "{count} years";
+  const chartLabel = isGlobal
+    ? t(isMonthly ? "Monthly Aggregated Commodity Price Chart" : "Annual Aggregated Commodity Price Chart")
+    : t(isMonthly ? "Monthly Aggregated Fuel Price Chart" : "Annual Aggregated Fuel Price Chart");
+  const periodText = (point: AggregatedChartPoint) => isMonthly && language !== "en" ? month(point.key) : point.label;
 
   return (
     <div
@@ -299,10 +306,10 @@ export function AggregatedPriceChart({
       <div className="flex flex-col justify-between gap-4 border-b border-gray-200 pb-4 lg:flex-row lg:items-center dark:border-slate-800">
         <div className="flex flex-wrap items-center gap-3">
           <h4 className="font-heading text-lg font-bold uppercase tracking-tight text-slate-900 dark:text-white">
-            Price Chart
+            {t("Price Chart")}
           </h4>
           <span className="tabular-nums rounded-full border border-gray-200 bg-white px-3 py-0.5 font-heading text-xs font-bold text-slate-700 whitespace-nowrap dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">
-            {filteredPoints.length} {unitLabel}
+            {t(periodCount, { count: filteredPoints.length })}
           </span>
         </div>
 
@@ -310,7 +317,7 @@ export function AggregatedPriceChart({
           {/* RS. VALUES | % CHANGE */}
           <div
             role="group"
-            aria-label="Chart metric"
+            aria-label={t("Chart metric")}
             className="inline-flex items-center rounded-lg border border-gray-200 bg-white p-1 dark:border-slate-700 dark:bg-slate-800"
           >
             <button
@@ -325,7 +332,7 @@ export function AggregatedPriceChart({
               }`}
             >
               <Banknote className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>{isGlobal ? "USD Prices" : "Rs. Values"}</span>
+              <span>{t(isGlobal ? "USD Prices" : "Rs. Values")}</span>
             </button>
             <button
               type="button"
@@ -339,14 +346,14 @@ export function AggregatedPriceChart({
               }`}
             >
               <Percent className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>% Change</span>
+              <span>{t("% Change")}</span>
             </button>
           </div>
 
           {/* LINE | AREA */}
           <div
             role="group"
-            aria-label="Chart style"
+            aria-label={t("Chart style")}
             className="inline-flex items-center rounded-lg border border-gray-200 bg-white p-1 dark:border-slate-700 dark:bg-slate-800"
           >
             <button
@@ -361,7 +368,7 @@ export function AggregatedPriceChart({
               }`}
             >
               <LineChart className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Line</span>
+              <span>{t("Line")}</span>
             </button>
             <button
               type="button"
@@ -375,7 +382,7 @@ export function AggregatedPriceChart({
               }`}
             >
               <AreaChart className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Area</span>
+              <span>{t("Area")}</span>
             </button>
           </div>
 
@@ -386,7 +393,7 @@ export function AggregatedPriceChart({
             className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-gray-300 bg-white px-3 py-1.5 font-heading text-xs font-bold uppercase tracking-wider text-slate-700 shadow-xs whitespace-nowrap transition-colors hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
           >
             <Download className="h-3.5 w-3.5 text-brand-primary dark:text-sky-400" aria-hidden="true" />
-            <span>Export Chart Data</span>
+            <span>{t("Export Chart Data")}</span>
           </button>
         </div>
       </div>
@@ -398,7 +405,7 @@ export function AggregatedPriceChart({
             htmlFor={`${uid}-fuel-type`}
             className="block font-heading text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400"
           >
-            {isGlobal ? "Commodity" : "Fuel Type"}
+            {t(isGlobal ? "Commodity" : "Fuel Type")}
           </label>
           <select
             id={`${uid}-fuel-type`}
@@ -410,11 +417,12 @@ export function AggregatedPriceChart({
             className="w-full cursor-pointer rounded-lg border border-gray-300 bg-slate-50 px-3 py-2 font-heading text-xs font-semibold text-slate-800 focus:border-brand-primary focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
           >
             {(!isGlobal || metric === "pct") && (
-              <option value="all">{isGlobal ? "All commodities" : "All fuel types"}</option>
+              <option value="all">{t(isGlobal ? "All commodities" : "All fuel types")}</option>
             )}
             {allCodes.map((code) => (
               <option key={code} value={code}>
-                {commoditiesByCode.get(code)?.shortLabel ?? `${code} — ${getGradeVisual(code).shortLabel}`}
+                {isGlobal ? label(commoditiesByCode.get(code)?.shortLabel ?? code)
+                  : `${code} — ${label(getGradeVisual(code).shortLabel)}`}
               </option>
             ))}
           </select>
@@ -425,7 +433,7 @@ export function AggregatedPriceChart({
             htmlFor={`${uid}-period-preset`}
             className="block font-heading text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400"
           >
-            Period / Year
+            {t("Period / Year")}
           </label>
           <select
             id={`${uid}-period-preset`}
@@ -435,21 +443,21 @@ export function AggregatedPriceChart({
           >
             {isMonthly ? (
               <>
-                <option value="12m">Last 12 Months</option>
-                <option value="3y">Last 3 Years</option>
-                <option value="5y">Last 5 Years</option>
-                <option value="10y">Last 10 Years</option>
-                <option value="all">All Time</option>
+                <option value="12m">{t("Last 12 Months")}</option>
+                <option value="3y">{t("Last 3 Years")}</option>
+                <option value="5y">{t("Last 5 Years")}</option>
+                <option value="10y">{t("Last 10 Years")}</option>
+                <option value="all">{t("All Time")}</option>
               </>
             ) : (
               <>
-                <option value="5y">Last 5 Years</option>
-                <option value="10y">Last 10 Years</option>
-                <option value="20y">Last 20 Years</option>
-                <option value="all">All Time</option>
+                <option value="5y">{t("Last 5 Years")}</option>
+                <option value="10y">{t("Last 10 Years")}</option>
+                <option value="20y">{t("Last 20 Years")}</option>
+                <option value="all">{t("All Time")}</option>
               </>
             )}
-            {preset === "custom" && <option value="custom">Custom Range</option>}
+            {preset === "custom" && <option value="custom">{t("Custom Range")}</option>}
           </select>
         </div>
 
@@ -458,9 +466,9 @@ export function AggregatedPriceChart({
             htmlFor={`${uid}-start`}
             className="block font-heading text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400"
           >
-            Start
+            {t("Start")}
           </label>
-          {isMonthly ? (
+          {useNativeMonthInput ? (
             <input
               id={`${uid}-start`}
               type="month"
@@ -479,7 +487,7 @@ export function AggregatedPriceChart({
             >
               {pointsChronological.map((pt) => (
                 <option key={pt.key} value={pt.key}>
-                  {pt.key}
+                  {periodText(pt)}
                 </option>
               ))}
             </select>
@@ -491,9 +499,9 @@ export function AggregatedPriceChart({
             htmlFor={`${uid}-end`}
             className="block font-heading text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400"
           >
-            End
+            {t("End")}
           </label>
-          {isMonthly ? (
+          {useNativeMonthInput ? (
             <input
               id={`${uid}-end`}
               type="month"
@@ -512,7 +520,7 @@ export function AggregatedPriceChart({
             >
               {pointsChronological.map((pt) => (
                 <option key={pt.key} value={pt.key}>
-                  {pt.key}
+                  {periodText(pt)}
                 </option>
               ))}
             </select>
@@ -525,14 +533,14 @@ export function AggregatedPriceChart({
             onClick={handleApply}
             className="flex-1 cursor-pointer rounded-lg bg-brand-primary px-3 py-2 font-heading text-xs font-bold uppercase tracking-wider text-white shadow-xs transition-colors hover:bg-brand-primary-hover"
           >
-            Apply
+            {t("Apply")}
           </button>
           <button
             type="button"
             onClick={handleReset}
             className="cursor-pointer rounded-lg border border-gray-300 bg-white px-3 py-2 font-heading text-xs font-semibold uppercase tracking-wider text-slate-700 transition-colors hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
           >
-            Reset
+            {t("Reset")}
           </button>
         </div>
       </div>
@@ -559,7 +567,7 @@ export function AggregatedPriceChart({
                   className="h-2.5 w-2.5 rounded-full"
                   style={{ backgroundColor: isHidden ? "#94a3b8" : vis.color }}
                 />
-                <span>{vis.shortLabel}</span>
+                <span>{label(vis.shortLabel)}</span>
               </button>
             );
           })}
@@ -567,7 +575,7 @@ export function AggregatedPriceChart({
 
         {isGlobal && metric === "val" && commoditySeries && commoditySeries.length > 1 && (
           <p className="text-xs text-slate-600 dark:text-slate-400">
-            Use % Change to compare commodities with different units.
+            {t("Use % Change to compare commodities with different units.")}
           </p>
         )}
         {!isGlobal && seriesFilter === "all" && (
@@ -576,7 +584,7 @@ export function AggregatedPriceChart({
             onClick={() => setIncludeIndustrial((prev) => !prev)}
             className="cursor-pointer rounded-full border border-gray-300 bg-white px-3 py-1 font-heading text-[11px] font-bold uppercase tracking-wider text-slate-600 whitespace-nowrap transition-colors hover:text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:text-white"
           >
-            {includeIndustrial ? "Core 5 Retail Only" : "+ Include Industrial & Furnace"}
+            {t(includeIndustrial ? "Core 5 Retail Only" : "+ Include Industrial & Furnace")}
           </button>
         )}
       </div>
@@ -584,7 +592,7 @@ export function AggregatedPriceChart({
       {/* Interactive SVG Plot */}
       {filteredPoints.length === 0 ? (
         <div className="rounded-xl border border-dashed border-gray-300 bg-white py-14 text-center text-sm text-slate-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-400">
-          No periods match the selected range. Click <strong>Reset</strong> to restore defaults.
+          {t("No periods match the selected range. Click Reset to restore defaults.")}
         </div>
       ) : (
         <div className="relative rounded-xl border border-gray-200 bg-white p-3 sm:p-4 dark:border-slate-800 dark:bg-slate-900">
@@ -598,7 +606,7 @@ export function AggregatedPriceChart({
             >
               <div className="mb-2 flex items-center justify-between border-b border-slate-700 pb-1.5">
                 <span className="tabular-nums font-mono text-[11px] font-bold uppercase text-amber-400">
-                  {activePoint.label}
+                  {periodText(activePoint)}
                 </span>
                 <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
               </div>
@@ -614,7 +622,7 @@ export function AggregatedPriceChart({
                           className="inline-block h-2 w-2 rounded-full"
                           style={{ backgroundColor: vis.color }}
                         />
-                        <span>{vis.shortLabel}:</span>
+                        <span>{label(vis.shortLabel)}:</span>
                       </span>
                       <span className="tabular-nums font-bold text-white">
                         {val === null || val === undefined
@@ -622,7 +630,7 @@ export function AggregatedPriceChart({
                           : metric === "val"
                           ? activeCommodity
                             ? `${val.toFixed(activeCommodity.decimals)} ${activeCommodity.unit}`
-                            : `Rs. ${val}`
+                            : `${t("Rs.")} ${val}`
                           : `${val > 0 ? "+" : ""}${isGlobal ? val.toFixed(2) : val}%`}
                       </span>
                     </div>
@@ -630,7 +638,7 @@ export function AggregatedPriceChart({
                 })}
               </div>
               {activeHasProvisional && (
-                <p className="mt-2 text-[11px] font-semibold text-amber-300">Includes provisional observations</p>
+                <p className="mt-2 text-[11px] font-semibold text-amber-300">{t("Includes provisional observations")}</p>
               )}
             </div>
           )}
@@ -639,7 +647,7 @@ export function AggregatedPriceChart({
             <svg
               viewBox={`0 0 ${svgWidth} ${svgHeight}`}
               role="img"
-              aria-label={`${isMonthly ? "Monthly" : "Annual"} Aggregated ${isGlobal ? "Commodity" : "Fuel"} Price Chart`}
+              aria-label={chartLabel}
               className="h-[270px] w-full min-w-[600px] select-none sm:h-[330px]"
               onMouseMove={(e) =>
                 handleSvgPointerMove(e.clientX, e.currentTarget.getBoundingClientRect())
@@ -708,7 +716,7 @@ export function AggregatedPriceChart({
                 transform={`rotate(-90 14 ${padTop + plotH / 2})`}
                 className="fill-slate-400 font-heading text-[10px] font-bold uppercase tracking-widest"
               >
-                {metric === "val" ? `Avg Price (${activeCommodity?.unit ?? "Rs."})` : "% Change"}
+                {metric === "val" ? t("Avg Price ({unit})", { unit: activeCommodity?.unit ?? t("Rs.") }) : t("% Change")}
               </text>
 
               {xTickIndices.map((idx) => {
@@ -728,7 +736,7 @@ export function AggregatedPriceChart({
                         : "fill-slate-500 dark:fill-slate-400"
                     }`}
                   >
-                    {pt.label}
+                    {periodText(pt)}
                   </text>
                 );
               })}

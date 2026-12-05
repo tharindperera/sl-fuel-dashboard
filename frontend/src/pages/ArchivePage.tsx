@@ -1,3 +1,4 @@
+import { useLanguage } from "../i18n/locale";
 import { useMemo, useState } from "react";
 import { AlertCircle, Download, RefreshCw } from "lucide-react";
 import type { UiStrings } from "../i18n/strings";
@@ -36,6 +37,7 @@ export function ArchivePage({
   onRetry,
   strings,
 }: ArchivePageProps) {
+  const { t, language } = useLanguage();
   const [dateQuery, setDateQuery] = useState("");
   const [selectedYear, setSelectedYear] = useState("all");
   const [selectedProduct, setSelectedProduct] = useState("all");
@@ -75,7 +77,7 @@ export function ArchivePage({
   }, [filteredRows, currentPage, pageSize]);
 
   if (loading) {
-    return <ArchiveSkeleton />;
+    return <ArchiveSkeleton label={t("Loading historical archive")} />;
   }
 
   if (error || !meta) {
@@ -83,10 +85,10 @@ export function ArchivePage({
       <div className="rounded-lg border border-red-200 bg-white p-8 text-center shadow-xs dark:border-red-900/60 dark:bg-slate-900">
         <AlertCircle className="mx-auto h-10 w-10 text-red-600 dark:text-red-400" />
         <h2 className="mt-3 font-heading text-xl font-bold text-slate-900 dark:text-white">
-          Unable to load historical price archive
+          {t("Unable to load historical price archive")}
         </h2>
         <p className="mt-1.5 text-sm text-slate-500 dark:text-slate-400">
-          {error ?? "Archive dataset is currently unavailable."}
+          {(language === "en" && error) || t("Archive dataset is currently unavailable.")}
         </p>
         <button
           type="button"
@@ -94,7 +96,7 @@ export function ArchivePage({
           className="mt-5 inline-flex cursor-pointer items-center gap-2 rounded bg-brand-primary px-4 py-2 text-xs font-bold uppercase tracking-wider text-white hover:bg-brand-primary-hover"
         >
           <RefreshCw className="h-3.5 w-3.5" />
-          <span>Retry</span>
+          <span>{t("Retry")}</span>
         </button>
       </div>
     );
@@ -169,7 +171,7 @@ export function ArchivePage({
             >
               <span className="h-2 w-2 rounded-full bg-emerald-500" />
               <span>
-                {filteredRows.length} {filteredRows.length === 1 ? "entry" : "entries"}
+                {t(filteredRows.length === 1 ? "{count} entry" : "{count} entries", { count: filteredRows.length })}
               </span>
             </span>
 

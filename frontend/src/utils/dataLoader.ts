@@ -134,14 +134,16 @@ export function exportTabularCsv(
 export async function fetchGlobalOilBundle(): Promise<{
   kpis: GlobalOilKpisData;
   history: CommodityHistoryData;
-  intraday: BrentIntradayData | null;
 }> {
-  const [kpis, history, intraday] = await Promise.all([
+  const [kpis, history] = await Promise.all([
     fetchJson<GlobalOilKpisData>("data/global_oil_kpis.json"),
     fetchJson<CommodityHistoryData>("data/brent_history.json"),
-    fetchJson<BrentIntradayData>("data/brent_intraday.json").catch(() => null),
   ]);
-  return { kpis, history, intraday };
+  return { kpis, history };
+}
+
+export function fetchBrentIntraday(): Promise<BrentIntradayData> {
+  return fetchJson<BrentIntradayData>("data/brent_intraday.json");
 }
 
 export function exportOilSeriesToCsv(

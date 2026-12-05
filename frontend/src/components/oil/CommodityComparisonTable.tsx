@@ -1,11 +1,13 @@
+import { useLanguage } from "../../i18n/locale";
 import { ArrowDown, ArrowUp } from "lucide-react";
 import type { CommodityComparisonRow } from "../../types/oil";
+import { createCalendarDateFormatter } from "../../utils/formatters";
 
 interface CommodityComparisonTableProps {
   rows: CommodityComparisonRow[];
   selectedId: string;
   onSelectCommodity: (id: string) => void;
-  indexSyncLabel: string;
+  lastUpdatedUtc: string;
 }
 
 const DOT_COLORS: Record<string, string> = {
@@ -28,22 +30,34 @@ export function CommodityComparisonTable({
   rows,
   selectedId,
   onSelectCommodity,
-  indexSyncLabel,
+  lastUpdatedUtc,
 }: CommodityComparisonTableProps) {
+  const { t, label, locale } = useLanguage();
+  const updated = new Date(lastUpdatedUtc);
+  const timestamp = Number.isNaN(updated.getTime()) ? lastUpdatedUtc : createCalendarDateFormatter(locale, {
+    day: "2-digit",
+    month: "short",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+    hourCycle: "h23",
+    timeZone: "UTC",
+    timeZoneName: "short",
+  })(updated);
   return (
     <section className="space-y-4 rounded-xl border border-gray-200 bg-white p-6 shadow-sm sm:p-7 dark:border-slate-800 dark:bg-slate-900">
       <div className="flex flex-col justify-between gap-2 border-b border-gray-200 pb-4 sm:flex-row sm:items-center dark:border-slate-800">
         <div>
           <h2 className="font-heading text-xl font-extrabold tracking-tight text-slate-900 uppercase dark:text-white">
-            Global Energy Commodities Comparison
+            {t("Global Energy Commodities Comparison")}
           </h2>
           <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
-            Click any commodity row to switch the interactive chart above.
+            {t("Click any commodity row to switch the interactive chart above.")}
           </p>
         </div>
 
         <span className="tabular-nums self-start rounded border border-gray-200 bg-slate-100 px-2.5 py-1 font-heading text-[11px] font-bold text-slate-600 whitespace-nowrap sm:self-auto dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300">
-          {indexSyncLabel}
+          <time dateTime={lastUpdatedUtc}>{t("INDEX SYNC: {timestamp}", { timestamp })}</time>
         </span>
       </div>
 
@@ -51,13 +65,13 @@ export function CommodityComparisonTable({
         <table className="w-full border-collapse text-left text-xs sm:text-sm">
           <thead>
             <tr className="border-b border-gray-200 font-heading text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:border-slate-800 dark:text-slate-400">
-              <th className="py-3 px-4">Commodity</th>
-              <th className="py-3 px-4 text-right">Price</th>
-              <th className="py-3 px-4 text-right">Change</th>
-              <th className="py-3 px-4 text-right">Day %</th>
-              <th className="py-3 px-4 text-right">Month %</th>
-              <th className="py-3 px-4 text-right">Year %</th>
-              <th className="py-3 px-4 text-center">Updated</th>
+              <th className="py-3 px-4">{t("Commodity")}</th>
+              <th className="py-3 px-4 text-right">{t("Price")}</th>
+              <th className="py-3 px-4 text-right">{t("Change")}</th>
+              <th className="py-3 px-4 text-right">{t("Day %")}</th>
+              <th className="py-3 px-4 text-right">{t("Month %")}</th>
+              <th className="py-3 px-4 text-right">{t("Year %")}</th>
+              <th className="py-3 px-4 text-center">{t("Updated")}</th>
             </tr>
           </thead>
 
@@ -81,7 +95,7 @@ export function CommodityComparisonTable({
                       <span
                         className={`h-2 w-2 rounded-full ${DOT_COLORS[row.id] ?? "bg-slate-500"}`}
                       />
-                      <span>{row.name}</span>
+                      <span>{label(row.name)}</span>
                       <span className="text-[10px] font-semibold text-slate-400">
                         ({row.unit})
                       </span>
@@ -152,10 +166,13 @@ export function CommodityComparisonTable({
                     <span>{row.latest_date}</span>
                     {row.is_provisional && (
                       <span
-                        title={`Interim market quote via ${row.provisional_source ?? "market feed"}; official EIA settled through ${row.official_latest_date ?? row.latest_date}.`}
+                        title={t("Interim market quote via {source}. Official EIA data through {date}.", {
+                          source: label(row.provisional_source ?? "Market feed"),
+                          date: row.official_latest_date ?? row.latest_date,
+                        })}
                         className="ml-1.5 inline-block rounded bg-amber-100 px-1 py-0.5 font-heading text-[9px] font-bold uppercase text-amber-800 dark:bg-amber-950/60 dark:text-amber-300"
                       >
-                        Est
+                        {t("Est")}
                       </span>
                     )}
                   </td>

@@ -1,3 +1,4 @@
+import { useLanguage } from "../../i18n/locale";
 import type { GlobalOilKpisData } from "../../types/oil";
 
 interface BenchmarkSpecsSheetProps {
@@ -5,32 +6,28 @@ interface BenchmarkSpecsSheetProps {
 }
 
 export function BenchmarkSpecsSheet({ kpis }: BenchmarkSpecsSheetProps) {
+  const { t, label } = useLanguage();
   return (
     <section className="space-y-6 rounded-xl border border-gray-200 bg-white p-6 shadow-sm sm:p-7 dark:border-slate-800 dark:bg-slate-900">
       <div className="border-b border-gray-200 pb-4 dark:border-slate-800">
         <span className="font-heading text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-          Technical Data Sheet
+          {t("Technical Data Sheet")}
         </span>
         <h2 className="mt-1 font-heading text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white">
-          Brent Oil Benchmark Profile &amp; Specifications
+          {t("Brent Oil Benchmark Profile & Specifications")}
         </h2>
       </div>
 
       <div className="space-y-2.5 text-xs sm:text-sm leading-relaxed text-slate-600 dark:text-slate-300">
         <p>
-          Brent Crude serves as the primary international pricing benchmark for seaborne light,
-          sweet crude oil originating in the North Sea and traded across Europe, Africa, and Asia.
-          Because Sri Lanka imports refined petroleum products and crude cargoes priced off Asian
-          refined product benchmarks (Singapore Platts) that closely track Brent crude movements,
-          sustained shifts in Brent directly influence domestic landed import costs and periodic
-          CEYPETCO retail tariff revisions.
+          {t("Brent Crude serves as the primary international pricing benchmark for seaborne light, sweet crude oil originating in the North Sea and traded across Europe, Africa, and Asia. Because Sri Lanka imports refined petroleum products and crude cargoes priced off Asian refined product benchmarks (Singapore Platts) that closely track Brent crude movements, sustained shifts in Brent directly influence domestic landed import costs and periodic CEYPETCO retail tariff revisions.")}
         </p>
         <p className="text-xs text-slate-500 dark:text-slate-400">
-          <strong>Public Data Attribution:</strong> {kpis.source_attribution} (public domain).
+          <strong>{t("Public Data Attribution:")}</strong> {label(kpis.source_attribution)} {t("(public domain).")}
           {kpis.has_provisional_data && (
-            <> Provisional market quotes are replaced when official observations become available.</>
+            <> {t("Provisional market quotes are replaced when official observations become available.")}</>
           )}{" "}
-          Interactive chart powered by{" "}
+          {t("Interactive chart powered by")}{" "}
           <a
             href="https://www.tradingview.com/"
             target="_blank"
@@ -46,7 +43,7 @@ export function BenchmarkSpecsSheet({ kpis }: BenchmarkSpecsSheetProps) {
       <div className="grid grid-cols-2 gap-3 border-t border-gray-200 pt-5 font-heading sm:grid-cols-3 lg:grid-cols-7 dark:border-slate-800">
         <div className="flex flex-col justify-between rounded-lg border border-gray-200 bg-slate-50 p-3.5 dark:border-slate-800 dark:bg-slate-800/60">
           <span className="block text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-            Actual
+            {t("Actual")}
           </span>
           <span className="tabular-nums mt-1.5 block text-lg font-extrabold text-slate-900 dark:text-white">
             {kpis.actual_price.toFixed(2)}
@@ -55,7 +52,7 @@ export function BenchmarkSpecsSheet({ kpis }: BenchmarkSpecsSheetProps) {
 
         <div className="flex flex-col justify-between rounded-lg border border-gray-200 bg-slate-50 p-3.5 dark:border-slate-800 dark:bg-slate-800/60">
           <span className="block text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-            Previous
+            {t("Previous")}
           </span>
           <span className="tabular-nums mt-1.5 block text-lg font-extrabold text-slate-900 dark:text-white">
             {kpis.previous_close.toFixed(2)}
@@ -64,7 +61,7 @@ export function BenchmarkSpecsSheet({ kpis }: BenchmarkSpecsSheetProps) {
 
         <div className="flex flex-col justify-between rounded-lg border border-gray-200 bg-slate-50 p-3.5 dark:border-slate-800 dark:bg-slate-800/60">
           <span className="block text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-            Highest (ATH)
+            {t("Highest (ATH)")}
           </span>
           <div className="mt-1.5">
             <span className="tabular-nums block text-lg font-extrabold text-brand-primary dark:text-sky-400">
@@ -78,7 +75,7 @@ export function BenchmarkSpecsSheet({ kpis }: BenchmarkSpecsSheetProps) {
 
         <div className="flex flex-col justify-between rounded-lg border border-gray-200 bg-slate-50 p-3.5 dark:border-slate-800 dark:bg-slate-800/60">
           <span className="block text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-            Lowest (ATL)
+            {t("Lowest (ATL)")}
           </span>
           <div className="mt-1.5">
             <span className="tabular-nums block text-lg font-extrabold text-slate-900 dark:text-white">
@@ -92,7 +89,7 @@ export function BenchmarkSpecsSheet({ kpis }: BenchmarkSpecsSheetProps) {
 
         <div className="flex flex-col justify-between rounded-lg border border-gray-200 bg-slate-50 p-3.5 dark:border-slate-800 dark:bg-slate-800/60">
           <span className="block text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-            Historical Range
+            {t("Historical Range")}
           </span>
           <span className="tabular-nums mt-1.5 block text-base font-extrabold text-slate-900 dark:text-white">
             {kpis.historical_range}
@@ -101,7 +98,7 @@ export function BenchmarkSpecsSheet({ kpis }: BenchmarkSpecsSheetProps) {
 
         <div className="flex flex-col justify-between rounded-lg border border-gray-200 bg-slate-50 p-3.5 dark:border-slate-800 dark:bg-slate-800/60">
           <span className="block text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-            Unit
+            {t("Unit")}
           </span>
           <span className="mt-1.5 block text-base font-extrabold text-slate-900 dark:text-white">
             {kpis.unit}
@@ -110,10 +107,10 @@ export function BenchmarkSpecsSheet({ kpis }: BenchmarkSpecsSheetProps) {
 
         <div className="col-span-2 flex flex-col justify-between rounded-lg bg-slate-900 p-3.5 text-white sm:col-span-1 dark:bg-slate-950 dark:border dark:border-slate-800">
           <span className="block text-[10px] font-bold uppercase tracking-wider text-slate-300">
-            Frequency
+            {t("Frequency")}
           </span>
           <span className="mt-1.5 block text-base font-extrabold text-amber-400">
-            {kpis.frequency}
+            {label(kpis.frequency)}
           </span>
         </div>
       </div>

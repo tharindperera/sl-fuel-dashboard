@@ -1,3 +1,4 @@
+import { useLanguage } from "../../i18n/locale";
 import { ArrowDown, ArrowUp } from "lucide-react";
 import type { ArchiveProductMeta, ArchiveRow } from "../../types/fuel";
 import { formatArchiveCell } from "../../utils/formatters";
@@ -45,6 +46,7 @@ export function ArchiveTable({
   onPageChange,
   onPageSizeChange,
 }: ArchiveTableProps) {
+  const { t, label } = useLanguage();
   const totalPages = Math.max(1, Math.ceil(totalEntries / pageSize));
   const safePage = Math.min(currentPage, totalPages);
   const startIndex = totalEntries === 0 ? 0 : (safePage - 1) * pageSize + 1;
@@ -62,15 +64,16 @@ export function ArchiveTable({
             <tr className="border-b border-slate-800 bg-slate-900 font-heading text-xs font-bold uppercase tracking-wider text-white dark:bg-slate-950">
               <th
                 scope="col"
+                aria-sort={sortDirection === "desc" ? "descending" : "ascending"}
                 className="sticky left-0 z-20 bg-slate-900 py-3.5 px-5 font-semibold text-slate-200 whitespace-nowrap shadow-[2px_0_6px_-2px_rgba(0,0,0,0.25)] dark:bg-slate-950"
               >
                 <button
                   type="button"
                   onClick={onToggleSort}
-                  title={`Sort by Date (${sortDirection === "desc" ? "newest first" : "oldest first"})`}
+                  title={t(sortDirection === "desc" ? "Sort by Date (newest first)" : "Sort by Date (oldest first)")}
                   className="inline-flex cursor-pointer items-center gap-1.5 text-left uppercase tracking-wider text-slate-200 transition-colors hover:text-white focus:outline-none focus-visible:underline"
                 >
-                  <span>Date</span>
+                  <span>{t("Date")}</span>
                   {sortDirection === "desc" ? (
                     <ArrowDown className="h-3.5 w-3.5 text-sky-400" aria-hidden="true" />
                   ) : (
@@ -85,7 +88,7 @@ export function ArchiveTable({
                   <th
                     key={prod.csv_column}
                     scope="col"
-                    title={`${prod.full_name} (${prod.category})`}
+                    title={`${label(prod.full_name)} (${label(prod.category)})`}
                     className={`py-3.5 px-4 text-right font-semibold whitespace-nowrap transition-colors ${
                       isFocused
                         ? "bg-sky-950/70 text-white"
@@ -108,7 +111,7 @@ export function ArchiveTable({
                   colSpan={visibleProducts.length + 1}
                   className="px-6 py-12 text-center text-sm text-slate-500 dark:text-slate-400"
                 >
-                  No historical price revisions match your current filters.
+                  {t("No historical price revisions match your current filters.")}
                 </td>
               </tr>
             ) : (
@@ -132,7 +135,7 @@ export function ArchiveTable({
                       <span className="tabular-nums">{row.dateLabel}</span>
                       {row.isLatest && (
                         <span className="rounded bg-brand-primary px-1.5 py-0.5 text-[10px] font-bold uppercase leading-none tracking-wider text-white whitespace-nowrap">
-                          Latest
+                          {t("Latest")}
                         </span>
                       )}
                     </div>
@@ -169,16 +172,14 @@ export function ArchiveTable({
       {/* Pagination Footer */}
       <div className="flex flex-col items-center justify-between gap-4 border-t border-gray-200 bg-slate-50 px-5 py-4 text-xs font-medium text-slate-600 sm:flex-row dark:border-slate-800 dark:bg-slate-900/95 dark:text-slate-400">
         <div className="flex flex-wrap items-center gap-4">
-          <p className="tabular-nums whitespace-nowrap">
-            Showing <span className="font-bold text-slate-900 dark:text-white">{startIndex}</span> to{" "}
-            <span className="font-bold text-slate-900 dark:text-white">{endIndex}</span> of{" "}
-            <span className="font-bold text-slate-900 dark:text-white">{totalEntries}</span> entries
+          <p className="tabular-nums" aria-live="polite">
+            {t("Showing {from} to {to} of {total} entries", { from: startIndex, to: endIndex, total: totalEntries })}
           </p>
 
           <label className="inline-flex items-center gap-1.5 whitespace-nowrap">
-            <span>Rows:</span>
+            <span>{t("Rows:")}</span>
             <select
-              aria-label="Rows per page"
+              aria-label={t("Rows per page")}
               value={pageSize}
               onChange={(e) => onPageSizeChange(Number(e.target.value))}
               className="tabular-nums cursor-pointer rounded border border-gray-300 bg-white px-2 py-1 text-xs font-semibold text-slate-700 focus:border-brand-primary focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
@@ -190,14 +191,14 @@ export function ArchiveTable({
           </label>
         </div>
 
-        <nav aria-label="Archive pagination" className="inline-flex flex-wrap items-center gap-1">
+        <nav aria-label={t("Archive pagination")} className="inline-flex flex-wrap items-center gap-1">
           <button
             type="button"
             disabled={safePage <= 1}
             onClick={() => onPageChange(safePage - 1)}
             className="cursor-pointer rounded border border-gray-300 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700 whitespace-nowrap transition-colors hover:bg-slate-100 disabled:cursor-not-allowed disabled:text-slate-400 disabled:hover:bg-white dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 dark:disabled:text-slate-600"
           >
-            Previous
+            {t("Previous")}
           </button>
 
           {pageNumbers.map((item, idx) =>
@@ -228,7 +229,7 @@ export function ArchiveTable({
             onClick={() => onPageChange(safePage + 1)}
             className="cursor-pointer rounded border border-gray-300 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700 whitespace-nowrap transition-colors hover:bg-slate-100 disabled:cursor-not-allowed disabled:text-slate-400 disabled:hover:bg-white dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 dark:disabled:text-slate-600"
           >
-            Next
+            {t("Next")}
           </button>
         </nav>
       </div>
