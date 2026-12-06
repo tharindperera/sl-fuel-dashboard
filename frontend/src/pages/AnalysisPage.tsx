@@ -23,6 +23,9 @@ interface AnalysisPageProps {
 
 type CategoryFilter = "all" | "White Oil" | "Black Oil";
 const insightCardClass = "brand-top-border grid gap-y-2.5 rounded-xl border border-gray-200 bg-white p-5 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-gray-300 hover:shadow-md sm:row-span-4 sm:grid-rows-subgrid dark:border-slate-800 dark:bg-slate-900 dark:hover:border-slate-700";
+const matrixHeaders = ["Grade", "Current (Rs.)", "Last Changed", "12M Updates", "YTD Change", "YoY Change", "12M Min / Max", "All-Time Low", "All-Time High"] as const;
+const matrixCellClass = "min-w-0 border-t border-gray-100 py-2 text-left xl:table-cell xl:border-0 xl:px-3 xl:py-3.5 xl:text-right dark:border-slate-800";
+const matrixLabelClass = "mb-1 block text-xs font-medium leading-snug wrap-anywhere text-slate-500 xl:hidden dark:text-slate-400";
 
 export function AnalysisPage({ data, loading, error, onRetry }: AnalysisPageProps) {
   const { t, label, dataError } = useLanguage();
@@ -411,7 +414,7 @@ export function AnalysisPage({ data, loading, error, onRetry }: AnalysisPageProp
       <section className="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
         <div className="flex flex-wrap items-center justify-between gap-4 border-b border-gray-200 bg-slate-50/80 p-4 sm:p-5 dark:border-slate-800 dark:bg-slate-800/40">
           <div>
-            <h2 className="font-heading text-xl font-bold tracking-tight text-slate-900 dark:text-white">
+            <h2 id="grade-performance-heading" className="font-heading text-xl font-bold tracking-tight text-slate-900 dark:text-white">
               {t("Comprehensive Grade Performance Matrix")}
             </h2>
             <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
@@ -441,119 +444,79 @@ export function AnalysisPage({ data, loading, error, onRetry }: AnalysisPageProp
           </div>
         </div>
 
-        <div className="w-full overflow-x-auto">
-          <table className="w-full border-collapse text-left text-xs sm:text-sm">
-            <thead>
-              <tr className="border-b border-slate-800 bg-slate-900 font-heading text-[11px] font-bold uppercase tracking-wider text-slate-200 dark:bg-slate-950">
-                <th className="sticky left-0 z-20 bg-slate-900 py-3.5 px-4 whitespace-nowrap dark:bg-slate-950">
-                  {t("Grade")}
+        <table role="table" aria-labelledby="grade-performance-heading" className="block w-full border-collapse text-left text-sm xl:table xl:table-fixed">
+          <thead role="rowgroup" className="sr-only xl:not-sr-only xl:table-header-group">
+            <tr role="row" className="border-b border-slate-800 bg-slate-900 font-heading text-[11px] font-bold uppercase tracking-wider text-slate-200 dark:bg-slate-950">
+              {matrixHeaders.map((heading, index) => (
+                <th key={heading} role="columnheader" scope="col" className={`px-3 py-3.5 leading-snug wrap-anywhere ${index === 0 ? "w-[18%] text-left" : "text-right"}`}>
+                  {t(heading)}
                 </th>
-                <th className="py-3.5 px-4 text-right whitespace-nowrap">{t("Current (Rs.)")}</th>
-                <th className="py-3.5 px-4 text-right whitespace-nowrap">{t("Last Changed")}</th>
-                <th className="py-3.5 px-4 text-right whitespace-nowrap">{t("12M Updates")}</th>
-                <th className="py-3.5 px-4 text-right whitespace-nowrap">{t("YTD Change")}</th>
-                <th className="py-3.5 px-4 text-right whitespace-nowrap">{t("YoY Change")}</th>
-                <th className="py-3.5 px-4 text-right whitespace-nowrap">{t("12M Min / Max")}</th>
-                <th className="py-3.5 px-4 text-right whitespace-nowrap">{t("All-Time Low")}</th>
-                <th className="py-3.5 px-4 text-right whitespace-nowrap">{t("All-Time High")}</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-gray-100 dark:divide-slate-800">
-              {filteredGrades.map(({ code, tariff, stats, ath, atl, vis }) => (
-                <tr
-                  key={code}
-                  className="group transition-colors hover:bg-slate-50 dark:hover:bg-slate-800/60"
-                >
-                  <td className="sticky left-0 z-10 bg-white py-3.5 px-4 whitespace-nowrap shadow-[2px_0_6px_-2px_rgba(15,23,42,0.06)] group-hover:bg-slate-50 dark:bg-slate-900 dark:group-hover:bg-slate-800">
-                    <div className="flex w-32 items-start gap-2 whitespace-normal sm:w-44">
-                      <span
-                        className="mt-1 size-2.5 shrink-0 rounded-full"
-                        style={{ backgroundColor: vis.color }}
-                      />
-                      <div className="min-w-0">
-                        <p className="font-heading font-bold text-slate-900 dark:text-white">
-                          {code}
-                        </p>
-                        <p className="text-[11px] text-slate-500 dark:text-slate-400">
-                          {label(tariff.full_name)}
-                        </p>
-                      </div>
-                    </div>
-                  </td>
-
-                  <td className="tabular-nums py-3.5 px-4 text-right font-heading font-bold text-slate-900 whitespace-nowrap dark:text-white">
-                    {tariff.price_lkr.toFixed(2)}
-                  </td>
-
-                  <td className="tabular-nums py-3.5 px-4 text-right whitespace-nowrap">
-                    <p className="font-mono text-xs font-semibold text-slate-800 dark:text-slate-200">
-                      {tariff.last_changed_date}
-                    </p>
-                    <p className="text-[11px] text-slate-400">
-                      {tariff.days_since_last_change === 0
-                        ? t("Latest revision")
-                        : t("{count}d ago", { count: tariff.days_since_last_change })}
-                    </p>
-                  </td>
-
-                  <td className="tabular-nums py-3.5 px-4 text-right font-semibold text-slate-800 whitespace-nowrap dark:text-slate-200">
-                    {stats.price_changes_last_12_months}
-                  </td>
-
-                  <td className="tabular-nums py-3.5 px-4 text-right whitespace-nowrap">
-                    <span
-                      className={`font-semibold ${
-                        stats.ytd_change_lkr > 0
-                          ? "text-red-600 dark:text-red-400"
-                          : stats.ytd_change_lkr < 0
-                          ? "text-emerald-600 dark:text-emerald-400"
-                          : "text-slate-500"
-                      }`}
-                    >
-                      {stats.ytd_change_lkr > 0 ? "+" : ""}
-                      {stats.ytd_change_lkr} ({stats.ytd_change_pct > 0 ? "+" : ""}
-                      {stats.ytd_change_pct}%)
-                    </span>
-                  </td>
-
-                  <td className="tabular-nums py-3.5 px-4 text-right whitespace-nowrap">
-                    <span
-                      className={`font-semibold ${
-                        stats.yoy_change_lkr > 0
-                          ? "text-red-600 dark:text-red-400"
-                          : stats.yoy_change_lkr < 0
-                          ? "text-emerald-600 dark:text-emerald-400"
-                          : "text-slate-500"
-                      }`}
-                    >
-                      {stats.yoy_change_lkr > 0 ? "+" : ""}
-                      {stats.yoy_change_lkr} ({stats.yoy_change_pct > 0 ? "+" : ""}
-                      {stats.yoy_change_pct}%)
-                    </span>
-                  </td>
-
-                  <td className="tabular-nums py-3.5 px-4 text-right font-mono text-xs text-slate-700 whitespace-nowrap dark:text-slate-300">
-                    {stats.min_12m_lkr} – {stats.max_12m_lkr}
-                  </td>
-
-                  <td className="tabular-nums py-3.5 px-4 text-right whitespace-nowrap">
-                    <p className="font-semibold text-slate-900 dark:text-white">
-                      {t("Rs.")} {atl.price_lkr}
-                    </p>
-                    <p className="font-mono text-[11px] text-slate-400">{atl.date}</p>
-                  </td>
-
-                  <td className="tabular-nums py-3.5 px-4 text-right whitespace-nowrap">
-                    <p className="font-semibold text-brand-primary dark:text-sky-400">
-                      {t("Rs.")} {ath.price_lkr}
-                    </p>
-                    <p className="font-mono text-[11px] text-slate-400">{ath.latest_date}</p>
-                  </td>
-                </tr>
               ))}
-            </tbody>
-          </table>
-        </div>
+            </tr>
+          </thead>
+          <tbody role="rowgroup" className="grid gap-3 p-3 sm:p-4 lg:grid-cols-2 xl:table-row-group xl:divide-y xl:divide-gray-100 xl:p-0 dark:xl:divide-slate-800">
+            {filteredGrades.map(({ code, tariff, stats, ath, atl, vis }) => (
+              <tr key={code} role="row" className="grid grid-cols-2 gap-x-3 rounded-lg border border-gray-200 px-3 pt-3 transition-colors xl:table-row xl:border-0 xl:p-0 xl:hover:bg-slate-50 dark:border-slate-800 dark:xl:hover:bg-slate-800/60">
+                <th role="rowheader" scope="row" className="col-span-2 min-w-0 pb-2.5 text-left xl:table-cell xl:px-3 xl:py-3.5">
+                  <div className="flex items-start gap-2">
+                    <span className="mt-1 size-2.5 shrink-0 rounded-full" style={{ backgroundColor: vis.color }} aria-hidden="true" />
+                    <div className="min-w-0">
+                      <p className="font-heading font-bold text-slate-900 dark:text-white">{code}</p>
+                      <p className="text-xs font-normal text-slate-500 dark:text-slate-400">{label(tariff.full_name)}</p>
+                    </div>
+                  </div>
+                </th>
+
+                <td role="cell" className={matrixCellClass}>
+                  <span aria-hidden="true" className={matrixLabelClass}>{t("Current (Rs.)")}</span>
+                  <span className="tabular-nums font-heading font-bold text-slate-900 dark:text-white">{tariff.price_lkr.toFixed(2)}</span>
+                </td>
+
+                <td role="cell" className={matrixCellClass}>
+                  <span aria-hidden="true" className={matrixLabelClass}>{t("Last Changed")}</span>
+                  <time dateTime={tariff.last_changed_date} className="tabular-nums font-mono text-xs font-semibold whitespace-nowrap text-slate-800 dark:text-slate-200">{tariff.last_changed_date}</time>
+                  <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                    {tariff.days_since_last_change === 0 ? t("Latest revision") : t("{count}d ago", { count: tariff.days_since_last_change })}
+                  </p>
+                </td>
+
+                <td role="cell" className={matrixCellClass}>
+                  <span aria-hidden="true" className={matrixLabelClass}>{t("12M Updates")}</span>
+                  <span className="tabular-nums font-semibold text-slate-800 dark:text-slate-200">{stats.price_changes_last_12_months}</span>
+                </td>
+
+                {([
+                  ["YTD Change", stats.ytd_change_lkr, stats.ytd_change_pct],
+                  ["YoY Change", stats.yoy_change_lkr, stats.yoy_change_pct],
+                ] as const).map(([heading, change, percent]) => (
+                  <td key={heading} role="cell" className={matrixCellClass}>
+                    <span aria-hidden="true" className={matrixLabelClass}>{t(heading)}</span>
+                    <span className={`tabular-nums font-semibold ${change > 0 ? "text-red-600 dark:text-red-400" : change < 0 ? "text-emerald-600 dark:text-emerald-400" : "text-slate-500"}`}>
+                      {change > 0 ? "+" : ""}{change}{" "}
+                      <span className="whitespace-nowrap">({percent > 0 ? "+" : ""}{percent}%)</span>
+                    </span>
+                  </td>
+                ))}
+
+                <td role="cell" className={matrixCellClass}>
+                  <span aria-hidden="true" className={matrixLabelClass}>{t("12M Min / Max")}</span>
+                  <span className="tabular-nums font-mono text-xs text-slate-700 dark:text-slate-300">{stats.min_12m_lkr} – {stats.max_12m_lkr}</span>
+                </td>
+
+                {([
+                  ["All-Time Low", atl.price_lkr, atl.date, "text-slate-900 dark:text-white"],
+                  ["All-Time High", ath.price_lkr, ath.latest_date, "text-brand-primary dark:text-sky-400"],
+                ] as const).map(([heading, price, date, color]) => (
+                  <td key={heading} role="cell" className={matrixCellClass}>
+                    <span aria-hidden="true" className={matrixLabelClass}>{t(heading)}</span>
+                    <p className={`tabular-nums font-semibold ${color}`}>{t("Rs.")} {price}</p>
+                    <time dateTime={date} className="tabular-nums block font-mono text-[11px] whitespace-nowrap text-slate-500 dark:text-slate-400">{date}</time>
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
       </section>
     </div>
   );

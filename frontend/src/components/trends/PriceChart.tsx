@@ -1,6 +1,6 @@
 import { useLanguage } from "../../i18n/locale";
 import { useId, useMemo, useState } from "react";
-import { AreaChart, Banknote, Check, Download, LineChart, Percent } from "lucide-react";
+import { AreaChart, Banknote, Check, Download, LineChart } from "lucide-react";
 import type { ChartSeriesPoint } from "../../types/fuel";
 import { exportChartSeriesToCsv } from "../../utils/dataLoader";
 import { ALL_GRADE_CODES, getGradeVisual } from "../../utils/gradeMeta";
@@ -212,7 +212,7 @@ export function PriceChart({ series, coreRetailCodes, latestRevisionDate }: Pric
   return (
     <section className="space-y-6 rounded-xl border border-gray-200 bg-white p-4 shadow-sm sm:p-7 dark:border-slate-800 dark:bg-slate-900">
       {/* Header & Controls */}
-      <div className="flex flex-col justify-between gap-4 border-b border-gray-200 pb-5 lg:flex-row lg:items-center dark:border-slate-800">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-gray-200 pb-5 dark:border-slate-800">
         <div className="flex flex-wrap items-center gap-3">
           <h2 className="font-heading text-xl font-bold uppercase tracking-tight text-slate-900 dark:text-white">
             {t("Price Chart")}
@@ -227,15 +227,16 @@ export function PriceChart({ series, coreRetailCodes, latestRevisionDate }: Pric
           <div
             role="group"
             aria-label={t("Chart metric")}
-            className="inline-flex max-w-full min-w-0 items-stretch rounded-lg border border-gray-200 bg-slate-100 p-1 dark:border-slate-700 dark:bg-slate-800"
+            className="inline-flex max-w-full flex-wrap items-stretch gap-0.5 rounded-lg border border-gray-200 bg-slate-100 p-1 dark:border-slate-700 dark:bg-slate-800"
           >
             <button
               type="button"
               id="toggle-val-btn"
+              aria-pressed={metric === "val"}
               onClick={() => setMetric("val")}
-              className={`inline-flex min-h-8 min-w-0 flex-1 cursor-pointer items-center justify-center gap-1.5 rounded px-2 py-1 text-center font-heading text-xs font-bold uppercase leading-snug tracking-wider transition-all ${
+              className={`inline-flex min-h-8 shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded border border-transparent px-2 py-1 text-center font-heading text-xs font-bold whitespace-nowrap uppercase leading-snug tracking-wider transition-colors ${
                 metric === "val"
-                  ? "border border-gray-200 bg-white text-slate-900 shadow-xs dark:border-slate-600 dark:bg-slate-900 dark:text-white"
+                  ? "border-gray-200 bg-white text-slate-900 shadow-xs dark:border-slate-600 dark:bg-slate-900 dark:text-white"
                   : "text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
               }`}
             >
@@ -245,14 +246,14 @@ export function PriceChart({ series, coreRetailCodes, latestRevisionDate }: Pric
             <button
               type="button"
               id="toggle-pct-btn"
+              aria-pressed={metric === "pct"}
               onClick={() => setMetric("pct")}
-              className={`inline-flex min-h-8 min-w-0 flex-1 cursor-pointer items-center justify-center gap-1.5 rounded px-2 py-1 text-center font-heading text-xs font-bold uppercase leading-snug tracking-wider transition-all ${
+              className={`inline-flex min-h-8 shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded border border-transparent px-2 py-1 text-center font-heading text-xs font-bold whitespace-nowrap uppercase leading-snug tracking-wider transition-colors ${
                 metric === "pct"
-                  ? "border border-gray-200 bg-white text-slate-900 shadow-xs dark:border-slate-600 dark:bg-slate-900 dark:text-white"
+                  ? "border-gray-200 bg-white text-slate-900 shadow-xs dark:border-slate-600 dark:bg-slate-900 dark:text-white"
                   : "text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
               }`}
             >
-              <Percent className="size-3.5 shrink-0" aria-hidden="true" />
               <span>{t("% Change")}</span>
             </button>
           </div>
@@ -261,15 +262,16 @@ export function PriceChart({ series, coreRetailCodes, latestRevisionDate }: Pric
           <div
             role="group"
             aria-label={t("Chart style")}
-            className="inline-flex max-w-full min-w-0 items-stretch rounded-lg border border-gray-200 bg-slate-100 p-1 dark:border-slate-700 dark:bg-slate-800"
+            className="inline-flex max-w-full flex-wrap items-stretch gap-0.5 rounded-lg border border-gray-200 bg-slate-100 p-1 dark:border-slate-700 dark:bg-slate-800"
           >
             <button
               type="button"
               id="toggle-line-btn"
+              aria-pressed={view === "line"}
               onClick={() => setView("line")}
-              className={`inline-flex min-h-8 min-w-0 flex-1 cursor-pointer items-center justify-center gap-1.5 rounded px-2 py-1 text-center font-heading text-xs font-bold uppercase leading-snug tracking-wider transition-all ${
+              className={`inline-flex min-h-8 shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded border border-transparent px-2 py-1 text-center font-heading text-xs font-bold whitespace-nowrap uppercase leading-snug tracking-wider transition-colors ${
                 view === "line"
-                  ? "border border-gray-200 bg-white text-slate-900 shadow-xs dark:border-slate-600 dark:bg-slate-900 dark:text-white"
+                  ? "border-gray-200 bg-white text-slate-900 shadow-xs dark:border-slate-600 dark:bg-slate-900 dark:text-white"
                   : "text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
               }`}
             >
@@ -279,10 +281,11 @@ export function PriceChart({ series, coreRetailCodes, latestRevisionDate }: Pric
             <button
               type="button"
               id="toggle-area-btn"
+              aria-pressed={view === "area"}
               onClick={() => setView("area")}
-              className={`inline-flex min-h-8 min-w-0 flex-1 cursor-pointer items-center justify-center gap-1.5 rounded px-2 py-1 text-center font-heading text-xs font-bold uppercase leading-snug tracking-wider transition-all ${
+              className={`inline-flex min-h-8 shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded border border-transparent px-2 py-1 text-center font-heading text-xs font-bold whitespace-nowrap uppercase leading-snug tracking-wider transition-colors ${
                 view === "area"
-                  ? "border border-gray-200 bg-white text-slate-900 shadow-xs dark:border-slate-600 dark:bg-slate-900 dark:text-white"
+                  ? "border-gray-200 bg-white text-slate-900 shadow-xs dark:border-slate-600 dark:bg-slate-900 dark:text-white"
                   : "text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
               }`}
             >
@@ -376,14 +379,14 @@ export function PriceChart({ series, coreRetailCodes, latestRevisionDate }: Pric
             <button
               type="button"
               onClick={handleApplyDates}
-              className="min-w-0 flex-1 cursor-pointer rounded-lg bg-brand-primary px-3 py-2 text-center font-heading text-xs font-bold uppercase tracking-wider text-white shadow-xs transition-colors hover:bg-brand-primary-hover"
+              className="flex-auto cursor-pointer rounded-lg bg-brand-primary px-2.5 py-2 text-center font-heading text-xs font-bold whitespace-nowrap uppercase tracking-wider text-white shadow-xs transition-colors hover:bg-brand-primary-hover"
             >
               {t("Apply")}
             </button>
             <button
               type="button"
               onClick={handleReset}
-              className="cursor-pointer rounded-lg border border-gray-300 bg-white px-3 py-2 font-heading text-xs font-semibold uppercase tracking-wider text-slate-700 shadow-xs transition-colors hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
+              className="cursor-pointer rounded-lg border border-gray-300 bg-white px-2.5 py-2 font-heading text-xs font-semibold whitespace-nowrap uppercase tracking-wider text-slate-700 shadow-xs transition-colors hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
             >
               {t("Reset")}
             </button>

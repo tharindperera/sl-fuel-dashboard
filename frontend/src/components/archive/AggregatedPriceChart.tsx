@@ -1,6 +1,6 @@
 import { useLanguage } from "../../i18n/locale";
 import { useId, useMemo, useState } from "react";
-import { AreaChart, Banknote, Download, LineChart, Percent } from "lucide-react";
+import { AreaChart, Banknote, Download, LineChart } from "lucide-react";
 import { exportTabularCsv } from "../../utils/dataLoader";
 import { ALL_GRADE_CODES, getGradeVisual } from "../../utils/gradeMeta";
 
@@ -300,10 +300,10 @@ export function AggregatedPriceChart({
   return (
     <div
       data-agg-chart={mode}
-      className="mt-6 space-y-5 rounded-xl border border-gray-200 bg-slate-50/50 p-5 dark:border-slate-800 dark:bg-slate-950/50"
+      className="mt-6 space-y-5 rounded-xl border border-gray-200 bg-slate-50/50 p-3 sm:p-5 dark:border-slate-800 dark:bg-slate-950/50"
     >
       {/* Top Bar */}
-      <div className="flex flex-col justify-between gap-4 border-b border-gray-200 pb-4 lg:flex-row lg:items-center dark:border-slate-800">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-gray-200 pb-4 dark:border-slate-800">
         <div className="flex flex-wrap items-center gap-3">
           <h4 className="font-heading text-lg font-bold uppercase tracking-tight text-slate-900 dark:text-white">
             {t("Price Chart")}
@@ -318,14 +318,14 @@ export function AggregatedPriceChart({
           <div
             role="group"
             aria-label={t("Chart metric")}
-            className="inline-flex max-w-full min-w-0 items-stretch rounded-lg border border-gray-200 bg-white p-1 dark:border-slate-700 dark:bg-slate-800"
+            className="inline-flex max-w-full flex-wrap items-stretch gap-0.5 rounded-lg border border-gray-200 bg-white p-1 dark:border-slate-700 dark:bg-slate-800"
           >
             <button
               type="button"
               data-metric-btn="val"
               aria-pressed={metric === "val"}
               onClick={() => handleMetricChange("val")}
-              className={`inline-flex min-h-8 min-w-0 flex-1 cursor-pointer items-center justify-center gap-1.5 rounded px-2 py-1 text-center font-heading text-xs font-bold uppercase leading-snug tracking-wider transition-all ${
+              className={`inline-flex min-h-8 shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded px-2 py-1 text-center font-heading text-xs font-bold whitespace-nowrap uppercase leading-snug tracking-wider transition-colors ${
                 metric === "val"
                   ? "bg-slate-900 text-white shadow-xs dark:bg-brand-primary"
                   : "text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
@@ -339,13 +339,12 @@ export function AggregatedPriceChart({
               data-metric-btn="pct"
               aria-pressed={metric === "pct"}
               onClick={() => handleMetricChange("pct")}
-              className={`inline-flex min-h-8 min-w-0 flex-1 cursor-pointer items-center justify-center gap-1.5 rounded px-2 py-1 text-center font-heading text-xs font-bold uppercase leading-snug tracking-wider transition-all ${
+              className={`inline-flex min-h-8 shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded px-2 py-1 text-center font-heading text-xs font-bold whitespace-nowrap uppercase leading-snug tracking-wider transition-colors ${
                 metric === "pct"
                   ? "bg-slate-900 text-white shadow-xs dark:bg-brand-primary"
                   : "text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
               }`}
             >
-              <Percent className="size-3.5 shrink-0" aria-hidden="true" />
               <span>{t("% Change")}</span>
             </button>
           </div>
@@ -354,14 +353,14 @@ export function AggregatedPriceChart({
           <div
             role="group"
             aria-label={t("Chart style")}
-            className="inline-flex max-w-full min-w-0 items-stretch rounded-lg border border-gray-200 bg-white p-1 dark:border-slate-700 dark:bg-slate-800"
+            className="inline-flex max-w-full flex-wrap items-stretch gap-0.5 rounded-lg border border-gray-200 bg-white p-1 dark:border-slate-700 dark:bg-slate-800"
           >
             <button
               type="button"
               data-view-btn="line"
               aria-pressed={view === "line"}
               onClick={() => setView("line")}
-              className={`inline-flex min-h-8 min-w-0 flex-1 cursor-pointer items-center justify-center gap-1.5 rounded px-2 py-1 text-center font-heading text-xs font-bold uppercase leading-snug tracking-wider transition-all ${
+              className={`inline-flex min-h-8 shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded px-2 py-1 text-center font-heading text-xs font-bold whitespace-nowrap uppercase leading-snug tracking-wider transition-colors ${
                 view === "line"
                   ? "bg-slate-900 text-white shadow-xs dark:bg-brand-primary"
                   : "text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
@@ -375,7 +374,7 @@ export function AggregatedPriceChart({
               data-view-btn="area"
               aria-pressed={view === "area"}
               onClick={() => setView("area")}
-              className={`inline-flex min-h-8 min-w-0 flex-1 cursor-pointer items-center justify-center gap-1.5 rounded px-2 py-1 text-center font-heading text-xs font-bold uppercase leading-snug tracking-wider transition-all ${
+              className={`inline-flex min-h-8 shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded px-2 py-1 text-center font-heading text-xs font-bold whitespace-nowrap uppercase leading-snug tracking-wider transition-colors ${
                 view === "area"
                   ? "bg-slate-900 text-white shadow-xs dark:bg-brand-primary"
                   : "text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
@@ -531,14 +530,14 @@ export function AggregatedPriceChart({
           <button
             type="button"
             onClick={handleApply}
-            className="min-w-0 flex-1 cursor-pointer rounded-lg bg-brand-primary px-3 py-2 font-heading text-xs font-bold uppercase tracking-wider text-white shadow-xs transition-colors hover:bg-brand-primary-hover"
+            className="flex-auto cursor-pointer rounded-lg bg-brand-primary px-2.5 py-2 font-heading text-xs font-bold whitespace-nowrap uppercase tracking-wider text-white shadow-xs transition-colors hover:bg-brand-primary-hover"
           >
             {t("Apply")}
           </button>
           <button
             type="button"
             onClick={handleReset}
-            className="cursor-pointer rounded-lg border border-gray-300 bg-white px-3 py-2 font-heading text-xs font-semibold uppercase tracking-wider text-slate-700 transition-colors hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
+            className="cursor-pointer rounded-lg border border-gray-300 bg-white px-2.5 py-2 font-heading text-xs font-semibold whitespace-nowrap uppercase tracking-wider text-slate-700 transition-colors hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
           >
             {t("Reset")}
           </button>

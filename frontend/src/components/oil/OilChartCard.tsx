@@ -46,6 +46,7 @@ interface OilChartCardProps {
 }
 
 const TIMEFRAMES: OilTimeframe[] = ["1D", "1W", "1M", "6M", "1Y", "5Y", "10Y", "25Y", "ALL"];
+const toolbarButtonClass = "inline-flex h-9 shrink-0 cursor-pointer items-center gap-1.5 rounded-lg border border-gray-300 bg-white font-heading text-xs font-semibold whitespace-nowrap text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700";
 const formatSinhalaMonth = createCalendarDateFormatter("si-LK", { month: "long", timeZone: "UTC" });
 const formatSinhalaDate = createCalendarDateFormatter("si-LK", {
   day: "numeric", month: "long", year: "numeric", timeZone: "UTC",
@@ -421,11 +422,11 @@ export function OilChartCard({
         isFullscreen
           ? "fixed inset-4 z-50 overflow-y-auto shadow-2xl"
           : "relative"
-      } space-y-5 rounded-xl border border-gray-200 bg-white p-5 shadow-sm sm:p-7 dark:border-slate-800 dark:bg-slate-900`}
+      } space-y-5 rounded-xl border border-gray-200 bg-white p-4 shadow-sm sm:p-7 dark:border-slate-800 dark:bg-slate-900`}
     >
       {/* Top Asset Title & Action Controls */}
-      <div className="flex flex-col justify-between gap-4 border-b border-gray-200 pb-4 xl:flex-row xl:items-center dark:border-slate-800">
-        <div className="min-w-0 xl:flex-1">
+      <div className="space-y-4 border-b border-gray-200 pb-4 dark:border-slate-800">
+        <div>
           <div className="flex flex-wrap items-baseline gap-3">
             <h2 className="font-heading text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900 uppercase dark:text-white">
               {label(activeMeta.name)} ({activeMeta.unit})
@@ -465,8 +466,8 @@ export function OilChartCard({
         </div>
 
         {/* Commodity Search/Switcher & Export Controls */}
-        <div className="flex max-w-full min-w-0 flex-wrap items-center gap-2 xl:max-w-[52%]">
-          <div className="relative w-full min-w-0 max-w-60 sm:w-52">
+        <div className="flex flex-wrap items-center gap-2">
+          <div className="relative w-full min-w-0 sm:w-48 xl:w-56">
             <Search
               className="pointer-events-none absolute top-1/2 left-2.5 h-3.5 w-3.5 -translate-y-1/2 text-slate-400"
               aria-hidden="true"
@@ -482,7 +483,7 @@ export function OilChartCard({
                 setDropdownOpen(true);
               }}
               placeholder={t("Switch commodity...")}
-              className="w-full min-w-0 rounded-lg border border-gray-300 bg-slate-50 py-1.5 pr-3 pl-8 text-xs font-medium text-slate-800 placeholder:text-slate-400 focus:border-brand-primary focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:focus:bg-slate-800"
+              className="block h-9 w-full min-w-0 rounded-lg border border-gray-300 bg-slate-50 pr-3 pl-8 text-xs font-medium text-slate-800 placeholder:text-slate-400 focus:border-brand-primary focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:focus:bg-slate-800"
             />
             {dropdownOpen && (
               <div className="absolute left-0 z-30 mt-1 w-full rounded-lg border border-gray-200 bg-white py-1 shadow-lg dark:border-slate-700 dark:bg-slate-900">
@@ -518,12 +519,13 @@ export function OilChartCard({
           <div
             role="group"
             aria-label={t("Chart series style")}
-            className="inline-flex max-w-full min-w-0 rounded-lg border border-gray-200 bg-slate-100 p-0.5 dark:border-slate-700 dark:bg-slate-800"
+            className="inline-flex h-9 shrink-0 items-stretch gap-0.5 rounded-lg border border-gray-200 bg-slate-100 p-0.5 dark:border-slate-700 dark:bg-slate-800"
           >
             <button
               type="button"
+              aria-pressed={chartStyle === "area"}
               onClick={() => setChartStyle("area")}
-              className={`inline-flex min-w-0 cursor-pointer items-center justify-center gap-1 rounded px-2.5 py-1 text-center font-heading text-xs font-bold leading-snug ${
+              className={`inline-flex cursor-pointer items-center justify-center gap-1 rounded px-2.5 text-center font-heading text-xs font-bold whitespace-nowrap leading-snug ${
                 chartStyle === "area"
                   ? "bg-white text-slate-900 shadow-xs dark:bg-slate-900 dark:text-white"
                   : "text-slate-600 dark:text-slate-400"
@@ -534,8 +536,9 @@ export function OilChartCard({
             </button>
             <button
               type="button"
+              aria-pressed={chartStyle === "line"}
               onClick={() => setChartStyle("line")}
-              className={`inline-flex min-w-0 cursor-pointer items-center justify-center gap-1 rounded px-2.5 py-1 text-center font-heading text-xs font-bold leading-snug ${
+              className={`inline-flex cursor-pointer items-center justify-center gap-1 rounded px-2.5 text-center font-heading text-xs font-bold whitespace-nowrap leading-snug ${
                 chartStyle === "line"
                   ? "bg-white text-slate-900 shadow-xs dark:bg-slate-900 dark:text-white"
                   : "text-slate-600 dark:text-slate-400"
@@ -546,47 +549,32 @@ export function OilChartCard({
             </button>
           </div>
 
-          <button
-            type="button"
-            id="oil-export-csv-btn"
-            aria-label={t("Export price CSV")}
-            onClick={handleExportCsv}
-            className="inline-flex cursor-pointer items-center gap-1 rounded-lg border border-gray-300 bg-white px-2.5 py-1.5 font-heading text-xs font-semibold text-slate-700 whitespace-nowrap hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
-          >
-            <Download className="h-3.5 w-3.5 text-brand-primary dark:text-sky-400" aria-hidden="true" />
-            <span>CSV</span>
-          </button>
+          <div className="flex shrink-0 gap-2">
+            <button type="button" id="oil-export-csv-btn" aria-label={t("Export price CSV")} onClick={handleExportCsv} className={`${toolbarButtonClass} px-2.5`}>
+              <Download className="size-3.5 text-brand-primary dark:text-sky-400" aria-hidden="true" />
+              <span>CSV</span>
+            </button>
+            <button type="button" id="oil-export-png-btn" aria-label={t("Export chart image")} onClick={handleExportPng} className={`${toolbarButtonClass} px-2.5`}>
+              <Camera className="size-3.5 text-[#0055ff] dark:text-blue-400" aria-hidden="true" />
+              <span>PNG</span>
+            </button>
+          </div>
 
-          <button
-            type="button"
-            id="oil-export-png-btn"
-            aria-label={t("Export chart image")}
-            onClick={handleExportPng}
-            className="inline-flex cursor-pointer items-center gap-1 rounded-lg border border-gray-300 bg-white px-2.5 py-1.5 font-heading text-xs font-semibold text-slate-700 whitespace-nowrap hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
-          >
-            <Camera className="h-3.5 w-3.5 text-[#0055ff] dark:text-blue-400" aria-hidden="true" />
-            <span>PNG</span>
-          </button>
-
-          <button
-            type="button"
-            id="oil-reset-zoom-btn"
-            onClick={handleResetZoom}
-            title={t("Reset Zoom")}
-            className="inline-flex cursor-pointer items-center gap-1 rounded-lg border border-gray-300 bg-white px-2.5 py-1.5 font-heading text-xs font-semibold text-slate-700 whitespace-nowrap hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
-          >
-            <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>{t("Reset Zoom")}</span>
-          </button>
-
-          <button
-            type="button"
-            aria-label={t(isFullscreen ? "Exit fullscreen" : "Fullscreen chart")}
-            onClick={() => setIsFullscreen((prev) => !prev)}
-            className="inline-flex cursor-pointer items-center justify-center rounded-lg border border-gray-300 bg-white p-1.5 text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
-          >
-            {isFullscreen ? <Minimize2 className="h-4 w-4" /> : <Maximize2 className="h-4 w-4" />}
-          </button>
+          <div className="flex max-w-full items-center gap-2">
+            <button type="button" id="oil-reset-zoom-btn" onClick={handleResetZoom} title={t("Reset Zoom")} aria-label={t("Reset Zoom")} className={`${toolbarButtonClass} px-2.5`}>
+              <RotateCcw className="size-3.5" aria-hidden="true" />
+              <span className="min-[380px]:hidden">{t("Reset")}</span>
+              <span className="hidden min-[380px]:inline">{t("Reset Zoom")}</span>
+            </button>
+            <button
+              type="button"
+              aria-label={t(isFullscreen ? "Exit fullscreen" : "Fullscreen chart")}
+              onClick={() => setIsFullscreen((prev) => !prev)}
+              className={`${toolbarButtonClass} w-9 justify-center`}
+            >
+              {isFullscreen ? <Minimize2 className="size-4" aria-hidden="true" /> : <Maximize2 className="size-4" aria-hidden="true" />}
+            </button>
+          </div>
         </div>
       </div>
 
