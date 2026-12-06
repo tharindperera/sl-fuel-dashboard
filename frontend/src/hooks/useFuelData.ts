@@ -5,6 +5,7 @@ import {
   fetchBrentIntraday,
   fetchCurrentRates,
   fetchGlobalOilBundle,
+  fetchLankaIocPrices,
   fetchPipelineStatus,
   fetchTrendsKpis,
 } from "../utils/dataLoader";
@@ -48,6 +49,10 @@ function usePageData<T>(enabled: boolean, fetchData: () => Promise<T>, fallbackE
 
 export function useCurrentRates(enabled: boolean) {
   return usePageData(enabled, fetchCurrentRates, "Unable to load current fuel rates.");
+}
+
+export function useLankaIocPrices(enabled: boolean) {
+  return usePageData(enabled, fetchLankaIocPrices, "Unable to load Lanka IOC prices.");
 }
 
 export function usePipelineStatus(enabled: boolean) {

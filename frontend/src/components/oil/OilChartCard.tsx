@@ -188,7 +188,7 @@ export function OilChartCard({
         attributionLogo: true,
         background: { type: ColorType.Solid, color: isDark ? "#0b141d" : "#fafbfc" },
         textColor: isDark ? "#94a3b8" : "#475569",
-        fontFamily: '"Space Grotesk", "Plus Jakarta Sans", "Nirmala UI", sans-serif',
+        fontFamily: getComputedStyle(container).getPropertyValue("--font-heading").trim(),
       },
       grid: {
         vertLines: { color: isDark ? "#1e293b" : "#e2e8f0", style: LineStyle.Dotted },
@@ -424,8 +424,8 @@ export function OilChartCard({
       } space-y-5 rounded-xl border border-gray-200 bg-white p-5 shadow-sm sm:p-7 dark:border-slate-800 dark:bg-slate-900`}
     >
       {/* Top Asset Title & Action Controls */}
-      <div className="flex flex-col justify-between gap-4 border-b border-gray-200 pb-4 lg:flex-row lg:items-center dark:border-slate-800">
-        <div>
+      <div className="flex flex-col justify-between gap-4 border-b border-gray-200 pb-4 xl:flex-row xl:items-center dark:border-slate-800">
+        <div className="min-w-0 xl:flex-1">
           <div className="flex flex-wrap items-baseline gap-3">
             <h2 className="font-heading text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900 uppercase dark:text-white">
               {label(activeMeta.name)} ({activeMeta.unit})
@@ -434,7 +434,7 @@ export function OilChartCard({
               {activeMeta.price.toFixed(activeMeta.decimals)}
             </span>
             <span
-              className={`tabular-nums font-heading text-xs sm:text-sm font-bold ${
+              className={`tabular-nums font-heading text-xs font-bold wrap-anywhere sm:text-sm ${
                 isPositiveRange
                   ? "text-emerald-600 dark:text-emerald-400"
                   : "text-red-600 dark:text-red-400"
@@ -465,8 +465,8 @@ export function OilChartCard({
         </div>
 
         {/* Commodity Search/Switcher & Export Controls */}
-        <div className="flex flex-wrap items-center gap-2">
-          <div className="relative">
+        <div className="flex max-w-full min-w-0 flex-wrap items-center gap-2 xl:max-w-[52%]">
+          <div className="relative w-full min-w-0 max-w-60 sm:w-52">
             <Search
               className="pointer-events-none absolute top-1/2 left-2.5 h-3.5 w-3.5 -translate-y-1/2 text-slate-400"
               aria-hidden="true"
@@ -482,10 +482,10 @@ export function OilChartCard({
                 setDropdownOpen(true);
               }}
               placeholder={t("Switch commodity...")}
-              className="w-44 rounded-lg border border-gray-300 bg-slate-50 py-1.5 pr-3 pl-8 text-xs font-medium text-slate-800 placeholder:text-slate-400 focus:border-brand-primary focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:focus:bg-slate-800"
+              className="w-full min-w-0 rounded-lg border border-gray-300 bg-slate-50 py-1.5 pr-3 pl-8 text-xs font-medium text-slate-800 placeholder:text-slate-400 focus:border-brand-primary focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:focus:bg-slate-800"
             />
             {dropdownOpen && (
-              <div className="absolute left-0 z-30 mt-1 w-56 rounded-lg border border-gray-200 bg-white py-1 shadow-lg dark:border-slate-700 dark:bg-slate-900">
+              <div className="absolute left-0 z-30 mt-1 w-full rounded-lg border border-gray-200 bg-white py-1 shadow-lg dark:border-slate-700 dark:bg-slate-900">
                 {matchingCommodities.length === 0 ? (
                   <p className="px-3 py-2 text-xs text-slate-400">{t("No matching benchmarks")}</p>
                 ) : (
@@ -498,14 +498,14 @@ export function OilChartCard({
                         setSearchQuery("");
                         setDropdownOpen(false);
                       }}
-                      className={`flex w-full cursor-pointer items-center justify-between px-3 py-1.5 text-left text-xs transition-colors hover:bg-slate-50 dark:hover:bg-slate-800 ${
+                      className={`flex w-full cursor-pointer items-center justify-between gap-2 px-3 py-1.5 text-left text-xs transition-colors hover:bg-slate-50 dark:hover:bg-slate-800 ${
                         c.id === selectedId
                           ? "font-bold text-[#0055ff] dark:text-blue-400"
                           : "text-slate-700 dark:text-slate-200"
                       }`}
                     >
-                      <span>{label(c.name)}</span>
-                      <span className="tabular-nums font-mono text-[11px] text-slate-400">
+                      <span className="min-w-0 wrap-anywhere">{label(c.name)}</span>
+                      <span className="tabular-nums shrink-0 font-mono text-[11px] text-slate-400">
                         {c.price.toFixed(c.decimals)}
                       </span>
                     </button>
@@ -518,12 +518,12 @@ export function OilChartCard({
           <div
             role="group"
             aria-label={t("Chart series style")}
-            className="inline-flex rounded-lg border border-gray-200 bg-slate-100 p-0.5 dark:border-slate-700 dark:bg-slate-800"
+            className="inline-flex max-w-full min-w-0 rounded-lg border border-gray-200 bg-slate-100 p-0.5 dark:border-slate-700 dark:bg-slate-800"
           >
             <button
               type="button"
               onClick={() => setChartStyle("area")}
-              className={`inline-flex cursor-pointer items-center gap-1 rounded px-2.5 py-1 font-heading text-xs font-bold whitespace-nowrap ${
+              className={`inline-flex min-w-0 cursor-pointer items-center justify-center gap-1 rounded px-2.5 py-1 text-center font-heading text-xs font-bold leading-snug ${
                 chartStyle === "area"
                   ? "bg-white text-slate-900 shadow-xs dark:bg-slate-900 dark:text-white"
                   : "text-slate-600 dark:text-slate-400"
@@ -535,7 +535,7 @@ export function OilChartCard({
             <button
               type="button"
               onClick={() => setChartStyle("line")}
-              className={`inline-flex cursor-pointer items-center gap-1 rounded px-2.5 py-1 font-heading text-xs font-bold whitespace-nowrap ${
+              className={`inline-flex min-w-0 cursor-pointer items-center justify-center gap-1 rounded px-2.5 py-1 text-center font-heading text-xs font-bold leading-snug ${
                 chartStyle === "line"
                   ? "bg-white text-slate-900 shadow-xs dark:bg-slate-900 dark:text-white"
                   : "text-slate-600 dark:text-slate-400"
@@ -620,7 +620,7 @@ export function OilChartCard({
           })}
         </div>
 
-        <div className="tabular-nums flex items-center gap-3 font-mono text-[11px] text-slate-500 dark:text-slate-400">
+        <div className="tabular-nums flex min-w-0 max-w-full items-center gap-3 font-mono text-[11px] wrap-anywhere text-slate-500 dark:text-slate-400">
           {hoverInfo ? (
             <span className="rounded border border-gray-200 bg-slate-50 px-2.5 py-1 font-bold text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:text-white">
               {hoverInfo.date}: ${hoverInfo.value.toFixed(activeMeta.decimals)}{" "}
@@ -629,8 +629,8 @@ export function OilChartCard({
               })})
             </span>
           ) : (
-            <span className="inline-flex items-center gap-2 whitespace-nowrap">
-              <span className="inline-block h-0.5 w-3 border-b border-dashed border-[#0055ff]" />
+            <span className="inline-flex min-w-0 items-center gap-2">
+              <span className="inline-block h-0.5 w-3 shrink-0 border-b border-dashed border-[#0055ff]" />
               <span>
                 {t("Benchmark:")} {activeMeta.price.toFixed(activeMeta.decimals)} {activeMeta.unit}
               </span>

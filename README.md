@@ -14,6 +14,7 @@ A fully automated, zero-maintenance dashboard that tracks **Sri Lankan fuel pric
 - [Project Structure](#project-structure)
 - [Data Pipeline](#data-pipeline)
   - [Domestic Fuel Price Pipeline](#domestic-fuel-price-pipeline)
+  - [Lanka IOC Price Pipeline](#lanka-ioc-price-pipeline)
   - [Global Crude Oil Pipeline](#global-crude-oil-pipeline)
 - [Data Files Reference](#data-files-reference)
 - [Frontend](#frontend)
@@ -27,7 +28,7 @@ A fully automated, zero-maintenance dashboard that tracks **Sri Lankan fuel pric
 
 ## Features
 
-- **Fully Automated Data Collection** — Two independent GitHub Actions pipelines (domestic + global) fetch, validate, reconcile, and commit data on schedule with zero manual intervention.
+- **Fully Automated Data Collection** — Independent GitHub Actions pipelines track CEYPETCO, Lanka IOC, and global oil prices.
 - **Zero Client-Side External Requests** — The browser reads only local static JSON files committed to the repo. No third-party API calls from the user's browser.
 - **5 Dashboard Pages** — Home, Historical Archive, Trends, Analysis, and Global Crude Oil.
 - **Light & Dark Mode** — Working theme toggle with balanced contrast across all pages.
@@ -44,7 +45,7 @@ A fully automated, zero-maintenance dashboard that tracks **Sri Lankan fuel pric
 
 | # | Page | Route | Description |
 |---|------|-------|-------------|
-| 1 | **Home** | `#/` | Current CEYPETCO retail rates with live status badges, category cards, and pipeline metadata. |
+| 1 | **Home** | `#/` | Current CEYPETCO rate cards and expandable Lanka IOC prices with revision changes and a comparison by fuel grade. |
 | 2 | **Historical Archive** | `#/archive` | Full 185-row searchable/filterable/sortable price table from 1990, plus collapsible **Monthly** (441 months) and **Annual** (37 years) aggregator modules each with their own hidden-by-default interactive price chart. |
 | 3 | **Trends** | `#/trends` | Interactive multi-fuel price chart with Rs. Values / % Change toggle, Line / Area view, fuel type multi-select, period presets, and chart data export. |
 | 4 | **Analysis** | `#/analysis` | Statistical analysis and comparison dashboards built from the same `trends_kpis.json` pipeline data. |
@@ -58,7 +59,7 @@ A fully automated, zero-maintenance dashboard that tracks **Sri Lankan fuel pric
 ┌───────────────────────────────────┐
 │       GitHub Actions (cron)       │
 │  update-fuel-prices.yml  (daily)  │
-│  update-global-oil.yml   (6-hr)  │
+│  update-global-oil.yml   (6-hr)   │
 └──────────────┬────────────────────┘
                │ scrape + compute
                ▼
@@ -218,6 +219,10 @@ sl-fuel-dashboard/
 | FUR 1500 (H) | Furnace Oil 1500 Sec (High) |
 | FUR 1500 (L) | Furnace Oil 1500 Sec (Low) |
 
+### Lanka IOC Price Pipeline
+
+Run `python -m scripts.update_lanka_ioc` to check the published retail prices. Verified history begins on 6 December 2026 and retains the published effective date for each grade. A repeat check updates the verification time. A change to the published prices or their effective dates adds a snapshot. Invalid or incomplete source data leaves the last verified file in place. [Official Lanka IOC retail price list](https://www.lankaioc.com/our-product/)
+
 ### Global Crude Oil Pipeline
 
 **Schedule:** Every 6 hours (:20 past the hour, including 11:50 PM SL time) via `update-global-oil.yml`.
@@ -251,6 +256,7 @@ sl-fuel-dashboard/
 |------|-----------|-------------|
 | `cpc_petroleum_prices_original.csv` | Domestic pipeline | Master CSV with all historical revisions (DD.MM.YYYY format, 9 grade columns). |
 | `data/current_rates.json` | Domestic pipeline | Active retail prices, deltas, effective dates, categorized by White Oil / Industrial / Furnace. |
+| `data/lanka_ioc_prices.json` | Lanka IOC pipeline | Verified Lanka IOC price snapshots with effective dates and the last successful source check. |
 | `data/archive_meta.json` | Domestic pipeline | Total record count, first/latest record dates, list of available years. |
 | `data/trends_kpis.json` | Domestic pipeline | Complete per-grade price series arrays with computed trend analytics. |
 | `data/monthly_aggregated.json` | Domestic pipeline | 441 months of time-weighted average prices with rollover rules applied. |
@@ -282,8 +288,9 @@ Built with **React 19**, **TypeScript 5.8**, **Vite 6**, and **Tailwind CSS v4**
 | Workflow | File | Trigger | Purpose |
 |----------|------|---------|---------|
 | **Update CEYPETCO Fuel Prices** | `update-fuel-prices.yml` | Daily 18:20 UTC + manual | Scrape, reconcile, generate KPIs, commit data. |
+| **Update Lanka IOC Fuel Prices** | `update-lanka-ioc.yml` | Daily 19:25 UTC + manual | Verify the official retail list and record revisions. |
 | **Update Global Crude Oil Data** | `update-global-oil.yml` | Every 6h (:20 past) + manual | Fetch FRED/EIA series, compute metrics, commit data. |
-| **Deploy Dashboard** | `deploy-pages.yml` | On push to `main` (frontend/data paths) + after either data workflow completes | Build Vite bundle, upload to GitHub Pages. |
+| **Deploy Dashboard** | `deploy-pages.yml` | On push to `main` (frontend/data paths) + after successful data workflows | Build Vite bundle, upload to GitHub Pages. |
 
 All workflows include concurrency guards to prevent parallel runs, and only commit when data has actually changed.
 

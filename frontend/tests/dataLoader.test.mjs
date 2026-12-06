@@ -40,7 +40,7 @@ function mockAssets(context, replacements = {}) {
 
 test("accepts every checked-in dashboard dataset through the fetch functions", async (context) => {
   mockAssets(context);
-  const [rates, archive, trends, aggregates, globalOil, status, intraday] = await Promise.all([
+  const [rates, archive, trends, aggregates, globalOil, status, intraday, lankaIoc] = await Promise.all([
     loaders.fetchCurrentRates(),
     loaders.fetchArchiveBundle(),
     loaders.fetchTrendsKpis(),
@@ -48,6 +48,7 @@ test("accepts every checked-in dashboard dataset through the fetch functions", a
     loaders.fetchGlobalOilBundle(),
     loaders.fetchPipelineStatus(),
     loaders.fetchBrentIntraday(),
+    loaders.fetchLankaIocPrices(),
   ]);
 
   assert.ok(rates.categories["White Oil"].length);
@@ -58,6 +59,57 @@ test("accepts every checked-in dashboard dataset through the fetch functions", a
   assert.ok(globalOil.history.series.brent.length);
   assert.ok(status.last_run_sl);
   assert.ok(Array.isArray(intraday.points));
+  assert.equal(lankaIoc.revisions[0].observed_at_sl.slice(0, 10), "2026-12-06");
+});
+
+test("rejects Lanka IOC data with missing grades, invalid prices or out-of-order revisions", async (context) => {
+  const file = "data/lanka_ioc_prices.json";
+  const original = await readJson(file);
+  const malformed = structuredClone(original);
+  const replacements = { [file]: JSON.stringify(malformed) };
+  mockAssets(context, replacements);
+
+  delete malformed.revisions[0].prices.petrol_92;
+  replacements[file] = JSON.stringify(malformed);
+  await assert.rejects(loaders.fetchLankaIocPrices(), /prices\.petrol_92.*object/);
+
+  malformed.revisions[0].prices.petrol_92 = { ...original.revisions[0].prices.petrol_92, price_lkr: 0 };
+  replacements[file] = JSON.stringify(malformed);
+  await assert.rejects(loaders.fetchLankaIocPrices(), /prices\.petrol_92\.price_lkr.*1 to 100,000/);
+
+  malformed.revisions = [original.revisions[0], original.revisions[0]];
+  replacements[file] = JSON.stringify(malformed);
+  await assert.rejects(loaders.fetchLankaIocPrices(), /revisions\[1\].*later than the previous entry/);
+});
+
+test("compares matching suppliers and separates an IOC baseline from a later change", async () => {
+  const { compareLankaIocPrices, lankaIocRateCards } = await server.ssrLoadModule("/src/utils/lankaIocPrices.ts");
+  const baseline = (await readJson("data/lanka_ioc_prices.json")).revisions[0];
+  const products = lankaIocRateCards(baseline);
+  assert.equal(products.length, 8);
+  assert.ok(products.every((product) => product.change_direction === null && product.previous_price_lkr === null));
+
+  const revision = structuredClone(baseline);
+  revision.prices.petrol_92.price_lkr = 410;
+  revision.prices.petrol_95.price_lkr = 500;
+  const [petrol92, petrol95, specialty] = lankaIocRateCards(revision, baseline);
+  assert.deepEqual([petrol92.previous_price_lkr, petrol92.delta_lkr, petrol92.delta_pct, petrol92.change_direction], [414, -4, -0.97, "down"]);
+  assert.equal(petrol95.change_direction, "up");
+  assert.equal(specialty.change_direction, "unchanged");
+
+  const cpc = [
+    { code: "LP 92", price_lkr: 394, unit: "per litre" },
+    { code: "LP 95", price_lkr: 490, unit: "per litre" },
+    { code: "LSD", price_lkr: 600, unit: "per litre" },
+    { code: "LAD", price_lkr: 397, unit: "per litre" },
+    { code: "LK", price_lkr: 285, unit: "per litre" },
+  ];
+  const rows = compareLankaIocPrices(cpc, baseline);
+  assert.deepEqual(rows.map(({ code, difference }) => [code, difference]), [
+    ["petrol_92", -20], ["petrol_95", 0], ["super_diesel", 30], ["auto_diesel", 0],
+  ]);
+  assert.equal(rows[0].differencePct.toFixed(2), "-4.83");
+  assert.equal(compareLankaIocPrices([{ ...cpc[0], unit: "per gallon" }], baseline).length, 0);
 });
 
 test("rejects numeric strings and impossible calendar dates, then accepts corrected rates", async (context) => {

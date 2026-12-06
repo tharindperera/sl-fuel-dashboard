@@ -6,6 +6,7 @@ import {
   useArchiveData,
   useCurrentRates,
   useGlobalOilData,
+  useLankaIocPrices,
   usePipelineStatus,
   useTrendsKpis,
 } from "./hooks/useFuelData";
@@ -39,11 +40,13 @@ export function App() {
   const [activePage, setActivePage] = useState<RoutePage>(parseHashRoute);
   const [language, setLanguage] = useState<LanguageCode>("en");
   const [aboutTrigger, setAboutTrigger] = useState<HTMLButtonElement | null>(null);
+  const [lankaIocOpen, setLankaIocOpen] = useState(false);
 
   const { theme, toggleTheme } = useTheme();
   const strings = getStrings(language);
 
   const currentRatesState = useCurrentRates(activePage === "home");
+  const lankaIoc = useLankaIocPrices(activePage === "home" && lankaIocOpen && currentRatesState.data !== null);
   const pipelineStatus = usePipelineStatus(activePage === "home" || aboutTrigger !== null);
   const archiveState = useArchiveData(activePage === "archive");
   const trendsState = useTrendsKpis(activePage === "trends" || activePage === "analysis");
@@ -89,6 +92,7 @@ export function App() {
             error={currentRatesState.error}
             onRetry={currentRatesState.reload}
             strings={strings}
+            lankaIoc={{ ...lankaIoc, open: lankaIocOpen, onToggle: () => setLankaIocOpen((open) => !open) }}
           />
         )}
 

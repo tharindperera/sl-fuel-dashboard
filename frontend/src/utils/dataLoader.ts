@@ -8,6 +8,7 @@ import type {
   PipelineStatusData,
   TrendsKpisData,
 } from "../types/fuel";
+import type { LankaIocPricesData } from "../types/lankaIoc";
 import type {
   BrentIntradayData,
   CommodityHistoryData,
@@ -100,6 +101,10 @@ function parseCsvMatrix(csvText: string): string[][] {
 
 export async function fetchCurrentRates(): Promise<CurrentRatesData> {
   return fetchJson("data/current_rates.json");
+}
+
+export function fetchLankaIocPrices(): Promise<LankaIocPricesData> {
+  return fetchJson("data/lanka_ioc_prices.json");
 }
 
 export async function fetchPipelineStatus(): Promise<PipelineStatusData> {

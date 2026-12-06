@@ -19,7 +19,7 @@ export function Footer({ onOpenAbout, strings }: FooterProps) {
                 className="h-9 w-9 object-contain object-bottom"
               />
             </div>
-            <span className="font-heading text-xl font-bold tracking-tight text-white">
+            <span lang="en" className="min-w-0 wrap-anywhere font-heading text-xl font-bold tracking-tight text-white">
               CeylonOctane Analytics
             </span>
           </div>
@@ -30,11 +30,11 @@ export function Footer({ onOpenAbout, strings }: FooterProps) {
             className="inline-flex cursor-pointer items-center gap-1.5 pt-1 text-xs font-bold uppercase tracking-wider text-white transition-colors hover:text-sky-100 focus:outline-none focus-visible:underline"
           >
             <span>{strings.footer.aboutPortal}</span>
-            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+            <ArrowRight className="size-3.5 shrink-0" aria-hidden="true" />
           </button>
         </div>
 
-        <div className="mt-4 flex flex-col gap-2 text-xs text-sky-100/90 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-4 flex flex-wrap items-start justify-between gap-x-5 gap-y-2 text-xs text-sky-100/90">
           <p>{strings.footer.copyright}</p>
           <p className="text-sky-200/90">{strings.footer.source}</p>
         </div>

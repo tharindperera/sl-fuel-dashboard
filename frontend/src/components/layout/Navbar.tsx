@@ -45,32 +45,32 @@ export function Navbar({
 
   return (
     <header className="sticky top-0 z-50 border-b border-gray-200 bg-white/95 backdrop-blur-sm transition-colors duration-200 dark:border-slate-800 dark:bg-slate-900/95">
-      <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex min-h-16 max-w-7xl items-center justify-between gap-3 px-4 py-2.5 sm:min-h-20 sm:px-6 lg:px-8">
         {/* Brand Mark */}
         <button
           type="button"
           onClick={() => handleSelectPage("home")}
-          className="flex cursor-pointer items-center gap-3 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary rounded-md py-1"
+          className="flex min-w-0 cursor-pointer items-center gap-2 rounded-md py-1 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary sm:gap-3 xl:shrink-0"
         >
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-sky-200/80 bg-white shadow-sm ring-2 ring-sky-50 dark:border-slate-700 dark:bg-slate-100 dark:ring-sky-950/60">
+          <div className="flex size-9 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-sky-200/80 bg-white shadow-sm ring-2 ring-sky-50 sm:size-10 dark:border-slate-700 dark:bg-slate-100 dark:ring-sky-950/60">
             <img
               src="./logo.png"
               alt="CeylonOctane Analytics logo"
               className="h-9 w-9 object-contain object-bottom"
             />
           </div>
-          <div className="flex flex-col">
-            <span className="font-heading text-base sm:text-xl font-bold leading-none tracking-tight text-slate-900 dark:text-white whitespace-nowrap">
+          <div className="flex min-w-0 flex-col">
+            <span lang="en" className="font-heading text-sm font-bold leading-tight tracking-tight text-slate-900 min-[360px]:text-base sm:text-xl xl:whitespace-nowrap dark:text-white">
               CeylonOctane Analytics
             </span>
-            <span className="mt-1 text-[10px] sm:text-[11px] font-semibold tracking-wider text-slate-400 dark:text-slate-400 uppercase whitespace-nowrap">
+            <span className="mt-0.5 text-[10px] font-semibold uppercase leading-snug tracking-wider text-slate-500 max-[359px]:hidden sm:text-[11px] dark:text-slate-400">
               {strings.nav.portalSubtitle}
             </span>
           </div>
         </button>
 
         {/* Center Navigation Links (Desktop) */}
-        <nav aria-label={t("Primary navigation")} className="hidden xl:flex items-center gap-5">
+        <nav aria-label={t("Primary navigation")} className="hidden min-w-0 flex-1 items-stretch justify-center gap-1 xl:flex 2xl:gap-2">
           {navItems.map((item) => {
             const isActive = activePage === item.id;
             return (
@@ -79,7 +79,7 @@ export function Navbar({
                 type="button"
                 onClick={() => handleSelectPage(item.id)}
                 aria-current={isActive ? "page" : undefined}
-                className={`relative cursor-pointer py-2 text-xs font-semibold tracking-wide whitespace-nowrap transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary rounded-sm ${
+                className={`relative min-w-min cursor-pointer rounded-sm px-1.5 py-2 text-center text-xs font-semibold leading-snug wrap-normal tracking-wide transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary ${
                   isActive
                     ? "text-brand-primary font-bold dark:text-sky-400"
                     : "text-slate-700 hover:text-brand-primary dark:text-slate-300 dark:hover:text-sky-400"
@@ -98,18 +98,18 @@ export function Navbar({
         </nav>
 
         {/* Right Controls */}
-        <div className="flex items-center gap-2.5 sm:gap-3">
+        <div className="flex shrink-0 items-center gap-2 sm:gap-2.5">
           {/* Language Selector */}
-          <div className="relative hidden sm:block">
+          <div className="relative hidden md:block">
             <select
               aria-label={t("Select Language")}
               value={language}
               onChange={(e) => onLanguageChange(e.target.value as LanguageCode)}
-              className="appearance-none cursor-pointer rounded border border-gray-300 bg-white pl-3 pr-8 py-1.5 text-xs font-semibold text-slate-700 transition-colors hover:border-gray-400 focus:border-brand-primary focus:outline-none focus:ring-2 focus:ring-brand-primary/20 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:border-slate-600"
+              className="h-8 w-27 cursor-pointer appearance-none rounded border border-gray-300 bg-white pr-7 pl-2.5 text-xs font-semibold text-slate-700 transition-colors hover:border-gray-400 focus:border-brand-primary focus:outline-none focus:ring-2 focus:ring-brand-primary/20 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:border-slate-600"
             >
               <option value="en" lang="en">English</option>
-              <option value="si" lang="si">සිංහල (Sinhala)</option>
-              <option value="ta" lang="ta">தமிழ் (Tamil)</option>
+              <option value="si" lang="si">සිංහල</option>
+              <option value="ta" lang="ta">தமிழ்</option>
             </select>
             <ChevronDown
               className="pointer-events-none absolute right-2 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-500 dark:text-slate-400"
@@ -132,10 +132,10 @@ export function Navbar({
           <button
             type="button"
             onClick={(event) => onOpenAbout(event.currentTarget)}
-            className="hidden sm:inline-flex cursor-pointer items-center gap-2 rounded bg-brand-primary px-4 py-2 text-xs font-bold uppercase tracking-wider text-white shadow-sm whitespace-nowrap transition-colors duration-150 hover:bg-brand-primary-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900"
+            className="hidden h-8 shrink-0 cursor-pointer items-center gap-2 rounded bg-brand-primary px-3 text-xs font-bold whitespace-nowrap uppercase leading-snug tracking-wider text-white shadow-sm transition-colors duration-150 hover:bg-brand-primary-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary focus-visible:ring-offset-2 md:inline-flex dark:focus-visible:ring-offset-slate-900"
           >
             <span>{strings.nav.aboutPortal}</span>
-            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+            <ArrowRight className="size-3.5 shrink-0" aria-hidden="true" />
           </button>
 
           {/* Mobile Drawer Trigger */}
@@ -154,7 +154,7 @@ export function Navbar({
 
       {/* Mobile Navigation Drawer */}
       {mobileMenuOpen && (
-        <div className="border-t border-gray-200 bg-white px-4 py-4 xl:hidden dark:border-slate-800 dark:bg-slate-900">
+        <div className="max-h-[calc(100dvh-5rem)] overflow-y-auto border-t border-gray-200 bg-white px-4 py-4 xl:hidden dark:border-slate-800 dark:bg-slate-900">
           <nav aria-label={t("Mobile navigation")} className="flex flex-col space-y-1">
             {navItems.map((item) => {
               const isActive = activePage === item.id;
@@ -163,29 +163,29 @@ export function Navbar({
                   key={item.id}
                   type="button"
                   onClick={() => handleSelectPage(item.id)}
-                  className={`flex items-center justify-between rounded-md px-3 py-2.5 text-left text-xs font-bold tracking-wider uppercase transition-colors ${
+                  className={`flex items-center justify-between gap-2 rounded-md px-3 py-2.5 text-left text-xs font-bold tracking-wider uppercase transition-colors ${
                     isActive
                       ? "bg-sky-50 text-brand-primary dark:bg-sky-950/50 dark:text-sky-400"
                       : "text-slate-700 hover:bg-slate-50 dark:text-slate-300 dark:hover:bg-slate-800"
                   }`}
                 >
                   <span>{item.label}</span>
-                  {isActive && <span className="h-1.5 w-1.5 rounded-full bg-brand-primary dark:bg-sky-400" />}
+                  {isActive && <span className="size-1.5 shrink-0 rounded-full bg-brand-primary dark:bg-sky-400" />}
                 </button>
               );
             })}
           </nav>
 
-          <div className="mt-4 flex items-center justify-between gap-3 border-t border-gray-100 pt-4 dark:border-slate-800">
+          <div className="mt-4 flex flex-wrap items-stretch gap-3 border-t border-gray-100 pt-4 md:hidden dark:border-slate-800">
             <select
               aria-label={t("Select Language")}
               value={language}
               onChange={(e) => onLanguageChange(e.target.value as LanguageCode)}
-              className="flex-1 rounded border border-gray-300 bg-white px-3 py-2 text-xs font-semibold text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+              className="min-w-24 flex-1 rounded border border-gray-300 bg-white px-3 py-2 text-xs font-semibold text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
             >
               <option value="en" lang="en">English</option>
-              <option value="si" lang="si">සිංහල (Sinhala)</option>
-              <option value="ta" lang="ta">தமிழ் (Tamil)</option>
+              <option value="si" lang="si">සිංහල</option>
+              <option value="ta" lang="ta">தமிழ்</option>
             </select>
             <button
               type="button"
@@ -193,10 +193,10 @@ export function Navbar({
                 setMobileMenuOpen(false);
                 onOpenAbout(mobileMenuButton.current ?? event.currentTarget);
               }}
-              className="inline-flex items-center gap-1.5 rounded bg-brand-primary px-4 py-2 text-xs font-bold uppercase tracking-wider text-white whitespace-nowrap hover:bg-brand-primary-hover"
+              className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded bg-brand-primary px-2 py-2 text-xs font-bold whitespace-nowrap uppercase leading-snug tracking-wider text-white hover:bg-brand-primary-hover"
             >
               <span>{strings.nav.aboutPortal}</span>
-              <ArrowRight className="h-3.5 w-3.5" />
+              <ArrowRight className="size-3.5 shrink-0" aria-hidden="true" />
             </button>
           </div>
         </div>

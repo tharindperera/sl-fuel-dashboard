@@ -22,6 +22,7 @@ interface AnalysisPageProps {
 }
 
 type CategoryFilter = "all" | "White Oil" | "Black Oil";
+const insightCardClass = "brand-top-border grid gap-y-2.5 rounded-xl border border-gray-200 bg-white p-5 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-gray-300 hover:shadow-md sm:row-span-4 sm:grid-rows-subgrid dark:border-slate-800 dark:bg-slate-900 dark:hover:border-slate-700";
 
 export function AnalysisPage({ data, loading, error, onRetry }: AnalysisPageProps) {
   const { t, label, dataError } = useLanguage();
@@ -122,8 +123,8 @@ export function AnalysisPage({ data, loading, error, onRetry }: AnalysisPageProp
   return (
     <div className="space-y-9">
       {/* Header */}
-      <section className="flex flex-col justify-between gap-6 border-b border-gray-200 pb-7 md:flex-row md:items-end dark:border-slate-800">
-        <div className="max-w-3xl space-y-2">
+      <section className="flex flex-col justify-between gap-6 border-b border-gray-200 pb-7 lg:flex-row lg:items-end dark:border-slate-800">
+        <div className="min-w-0 max-w-3xl space-y-2">
           <div className="flex flex-wrap items-center gap-2 font-heading text-xs font-bold uppercase tracking-wider text-brand-primary dark:text-sky-400">
             <span className="inline-block h-2 w-2 rounded-full bg-brand-primary dark:bg-sky-400" />
             <span>{t("Tariff Intelligence")}</span>
@@ -132,7 +133,7 @@ export function AnalysisPage({ data, loading, error, onRetry }: AnalysisPageProp
               {t("Comparative Market Analytics")}
             </span>
           </div>
-          <h1 className="font-heading text-3xl sm:text-5xl font-extrabold uppercase leading-none tracking-tight text-slate-900 dark:text-white">
+          <h1 className="font-heading text-3xl font-extrabold uppercase leading-tight tracking-tight text-slate-900 sm:text-5xl dark:text-white">
             {t("Market & Tariff Analysis")}
           </h1>
           <p className="text-sm sm:text-base leading-relaxed text-slate-600 dark:text-slate-300">
@@ -140,48 +141,47 @@ export function AnalysisPage({ data, loading, error, onRetry }: AnalysisPageProp
           </p>
         </div>
 
-        <div className="flex items-center gap-4 self-start rounded-xl border border-gray-200 bg-white px-5 py-3.5 shadow-xs md:self-end shrink-0 dark:border-slate-800 dark:bg-slate-900">
+        <dl className="grid max-w-full grid-cols-[auto_minmax(0,1fr)] items-center gap-3 self-start rounded-xl border border-gray-200 bg-white px-4 py-3.5 shadow-xs lg:max-w-[36%] lg:shrink-0 lg:self-end dark:border-slate-800 dark:bg-slate-900">
           <div>
-            <p className="font-heading text-[10px] font-bold uppercase tracking-widest text-slate-400 whitespace-nowrap">
+            <dt className="font-heading text-[10px] font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400">
               {t("Latest Revision")}
-            </p>
-            <p className="tabular-nums mt-0.5 font-mono text-sm font-bold text-slate-900 whitespace-nowrap dark:text-white">
+            </dt>
+            <dd className="tabular-nums mt-0.5 font-mono text-sm font-bold whitespace-nowrap text-slate-900 dark:text-white">
               {data.latest_revision_date}
-            </p>
+            </dd>
           </div>
-          <div className="h-7 w-px bg-gray-200 dark:bg-slate-800" />
-          <div>
-            <p className="font-heading text-[10px] font-bold uppercase tracking-widest text-slate-400 whitespace-nowrap">
+          <div className="min-w-0 border-l border-gray-200 pl-3 dark:border-slate-800">
+            <dt className="font-heading text-[10px] font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400">
               {t("Coverage")}
-            </p>
-            <p className="tabular-nums mt-0.5 font-heading text-sm font-bold text-brand-primary whitespace-nowrap dark:text-sky-400">
+            </dt>
+            <dd className="tabular-nums mt-0.5 font-heading text-sm font-bold text-brand-primary dark:text-sky-400">
               {t("{count} Revisions", { count: data.chart_series.length })}
-            </p>
+            </dd>
           </div>
-        </div>
+        </dl>
       </section>
 
       {/* 4 Executive Insight Cards */}
-      <section className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-        <article className="brand-top-border rounded-xl border border-gray-200 bg-white p-5 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-gray-300 hover:shadow-md dark:border-slate-800 dark:bg-slate-900 dark:hover:border-slate-700">
-          <div className="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-            <span>{t("Top YTD Mover")}</span>
-            <TrendingUp className="h-4 w-4 text-brand-primary dark:text-sky-400" aria-hidden="true" />
+      <section className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4">
+        <article className={insightCardClass}>
+          <div className="flex items-start justify-between gap-3 text-xs font-bold uppercase leading-snug tracking-wider text-slate-500 dark:text-slate-400">
+            <p>{t("Top YTD Mover")}</p>
+            <TrendingUp className="size-4 shrink-0 text-brand-primary dark:text-sky-400" aria-hidden="true" />
           </div>
-          <p className="mt-3 font-heading text-lg font-bold text-slate-900 dark:text-white">
+          <p className="font-heading text-lg font-bold text-slate-900 dark:text-white">
             {analytics.topYtdMover.code} · {label(analytics.topYtdMover.vis.shortLabel)}
           </p>
-          <div className="tabular-nums mt-2 flex items-baseline gap-2">
-            <span className="font-heading text-2xl font-extrabold text-brand-primary dark:text-sky-400">
+          <div className="tabular-nums flex flex-wrap items-baseline gap-x-2 gap-y-1 self-start">
+            <span className="font-heading text-2xl font-extrabold whitespace-nowrap text-brand-primary dark:text-sky-400">
               {analytics.topYtdMover.stats.ytd_change_pct > 0 ? "+" : ""}
               {analytics.topYtdMover.stats.ytd_change_pct}%
             </span>
-            <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">
+            <span className="text-xs font-semibold whitespace-nowrap text-slate-500 dark:text-slate-400">
               ({analytics.topYtdMover.stats.ytd_change_lkr > 0 ? "+" : ""}{t("Rs.")}{" "}
               {analytics.topYtdMover.stats.ytd_change_lkr})
             </span>
           </div>
-          <p className="tabular-nums mt-2 text-[11px] text-slate-400 dark:text-slate-500">
+          <p className="tabular-nums text-xs text-slate-500 dark:text-slate-400">
             {t("Since {date} (Rs. {price})", {
               date: analytics.topYtdMover.stats.ytd_baseline_date,
               price: analytics.topYtdMover.stats.ytd_baseline_price_lkr,
@@ -189,45 +189,44 @@ export function AnalysisPage({ data, loading, error, onRetry }: AnalysisPageProp
           </p>
         </article>
 
-        <article className="brand-top-border rounded-xl border border-gray-200 bg-white p-5 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-gray-300 hover:shadow-md dark:border-slate-800 dark:bg-slate-900 dark:hover:border-slate-700">
-          <div className="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-            <span>{t("Most Active (12M)")}</span>
-            <Activity className="h-4 w-4 text-[#0055ff] dark:text-blue-400" aria-hidden="true" />
+        <article className={insightCardClass}>
+          <div className="flex items-start justify-between gap-3 text-xs font-bold uppercase leading-snug tracking-wider text-slate-500 dark:text-slate-400">
+            <p>{t("Most Active (12M)")}</p>
+            <Activity className="size-4 shrink-0 text-[#0055ff] dark:text-blue-400" aria-hidden="true" />
           </div>
-          <p className="mt-3 font-heading text-lg font-bold text-slate-900 dark:text-white">
+          <p className="font-heading text-lg font-bold text-slate-900 dark:text-white">
             {analytics.mostRevised.code} · {label(analytics.mostRevised.vis.shortLabel)}
           </p>
-          <p className="tabular-nums mt-2 font-heading text-lg font-bold text-slate-900 dark:text-white">
+          <p className="tabular-nums self-start font-heading text-lg font-bold text-slate-900 dark:text-white">
             {t("{count} price adjustments", { count: analytics.mostRevised.stats.price_changes_last_12_months })}
           </p>
-          <p className="tabular-nums mt-2 text-[11px] text-slate-400 dark:text-slate-500">
+          <p className="tabular-nums text-xs text-slate-500 dark:text-slate-400">
             {t("Out of {count} total revisions in last 12 months", { count: data.summary_stats.revisions_last_12_months })}
           </p>
         </article>
 
-        <article className="brand-top-border rounded-xl border border-gray-200 bg-white p-5 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-gray-300 hover:shadow-md dark:border-slate-800 dark:bg-slate-900 dark:hover:border-slate-700">
-          <div className="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-            <span>{t("Octane Spread")}</span>
-            <Layers className="h-4 w-4 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
+        <article className={insightCardClass}>
+          <div className="flex items-start justify-between gap-3 text-xs font-bold uppercase leading-snug tracking-wider text-slate-500 dark:text-slate-400">
+            <p>{t("Octane Spread")}</p>
+            <Layers className="size-4 shrink-0 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
           </div>
-          <p className="mt-3 font-heading text-lg font-bold text-slate-900 dark:text-white">
+          <p className="font-heading text-lg font-bold text-slate-900 dark:text-white">
             LP 95 − LP 92
           </p>
-          <div className="tabular-nums mt-2 flex items-baseline gap-2">
-            <span className="font-heading text-2xl font-extrabold text-slate-900 dark:text-white">
+          <div className="tabular-nums flex flex-wrap items-baseline gap-x-2 gap-y-1 self-start">
+            <span className="font-heading text-2xl font-extrabold whitespace-nowrap text-slate-900 dark:text-white">
               {t("Rs.")} {analytics.petrolSpread}
             </span>
-            <span className="inline-flex items-center gap-0.5 text-xs font-semibold text-slate-500 dark:text-slate-400">
+            <span className="inline-flex min-w-0 max-w-full items-center gap-1 text-xs font-semibold text-slate-500 dark:text-slate-400">
               {analytics.petrolSpreadDelta >= 0 ? (
-                <ArrowUpRight className="h-3.5 w-3.5 text-red-600 dark:text-red-400" />
+                <ArrowUpRight className="size-3.5 shrink-0 text-red-600 dark:text-red-400" aria-hidden="true" />
               ) : (
-                <ArrowDownRight className="h-3.5 w-3.5 text-emerald-600" />
+                <ArrowDownRight className="size-3.5 shrink-0 text-emerald-600" aria-hidden="true" />
               )}
-              {analytics.petrolSpreadDelta >= 0 ? "+" : ""}
-              {analytics.petrolSpreadDelta} {t("vs prev")}
+              <span className="min-w-0 wrap-anywhere">{analytics.petrolSpreadDelta >= 0 ? "+" : ""}{analytics.petrolSpreadDelta} {t("vs prev")}</span>
             </span>
           </div>
-          <p className="tabular-nums mt-2 text-[11px] text-slate-400 dark:text-slate-500">
+          <p className="tabular-nums text-xs text-slate-500 dark:text-slate-400">
             {t("Rs. {first} vs Rs. {second}", {
               first: data.latest_tariffs["LP 95"]?.price_lkr ?? "—",
               second: data.latest_tariffs["LP 92"]?.price_lkr ?? "—",
@@ -235,29 +234,28 @@ export function AnalysisPage({ data, loading, error, onRetry }: AnalysisPageProp
           </p>
         </article>
 
-        <article className="brand-top-border rounded-xl border border-gray-200 bg-white p-5 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-gray-300 hover:shadow-md dark:border-slate-800 dark:bg-slate-900 dark:hover:border-slate-700">
-          <div className="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-            <span>{t("Diesel Spread")}</span>
-            <BarChart3 className="h-4 w-4 text-purple-600 dark:text-purple-400" aria-hidden="true" />
+        <article className={insightCardClass}>
+          <div className="flex items-start justify-between gap-3 text-xs font-bold uppercase leading-snug tracking-wider text-slate-500 dark:text-slate-400">
+            <p>{t("Diesel Spread")}</p>
+            <BarChart3 className="size-4 shrink-0 text-purple-600 dark:text-purple-400" aria-hidden="true" />
           </div>
-          <p className="mt-3 font-heading text-lg font-bold text-slate-900 dark:text-white">
+          <p className="font-heading text-lg font-bold text-slate-900 dark:text-white">
             LSD − LAD
           </p>
-          <div className="tabular-nums mt-2 flex items-baseline gap-2">
-            <span className="font-heading text-2xl font-extrabold text-slate-900 dark:text-white">
+          <div className="tabular-nums flex flex-wrap items-baseline gap-x-2 gap-y-1 self-start">
+            <span className="font-heading text-2xl font-extrabold whitespace-nowrap text-slate-900 dark:text-white">
               {t("Rs.")} {analytics.dieselSpread}
             </span>
-            <span className="inline-flex items-center gap-0.5 text-xs font-semibold text-slate-500 dark:text-slate-400">
+            <span className="inline-flex min-w-0 max-w-full items-center gap-1 text-xs font-semibold text-slate-500 dark:text-slate-400">
               {analytics.dieselSpreadDelta >= 0 ? (
-                <ArrowUpRight className="h-3.5 w-3.5 text-red-600 dark:text-red-400" />
+                <ArrowUpRight className="size-3.5 shrink-0 text-red-600 dark:text-red-400" aria-hidden="true" />
               ) : (
-                <ArrowDownRight className="h-3.5 w-3.5 text-emerald-600" />
+                <ArrowDownRight className="size-3.5 shrink-0 text-emerald-600" aria-hidden="true" />
               )}
-              {analytics.dieselSpreadDelta >= 0 ? "+" : ""}
-              {analytics.dieselSpreadDelta} {t("vs prev")}
+              <span className="min-w-0 wrap-anywhere">{analytics.dieselSpreadDelta >= 0 ? "+" : ""}{analytics.dieselSpreadDelta} {t("vs prev")}</span>
             </span>
           </div>
-          <p className="tabular-nums mt-2 text-[11px] text-slate-400 dark:text-slate-500">
+          <p className="tabular-nums text-xs text-slate-500 dark:text-slate-400">
             {t("Rs. {first} vs Rs. {second}", {
               first: data.latest_tariffs["LSD"]?.price_lkr ?? "—",
               second: data.latest_tariffs["LAD"]?.price_lkr ?? "—",
@@ -269,7 +267,7 @@ export function AnalysisPage({ data, loading, error, onRetry }: AnalysisPageProp
       {/* 12-Month Range Bars + Annual Revision Cadence */}
       <section className="grid grid-cols-1 gap-6 lg:grid-cols-12">
         {/* 12-Month Trading Range */}
-        <div className="rounded-xl border border-gray-200 bg-white p-6 shadow-xs lg:col-span-7 dark:border-slate-800 dark:bg-slate-900">
+        <div className="min-w-0 rounded-xl border border-gray-200 bg-white p-4 shadow-xs sm:p-6 lg:col-span-7 dark:border-slate-800 dark:bg-slate-900">
           <div className="mb-5 flex flex-wrap items-center justify-between gap-2 border-b border-gray-100 pb-3.5 dark:border-slate-800">
             <div>
               <h2 className="font-heading text-lg font-bold uppercase tracking-tight text-slate-900 dark:text-white">
@@ -297,7 +295,7 @@ export function AnalysisPage({ data, loading, error, onRetry }: AnalysisPageProp
 
               return (
                 <div key={code} className="space-y-1.5">
-                  <div className="flex items-center justify-between text-xs">
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                     <div className="flex items-center gap-2">
                       <span
                         className="h-2 w-2 rounded-full"
@@ -352,9 +350,9 @@ export function AnalysisPage({ data, loading, error, onRetry }: AnalysisPageProp
         </div>
 
         {/* Annual Revision Cadence */}
-        <div className="flex flex-col justify-between rounded-xl border border-gray-200 bg-white p-6 shadow-xs lg:col-span-5 dark:border-slate-800 dark:bg-slate-900">
+        <div className="flex min-w-0 flex-col justify-between rounded-xl border border-gray-200 bg-white p-4 shadow-xs sm:p-6 lg:col-span-5 dark:border-slate-800 dark:bg-slate-900">
           <div>
-            <div className="mb-5 flex items-center justify-between border-b border-gray-100 pb-3.5 dark:border-slate-800">
+            <div className="mb-5 flex flex-wrap items-start justify-between gap-2 border-b border-gray-100 pb-3.5 dark:border-slate-800">
               <div>
                 <h2 className="font-heading text-lg font-bold uppercase tracking-tight text-slate-900 dark:text-white">
                   {t("Annual Revision Cadence")}
@@ -370,7 +368,7 @@ export function AnalysisPage({ data, loading, error, onRetry }: AnalysisPageProp
               )}
             </div>
 
-            <div className="flex h-56 items-end justify-between gap-1.5 pt-4">
+            <div className="flex h-56 items-end justify-between gap-1 pt-4 sm:gap-1.5">
               {analytics.yearlyCadence.map(({ year, count }) => {
                 const heightPct = Math.max(8, (count / analytics.maxAnnualRevisions) * 100);
                 const isPeak = count === analytics.maxAnnualRevisions;
@@ -411,7 +409,7 @@ export function AnalysisPage({ data, loading, error, onRetry }: AnalysisPageProp
 
       {/* Full 9-Grade Performance Matrix */}
       <section className="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
-        <div className="flex flex-col justify-between gap-4 border-b border-gray-200 bg-slate-50/80 p-5 sm:flex-row sm:items-center dark:border-slate-800 dark:bg-slate-800/40">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-gray-200 bg-slate-50/80 p-4 sm:p-5 dark:border-slate-800 dark:bg-slate-800/40">
           <div>
             <h2 className="font-heading text-xl font-bold tracking-tight text-slate-900 dark:text-white">
               {t("Comprehensive Grade Performance Matrix")}
@@ -424,7 +422,7 @@ export function AnalysisPage({ data, loading, error, onRetry }: AnalysisPageProp
           <div
             role="group"
             aria-label={t("Filter category")}
-            className="inline-flex self-start rounded-lg border border-gray-200 bg-white p-1 sm:self-center dark:border-slate-700 dark:bg-slate-900"
+            className="flex max-w-full flex-wrap gap-1 rounded-lg border border-gray-200 bg-white p-1 dark:border-slate-700 dark:bg-slate-900"
           >
             {(["all", "White Oil", "Black Oil"] as CategoryFilter[]).map((cat) => (
               <button
@@ -467,12 +465,12 @@ export function AnalysisPage({ data, loading, error, onRetry }: AnalysisPageProp
                   className="group transition-colors hover:bg-slate-50 dark:hover:bg-slate-800/60"
                 >
                   <td className="sticky left-0 z-10 bg-white py-3.5 px-4 whitespace-nowrap shadow-[2px_0_6px_-2px_rgba(15,23,42,0.06)] group-hover:bg-slate-50 dark:bg-slate-900 dark:group-hover:bg-slate-800">
-                    <div className="flex items-center gap-2">
+                    <div className="flex w-32 items-start gap-2 whitespace-normal sm:w-44">
                       <span
-                        className="h-2.5 w-2.5 shrink-0 rounded-full"
+                        className="mt-1 size-2.5 shrink-0 rounded-full"
                         style={{ backgroundColor: vis.color }}
                       />
-                      <div>
+                      <div className="min-w-0">
                         <p className="font-heading font-bold text-slate-900 dark:text-white">
                           {code}
                         </p>

@@ -5,6 +5,7 @@ import type { CurrentRatesData } from "../types/fuel";
 import { formatColomboDate, formatColomboTimestamp } from "../utils/formatters";
 import { RateCard } from "../components/home/RateCard";
 import { HomeSkeletonGrid } from "../components/home/SkeletonGrid";
+import { LankaIocPrices, type LankaIocPricesProps } from "../components/home/LankaIocPrices";
 
 interface HomePageProps {
   data: CurrentRatesData | null;
@@ -12,9 +13,10 @@ interface HomePageProps {
   error: Error | null;
   onRetry: () => void;
   strings: UiStrings;
+  lankaIoc: Omit<LankaIocPricesProps, "cpc">;
 }
 
-export function HomePage({ data, loading, error, onRetry, strings }: HomePageProps) {
+export function HomePage({ data, loading, error, onRetry, strings, lankaIoc }: HomePageProps) {
   const { t, dataError, locale } = useLanguage();
   if (loading) {
     return <HomeSkeletonGrid />;
@@ -53,7 +55,7 @@ export function HomePage({ data, loading, error, onRetry, strings }: HomePagePro
     <div className="space-y-10">
       {/* Top Headline & Live Status Card */}
       <section className="flex flex-col justify-between gap-6 border-b border-gray-200/80 pb-9 md:flex-row md:items-start dark:border-slate-800">
-        <div>
+        <div className="min-w-0">
           <h1 className="font-heading text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white">
             {strings.home.title}
           </h1>
@@ -65,12 +67,12 @@ export function HomePage({ data, loading, error, onRetry, strings }: HomePagePro
           </p>
         </div>
 
-        <div className="flex items-center gap-3.5 self-start rounded border border-gray-200 bg-white px-5 py-3.5 shadow-xs dark:border-slate-800 dark:bg-slate-900">
+        <div className="flex max-w-full min-w-0 items-center gap-3.5 self-start rounded border border-gray-200 bg-white px-4 py-3.5 shadow-xs sm:px-5 md:max-w-[36%] dark:border-slate-800 dark:bg-slate-900">
           <span className="relative flex h-3 w-3 shrink-0" aria-hidden="true">
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
             <span className="relative inline-flex h-3 w-3 rounded-full bg-emerald-500" />
           </span>
-          <div className="text-left">
+          <div className="min-w-0 text-left">
             <p className="text-xs font-bold leading-tight text-slate-900 dark:text-white">
               {strings.home.liveStatusTitle}
             </p>
@@ -143,6 +145,8 @@ export function HomePage({ data, loading, error, onRetry, strings }: HomePagePro
           </div>
         </section>
       )}
+
+      <LankaIocPrices cpc={data} {...lankaIoc} />
     </div>
   );
 }

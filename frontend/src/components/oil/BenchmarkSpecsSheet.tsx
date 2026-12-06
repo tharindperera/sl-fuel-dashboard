@@ -40,7 +40,7 @@ export function BenchmarkSpecsSheet({ kpis }: BenchmarkSpecsSheetProps) {
         </p>
       </div>
 
-      <div className="grid grid-cols-2 gap-3 border-t border-gray-200 pt-5 font-heading sm:grid-cols-3 lg:grid-cols-7 dark:border-slate-800">
+      <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,8.5rem),1fr))] gap-3 border-t border-gray-200 pt-5 font-heading wrap-anywhere dark:border-slate-800">
         <div className="flex flex-col justify-between rounded-lg border border-gray-200 bg-slate-50 p-3.5 dark:border-slate-800 dark:bg-slate-800/60">
           <span className="block text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
             {t("Actual")}
@@ -105,7 +105,7 @@ export function BenchmarkSpecsSheet({ kpis }: BenchmarkSpecsSheetProps) {
           </span>
         </div>
 
-        <div className="col-span-2 flex flex-col justify-between rounded-lg bg-slate-900 p-3.5 text-white sm:col-span-1 dark:bg-slate-950 dark:border dark:border-slate-800">
+        <div className="flex flex-col justify-between rounded-lg bg-slate-900 p-3.5 text-white dark:bg-slate-950 dark:border dark:border-slate-800">
           <span className="block text-[10px] font-bold uppercase tracking-wider text-slate-300">
             {t("Frequency")}
           </span>

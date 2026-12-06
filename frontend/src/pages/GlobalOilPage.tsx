@@ -111,7 +111,7 @@ export function GlobalOilPage({
     <div className="space-y-8">
       {/* Benchmark overview */}
       <section className="flex flex-col justify-between gap-6 border-b-2 border-slate-900 pb-6 lg:flex-row lg:items-end dark:border-slate-700">
-        <div className="space-y-2.5">
+        <div className="min-w-0 space-y-2.5">
           <p className="font-heading text-xs font-bold uppercase tracking-widest text-brand-primary dark:text-sky-400">
             {t("Global Energy Benchmarks")}
           </p>
@@ -125,11 +125,11 @@ export function GlobalOilPage({
           </p>
         </div>
 
-        <div className="flex shrink-0 items-center gap-3 self-start rounded border border-gray-200 bg-slate-100 px-3 py-2 font-heading text-xs font-semibold lg:self-end dark:border-slate-800 dark:bg-slate-800/80">
-          <span className="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
+        <div className="flex max-w-full flex-wrap items-baseline gap-x-3 gap-y-1 self-start rounded border border-gray-200 bg-slate-100 px-3 py-2 font-heading text-xs font-semibold lg:max-w-[33%] lg:shrink-0 lg:self-end dark:border-slate-800 dark:bg-slate-800/80">
+          <span className="wrap-anywhere text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
             {t("Benchmark")}
           </span>
-          <span className="font-bold text-slate-900 dark:text-white">{label(kpis.benchmark_label)}</span>
+          <span className="wrap-anywhere font-bold text-slate-900 dark:text-white">{label(kpis.benchmark_label)}</span>
         </div>
       </section>
 
@@ -190,7 +190,7 @@ export function GlobalOilPage({
           </dl>
         </div>
 
-        <div className="grid grid-cols-2 gap-3.5 md:grid-cols-4">
+        <div className="grid grid-cols-1 gap-3.5 min-[360px]:grid-cols-2 lg:grid-cols-4">
           {priceChanges.map(({ label, value, unit, period }) => (
             <div
               key={label}
@@ -200,7 +200,7 @@ export function GlobalOilPage({
                 {label}
               </h3>
               <p
-                className={`mt-1.5 flex items-center gap-1 tabular-nums font-heading text-2xl font-extrabold tracking-tight sm:text-3xl ${
+                className={`mt-1.5 flex flex-wrap items-center gap-1 tabular-nums font-heading text-2xl font-extrabold tracking-tight sm:text-3xl ${
                   value >= 0 ? "text-blue-700 dark:text-blue-400" : "text-red-600 dark:text-red-400"
                 }`}
               >
@@ -209,7 +209,7 @@ export function GlobalOilPage({
                 ) : (
                   <ArrowDown className="size-4 shrink-0" aria-hidden="true" />
                 )}
-                <span>{formatSignedChange(value)}{unit}</span>
+                <span className="whitespace-nowrap">{formatSignedChange(value)}{unit}</span>
               </p>
               <p className="mt-1 tabular-nums text-xs text-slate-600 dark:text-slate-400">{period}</p>
             </div>
@@ -227,7 +227,7 @@ export function GlobalOilPage({
             </p>
             <p className="mt-1 flex items-center gap-1.5 text-xs font-semibold text-amber-300">
               <Info className="size-3 shrink-0" aria-hidden="true" />
-              <span>{label(kpis.trend_outlook.badge)}</span>
+              <span className="min-w-0 wrap-anywhere">{label(kpis.trend_outlook.badge)}</span>
               <span className="sr-only">{label(kpis.trend_outlook.subtitle)}</span>
             </p>
           </div>

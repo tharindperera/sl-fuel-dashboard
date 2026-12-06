@@ -77,8 +77,8 @@ export function TrendsPage({ data, loading, error, onRetry }: TrendsPageProps) {
   return (
     <div className="space-y-10">
       {/* Header & Metadata Strip */}
-      <section className="flex flex-col justify-between gap-6 border-b border-gray-200 pb-7 md:flex-row md:items-end dark:border-slate-800">
-        <div className="max-w-3xl space-y-2">
+      <section className="flex flex-col justify-between gap-6 border-b border-gray-200 pb-7 lg:flex-row lg:items-end dark:border-slate-800">
+        <div className="min-w-0 max-w-3xl space-y-2">
           <div className="flex flex-wrap items-center gap-2 font-heading text-xs font-bold uppercase tracking-wider text-brand-primary dark:text-sky-400">
             <span className="inline-block h-2 w-2 rounded-full bg-brand-primary dark:bg-sky-400" />
             <span>{t("National Pricing Intelligence")}</span>
@@ -87,7 +87,7 @@ export function TrendsPage({ data, loading, error, onRetry }: TrendsPageProps) {
               {t("Real-Time Market Trajectory")}
             </span>
           </div>
-          <h1 className="font-heading text-3xl sm:text-5xl font-extrabold uppercase leading-none tracking-tight text-slate-900 dark:text-white">
+          <h1 className="font-heading text-3xl font-extrabold uppercase leading-tight tracking-tight text-slate-900 sm:text-5xl dark:text-white">
             {t("Fuel Price Trend")}
           </h1>
           <p className="text-sm sm:text-base leading-relaxed text-slate-600 dark:text-slate-300">
@@ -95,28 +95,26 @@ export function TrendsPage({ data, loading, error, onRetry }: TrendsPageProps) {
           </p>
         </div>
 
-        <div className="flex items-center gap-5 self-start rounded-xl border border-gray-200 bg-white p-4 shadow-xs md:self-end shrink-0 dark:border-slate-800 dark:bg-slate-900">
-          <div className="flex flex-col">
-            <span className="font-heading text-[10px] font-bold uppercase tracking-widest text-slate-400 whitespace-nowrap">
+        <div className="grid max-w-full grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-start gap-3 self-start rounded-xl border border-gray-200 bg-white p-3 shadow-xs sm:p-4 lg:max-w-[40%] lg:shrink-0 lg:self-end dark:border-slate-800 dark:bg-slate-900">
+          <div className="flex min-w-0 flex-col">
+            <span className="wrap-anywhere font-heading text-[10px] font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400">
               {t("Active Tracking")}
             </span>
-            <div className="mt-0.5 flex items-baseline gap-1.5 whitespace-nowrap">
+            <div className="mt-0.5 flex flex-wrap items-baseline gap-x-1.5">
               <span className="tabular-nums font-heading text-2xl font-black text-slate-900 dark:text-white">
                 {showAllGrades ? data.all_grades_count : data.active_tracking_count}
               </span>
-              <span className="font-heading text-xs font-bold uppercase text-slate-500 dark:text-slate-400">
+              <span className="wrap-anywhere font-heading text-xs font-bold uppercase text-slate-500 dark:text-slate-400">
                 {t("Grades")}
               </span>
             </div>
           </div>
 
-          <div className="h-8 w-px bg-gray-200 dark:bg-slate-800" />
-
-          <div className="flex flex-col">
-            <span className="font-heading text-[10px] font-bold uppercase tracking-widest text-slate-400 whitespace-nowrap">
+          <div className="flex min-w-0 flex-col border-l border-gray-200 pl-3 dark:border-slate-800">
+            <span className="wrap-anywhere font-heading text-[10px] font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400">
               {t("12M Revisions")}
             </span>
-            <span className="tabular-nums mt-1 inline-block rounded-full border border-sky-100 bg-sky-50 px-2.5 py-0.5 font-heading text-xs font-bold uppercase text-brand-primary whitespace-nowrap dark:border-sky-900/60 dark:bg-sky-950/50 dark:text-sky-300">
+            <span className="tabular-nums mt-1 inline-block self-start rounded-lg border border-sky-100 bg-sky-50 px-2 py-0.5 font-heading text-xs font-bold wrap-anywhere uppercase text-brand-primary dark:border-sky-900/60 dark:bg-sky-950/50 dark:text-sky-300">
               {t("{count} Official Updates", { count: data.summary_stats.revisions_last_12_months })}
             </span>
           </div>
@@ -142,7 +140,7 @@ export function TrendsPage({ data, loading, error, onRetry }: TrendsPageProps) {
             </button>
           </div>
 
-          <div className="flex items-center gap-2 font-heading text-xs text-slate-500 whitespace-nowrap dark:text-slate-400">
+          <div className="flex flex-wrap items-center gap-2 font-heading text-xs text-slate-500 dark:text-slate-400">
             <span className="font-medium">{t("Latest revision:")}</span>
             <span className="tabular-nums rounded border border-gray-200 bg-white px-2.5 py-0.5 font-mono font-bold text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-white">
               {data.latest_revision_date}
@@ -152,7 +150,7 @@ export function TrendsPage({ data, loading, error, onRetry }: TrendsPageProps) {
 
         <div
           className={`grid grid-cols-1 gap-4 sm:grid-cols-2 ${
-            showAllGrades ? "lg:grid-cols-3" : "lg:grid-cols-5"
+            showAllGrades ? "lg:grid-cols-3" : "lg:grid-cols-3 xl:grid-cols-5"
           }`}
         >
           {displayedCodes.map((code) => {
@@ -165,12 +163,12 @@ export function TrendsPage({ data, loading, error, onRetry }: TrendsPageProps) {
                 className={`flex flex-col justify-between rounded-xl border border-gray-200 border-t-4 ${vis.topBorderClass} bg-white p-5 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md dark:border-slate-800 dark:bg-slate-900`}
               >
                 <div>
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="font-heading text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">
+                  <div className="flex items-start justify-between gap-2">
+                    <span className="min-w-0 wrap-anywhere font-heading text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">
                       {label(vis.shortLabel)}
                     </span>
                     <div
-                      className={`flex h-7 w-7 items-center justify-center rounded-lg ${vis.badgeBgClass} ${vis.badgeTextClass}`}
+                      className={`flex size-7 shrink-0 items-center justify-center rounded-lg ${vis.badgeBgClass} ${vis.badgeTextClass}`}
                     >
                       {getGradeIcon(code)}
                     </div>
@@ -186,7 +184,7 @@ export function TrendsPage({ data, loading, error, onRetry }: TrendsPageProps) {
                   </div>
                 </div>
 
-                <div className="mt-5 flex items-center justify-between border-t border-gray-100 pt-3 dark:border-slate-800">
+                <div className="mt-5 flex flex-wrap items-center justify-between gap-x-2 gap-y-1 border-t border-gray-100 pt-3 dark:border-slate-800">
                   {tariff.status === "increased" ? (
                     <span className="tabular-nums inline-flex items-center gap-1 rounded-full border border-red-200 bg-red-50 px-2.5 py-0.5 font-heading text-xs font-bold text-red-700 whitespace-nowrap dark:border-red-900/60 dark:bg-red-950/50 dark:text-red-300">
                       <ArrowUp className="h-3 w-3" aria-hidden="true" />
@@ -221,7 +219,7 @@ export function TrendsPage({ data, loading, error, onRetry }: TrendsPageProps) {
       />
 
       {/* Highest Prices (All-Time High) */}
-      <section className="rounded-2xl border border-gray-200 bg-slate-50/70 p-6 shadow-xs dark:border-slate-800 dark:bg-slate-900/70">
+      <section className="rounded-2xl border border-gray-200 bg-slate-50/70 p-4 shadow-xs sm:p-6 dark:border-slate-800 dark:bg-slate-900/70">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-gray-200/80 pb-4 dark:border-slate-800">
           <div className="flex items-center gap-2.5">
             <span className="h-2.5 w-2.5 rounded-full bg-brand-primary dark:bg-sky-400" />
@@ -237,7 +235,7 @@ export function TrendsPage({ data, loading, error, onRetry }: TrendsPageProps) {
 
         <div
           className={`grid grid-cols-1 gap-4 sm:grid-cols-2 ${
-            showAllGrades ? "lg:grid-cols-3" : "lg:grid-cols-5"
+            showAllGrades ? "lg:grid-cols-3" : "lg:grid-cols-3 xl:grid-cols-5"
           }`}
         >
           {displayedCodes.map((code) => {
@@ -261,7 +259,7 @@ export function TrendsPage({ data, loading, error, onRetry }: TrendsPageProps) {
                 <div className="tabular-nums mt-2 font-heading text-2xl font-black tracking-tight text-slate-900 dark:text-white">
                   {t("Rs.")} {ath.price_lkr}
                 </div>
-                <div className="tabular-nums mt-1.5 flex items-center justify-between gap-2 font-mono text-[11px] font-medium text-slate-400">
+                <div className="tabular-nums mt-1.5 flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] font-medium text-slate-400">
                   <span className="inline-flex items-center gap-1">
                     <Calendar className="h-3 w-3" aria-hidden="true" />
                     <span>{ath.latest_date}</span>

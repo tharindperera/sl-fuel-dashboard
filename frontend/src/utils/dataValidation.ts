@@ -16,6 +16,7 @@ import type {
   PipelineStatusData,
   TrendsKpisData,
 } from "../types/fuel";
+import { LANKA_IOC_GRADES, LANKA_IOC_SOURCE, type LankaIocPricesData, type LankaIocQuote, type LankaIocRevision } from "../types/lankaIoc";
 import type {
   BrentIntradayData,
   CommodityComparisonRow,
@@ -148,6 +149,17 @@ const currentRates = objectOf<CurrentRatesData>({
   }),
 });
 
+const iocPrice: Validator<number> = (value, path) => {
+  const price = number(value, path);
+  return price >= 1 && price <= 100_000 ? price : invalid(path, "a price from 1 to 100,000 LKR");
+};
+const iocQuote = objectOf<LankaIocQuote>({ price_lkr: iocPrice, effective_from_date: date, effective_from_time: nullable(time) });
+const iocQuotes = objectOf<LankaIocRevision["prices"]>(Object.fromEntries(
+  Object.keys(LANKA_IOC_GRADES).map((grade) => [grade, iocQuote])
+) as Record<keyof LankaIocRevision["prices"], typeof iocQuote>);
+const iocRevisions = arrayOf(objectOf<LankaIocRevision>({ observed_at_sl: timestamp, prices: iocQuotes }), (revision) => Date.parse(revision.observed_at_sl));
+const lankaIoc = objectOf<LankaIocPricesData>({ source_url: oneOf(LANKA_IOC_SOURCE), last_checked_sl: timestamp, revisions: iocRevisions });
+
 const pipelineStatus = objectOf<PipelineStatusData>({
   last_run_sl: timestamp, last_run_utc: timestamp, mode: text, update_applied: flag,
   new_revisions_added: arrayOf(revisionDateLabel), total_csv_rows: count, latest_revision_date: date, warnings: arrayOf(text),
@@ -232,6 +244,15 @@ const intraday = objectOf<BrentIntradayData>({
 
 export const dashboardValidators = {
   "data/current_rates.json": currentRates,
+  "data/lanka_ioc_prices.json": (value: unknown, path: string) => {
+    const dataset = lankaIoc(value, path);
+    const latest = dataset.revisions.at(-1);
+    if (!latest) invalid(`${path}.revisions`, "at least one verified price list");
+    if (Date.parse(latest.observed_at_sl) > Date.parse(dataset.last_checked_sl)) {
+      invalid(`${path}.last_checked_sl`, "a timestamp at or after the latest observation");
+    }
+    return dataset;
+  },
   "data/pipeline_status.json": pipelineStatus,
   "data/archive_meta.json": archiveMeta,
   "data/trends_kpis.json": (value: unknown, path: string) => {

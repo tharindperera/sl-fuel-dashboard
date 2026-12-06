@@ -318,20 +318,20 @@ export function AggregatedPriceChart({
           <div
             role="group"
             aria-label={t("Chart metric")}
-            className="inline-flex items-center rounded-lg border border-gray-200 bg-white p-1 dark:border-slate-700 dark:bg-slate-800"
+            className="inline-flex max-w-full min-w-0 items-stretch rounded-lg border border-gray-200 bg-white p-1 dark:border-slate-700 dark:bg-slate-800"
           >
             <button
               type="button"
               data-metric-btn="val"
               aria-pressed={metric === "val"}
               onClick={() => handleMetricChange("val")}
-              className={`inline-flex cursor-pointer items-center gap-1.5 rounded px-2.5 py-1 font-heading text-xs font-bold uppercase tracking-wider whitespace-nowrap transition-all ${
+              className={`inline-flex min-h-8 min-w-0 flex-1 cursor-pointer items-center justify-center gap-1.5 rounded px-2 py-1 text-center font-heading text-xs font-bold uppercase leading-snug tracking-wider transition-all ${
                 metric === "val"
                   ? "bg-slate-900 text-white shadow-xs dark:bg-brand-primary"
                   : "text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
               }`}
             >
-              <Banknote className="h-3.5 w-3.5" aria-hidden="true" />
+              <Banknote className="size-3.5 shrink-0" aria-hidden="true" />
               <span>{t(isGlobal ? "USD Prices" : "Rs. Values")}</span>
             </button>
             <button
@@ -339,13 +339,13 @@ export function AggregatedPriceChart({
               data-metric-btn="pct"
               aria-pressed={metric === "pct"}
               onClick={() => handleMetricChange("pct")}
-              className={`inline-flex cursor-pointer items-center gap-1.5 rounded px-2.5 py-1 font-heading text-xs font-bold uppercase tracking-wider whitespace-nowrap transition-all ${
+              className={`inline-flex min-h-8 min-w-0 flex-1 cursor-pointer items-center justify-center gap-1.5 rounded px-2 py-1 text-center font-heading text-xs font-bold uppercase leading-snug tracking-wider transition-all ${
                 metric === "pct"
                   ? "bg-slate-900 text-white shadow-xs dark:bg-brand-primary"
                   : "text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
               }`}
             >
-              <Percent className="h-3.5 w-3.5" aria-hidden="true" />
+              <Percent className="size-3.5 shrink-0" aria-hidden="true" />
               <span>{t("% Change")}</span>
             </button>
           </div>
@@ -354,20 +354,20 @@ export function AggregatedPriceChart({
           <div
             role="group"
             aria-label={t("Chart style")}
-            className="inline-flex items-center rounded-lg border border-gray-200 bg-white p-1 dark:border-slate-700 dark:bg-slate-800"
+            className="inline-flex max-w-full min-w-0 items-stretch rounded-lg border border-gray-200 bg-white p-1 dark:border-slate-700 dark:bg-slate-800"
           >
             <button
               type="button"
               data-view-btn="line"
               aria-pressed={view === "line"}
               onClick={() => setView("line")}
-              className={`inline-flex cursor-pointer items-center gap-1.5 rounded px-2.5 py-1 font-heading text-xs font-bold uppercase tracking-wider whitespace-nowrap transition-all ${
+              className={`inline-flex min-h-8 min-w-0 flex-1 cursor-pointer items-center justify-center gap-1.5 rounded px-2 py-1 text-center font-heading text-xs font-bold uppercase leading-snug tracking-wider transition-all ${
                 view === "line"
                   ? "bg-slate-900 text-white shadow-xs dark:bg-brand-primary"
                   : "text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
               }`}
             >
-              <LineChart className="h-3.5 w-3.5" aria-hidden="true" />
+              <LineChart className="size-3.5 shrink-0" aria-hidden="true" />
               <span>{t("Line")}</span>
             </button>
             <button
@@ -375,13 +375,13 @@ export function AggregatedPriceChart({
               data-view-btn="area"
               aria-pressed={view === "area"}
               onClick={() => setView("area")}
-              className={`inline-flex cursor-pointer items-center gap-1.5 rounded px-2.5 py-1 font-heading text-xs font-bold uppercase tracking-wider whitespace-nowrap transition-all ${
+              className={`inline-flex min-h-8 min-w-0 flex-1 cursor-pointer items-center justify-center gap-1.5 rounded px-2 py-1 text-center font-heading text-xs font-bold uppercase leading-snug tracking-wider transition-all ${
                 view === "area"
                   ? "bg-slate-900 text-white shadow-xs dark:bg-brand-primary"
                   : "text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
               }`}
             >
-              <AreaChart className="h-3.5 w-3.5" aria-hidden="true" />
+              <AreaChart className="size-3.5 shrink-0" aria-hidden="true" />
               <span>{t("Area")}</span>
             </button>
           </div>
@@ -390,17 +390,17 @@ export function AggregatedPriceChart({
             type="button"
             data-export-chart-btn={mode}
             onClick={handleExportChartData}
-            className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-gray-300 bg-white px-3 py-1.5 font-heading text-xs font-bold uppercase tracking-wider text-slate-700 shadow-xs whitespace-nowrap transition-colors hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
+            className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-gray-300 bg-white px-3 py-1.5 font-heading text-xs font-bold uppercase tracking-wider text-slate-700 shadow-xs transition-colors hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
           >
             <Download className="h-3.5 w-3.5 text-brand-primary dark:text-sky-400" aria-hidden="true" />
-            <span>{t("Export Chart Data")}</span>
+            <span className="min-w-0 wrap-anywhere">{t("Export Chart Data")}</span>
           </button>
         </div>
       </div>
 
       {/* Filter Bar */}
-      <div className="grid grid-cols-1 items-end gap-3.5 rounded-xl border border-gray-200 bg-white p-4 md:grid-cols-12 dark:border-slate-800 dark:bg-slate-900">
-        <div className="space-y-1 md:col-span-3">
+      <div className="grid grid-cols-1 items-end gap-3.5 rounded-xl border border-gray-200 bg-white p-4 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-[repeat(4,minmax(0,1fr))_auto] dark:border-slate-800 dark:bg-slate-900">
+        <div className="min-w-0 space-y-1">
           <label
             htmlFor={`${uid}-fuel-type`}
             className="block font-heading text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400"
@@ -414,7 +414,7 @@ export function AggregatedPriceChart({
               setSeriesFilter(e.target.value);
               setHiddenCodes({});
             }}
-            className="w-full cursor-pointer rounded-lg border border-gray-300 bg-slate-50 px-3 py-2 font-heading text-xs font-semibold text-slate-800 focus:border-brand-primary focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+            className="w-full min-w-0 cursor-pointer rounded-lg border border-gray-300 bg-slate-50 px-3 py-2 font-heading text-xs font-semibold text-slate-800 focus:border-brand-primary focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
           >
             {(!isGlobal || metric === "pct") && (
               <option value="all">{t(isGlobal ? "All commodities" : "All fuel types")}</option>
@@ -428,7 +428,7 @@ export function AggregatedPriceChart({
           </select>
         </div>
 
-        <div className="space-y-1 md:col-span-3">
+        <div className="min-w-0 space-y-1">
           <label
             htmlFor={`${uid}-period-preset`}
             className="block font-heading text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400"
@@ -439,7 +439,7 @@ export function AggregatedPriceChart({
             id={`${uid}-period-preset`}
             value={preset}
             onChange={(e) => handlePresetChange(e.target.value)}
-            className="w-full cursor-pointer rounded-lg border border-gray-300 bg-slate-50 px-3 py-2 font-heading text-xs font-semibold text-slate-800 focus:border-brand-primary focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+            className="w-full min-w-0 cursor-pointer rounded-lg border border-gray-300 bg-slate-50 px-3 py-2 font-heading text-xs font-semibold text-slate-800 focus:border-brand-primary focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
           >
             {isMonthly ? (
               <>
@@ -461,7 +461,7 @@ export function AggregatedPriceChart({
           </select>
         </div>
 
-        <div className="space-y-1 md:col-span-2">
+        <div className="min-w-0 space-y-1">
           <label
             htmlFor={`${uid}-start`}
             className="block font-heading text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400"
@@ -483,7 +483,7 @@ export function AggregatedPriceChart({
               id={`${uid}-start`}
               value={draftStart}
               onChange={(e) => setDraftStart(e.target.value)}
-              className="tabular-nums w-full cursor-pointer rounded-lg border border-gray-300 bg-slate-50 px-3 py-2 font-heading text-xs font-semibold text-slate-800 focus:border-brand-primary focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+              className="tabular-nums w-full min-w-0 cursor-pointer rounded-lg border border-gray-300 bg-slate-50 px-3 py-2 font-heading text-xs font-semibold text-slate-800 focus:border-brand-primary focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
             >
               {pointsChronological.map((pt) => (
                 <option key={pt.key} value={pt.key}>
@@ -494,7 +494,7 @@ export function AggregatedPriceChart({
           )}
         </div>
 
-        <div className="space-y-1 md:col-span-2">
+        <div className="min-w-0 space-y-1">
           <label
             htmlFor={`${uid}-end`}
             className="block font-heading text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400"
@@ -516,7 +516,7 @@ export function AggregatedPriceChart({
               id={`${uid}-end`}
               value={draftEnd}
               onChange={(e) => setDraftEnd(e.target.value)}
-              className="tabular-nums w-full cursor-pointer rounded-lg border border-gray-300 bg-slate-50 px-3 py-2 font-heading text-xs font-semibold text-slate-800 focus:border-brand-primary focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+              className="tabular-nums w-full min-w-0 cursor-pointer rounded-lg border border-gray-300 bg-slate-50 px-3 py-2 font-heading text-xs font-semibold text-slate-800 focus:border-brand-primary focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
             >
               {pointsChronological.map((pt) => (
                 <option key={pt.key} value={pt.key}>
@@ -527,11 +527,11 @@ export function AggregatedPriceChart({
           )}
         </div>
 
-        <div className="flex items-center gap-2 md:col-span-2">
+        <div className="flex min-w-0 flex-wrap items-stretch gap-2">
           <button
             type="button"
             onClick={handleApply}
-            className="flex-1 cursor-pointer rounded-lg bg-brand-primary px-3 py-2 font-heading text-xs font-bold uppercase tracking-wider text-white shadow-xs transition-colors hover:bg-brand-primary-hover"
+            className="min-w-0 flex-1 cursor-pointer rounded-lg bg-brand-primary px-3 py-2 font-heading text-xs font-bold uppercase tracking-wider text-white shadow-xs transition-colors hover:bg-brand-primary-hover"
           >
             {t("Apply")}
           </button>
@@ -557,7 +557,7 @@ export function AggregatedPriceChart({
                 type="button"
                 aria-pressed={!isHidden}
                 onClick={() => toggleSeriesCode(code)}
-                className={`inline-flex cursor-pointer items-center gap-2 rounded-full px-3 py-1 font-heading text-xs font-bold uppercase tracking-wider whitespace-nowrap transition-all ${
+                className={`inline-flex max-w-full min-w-0 cursor-pointer items-center gap-2 rounded-full px-3 py-1 text-left font-heading text-xs font-bold uppercase leading-snug tracking-wider transition-all ${
                   isHidden
                     ? "bg-slate-200 text-slate-400 opacity-60 dark:bg-slate-800 dark:text-slate-500"
                     : `${vis.badgeBgClass} ${vis.badgeTextClass}`
@@ -582,7 +582,7 @@ export function AggregatedPriceChart({
           <button
             type="button"
             onClick={() => setIncludeIndustrial((prev) => !prev)}
-            className="cursor-pointer rounded-full border border-gray-300 bg-white px-3 py-1 font-heading text-[11px] font-bold uppercase tracking-wider text-slate-600 whitespace-nowrap transition-colors hover:text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:text-white"
+            className="max-w-full min-w-0 cursor-pointer rounded-full border border-gray-300 bg-white px-3 py-1 text-left font-heading text-[11px] font-bold uppercase leading-snug tracking-wider text-slate-600 transition-colors hover:text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:text-white"
           >
             {t(includeIndustrial ? "Core 5 Retail Only" : "+ Include Industrial & Furnace")}
           </button>

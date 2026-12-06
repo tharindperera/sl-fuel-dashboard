@@ -210,7 +210,7 @@ export function PriceChart({ series, coreRetailCodes, latestRevisionDate }: Pric
   };
 
   return (
-    <section className="space-y-6 rounded-xl border border-gray-200 bg-white p-5 shadow-sm sm:p-7 dark:border-slate-800 dark:bg-slate-900">
+    <section className="space-y-6 rounded-xl border border-gray-200 bg-white p-4 shadow-sm sm:p-7 dark:border-slate-800 dark:bg-slate-900">
       {/* Header & Controls */}
       <div className="flex flex-col justify-between gap-4 border-b border-gray-200 pb-5 lg:flex-row lg:items-center dark:border-slate-800">
         <div className="flex flex-wrap items-center gap-3">
@@ -227,32 +227,32 @@ export function PriceChart({ series, coreRetailCodes, latestRevisionDate }: Pric
           <div
             role="group"
             aria-label={t("Chart metric")}
-            className="inline-flex items-center rounded-lg border border-gray-200 bg-slate-100 p-1 dark:border-slate-700 dark:bg-slate-800"
+            className="inline-flex max-w-full min-w-0 items-stretch rounded-lg border border-gray-200 bg-slate-100 p-1 dark:border-slate-700 dark:bg-slate-800"
           >
             <button
               type="button"
               id="toggle-val-btn"
               onClick={() => setMetric("val")}
-              className={`inline-flex cursor-pointer items-center gap-1.5 rounded px-2.5 py-1 font-heading text-xs font-bold uppercase tracking-wider whitespace-nowrap transition-all ${
+              className={`inline-flex min-h-8 min-w-0 flex-1 cursor-pointer items-center justify-center gap-1.5 rounded px-2 py-1 text-center font-heading text-xs font-bold uppercase leading-snug tracking-wider transition-all ${
                 metric === "val"
                   ? "border border-gray-200 bg-white text-slate-900 shadow-xs dark:border-slate-600 dark:bg-slate-900 dark:text-white"
                   : "text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
               }`}
             >
-              <Banknote className="h-3.5 w-3.5" aria-hidden="true" />
+              <Banknote className="size-3.5 shrink-0" aria-hidden="true" />
               <span>{t("Rs. Values")}</span>
             </button>
             <button
               type="button"
               id="toggle-pct-btn"
               onClick={() => setMetric("pct")}
-              className={`inline-flex cursor-pointer items-center gap-1.5 rounded px-2.5 py-1 font-heading text-xs font-bold uppercase tracking-wider whitespace-nowrap transition-all ${
+              className={`inline-flex min-h-8 min-w-0 flex-1 cursor-pointer items-center justify-center gap-1.5 rounded px-2 py-1 text-center font-heading text-xs font-bold uppercase leading-snug tracking-wider transition-all ${
                 metric === "pct"
                   ? "border border-gray-200 bg-white text-slate-900 shadow-xs dark:border-slate-600 dark:bg-slate-900 dark:text-white"
                   : "text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
               }`}
             >
-              <Percent className="h-3.5 w-3.5" aria-hidden="true" />
+              <Percent className="size-3.5 shrink-0" aria-hidden="true" />
               <span>{t("% Change")}</span>
             </button>
           </div>
@@ -261,32 +261,32 @@ export function PriceChart({ series, coreRetailCodes, latestRevisionDate }: Pric
           <div
             role="group"
             aria-label={t("Chart style")}
-            className="inline-flex items-center rounded-lg border border-gray-200 bg-slate-100 p-1 dark:border-slate-700 dark:bg-slate-800"
+            className="inline-flex max-w-full min-w-0 items-stretch rounded-lg border border-gray-200 bg-slate-100 p-1 dark:border-slate-700 dark:bg-slate-800"
           >
             <button
               type="button"
               id="toggle-line-btn"
               onClick={() => setView("line")}
-              className={`inline-flex cursor-pointer items-center gap-1.5 rounded px-2.5 py-1 font-heading text-xs font-bold uppercase tracking-wider whitespace-nowrap transition-all ${
+              className={`inline-flex min-h-8 min-w-0 flex-1 cursor-pointer items-center justify-center gap-1.5 rounded px-2 py-1 text-center font-heading text-xs font-bold uppercase leading-snug tracking-wider transition-all ${
                 view === "line"
                   ? "border border-gray-200 bg-white text-slate-900 shadow-xs dark:border-slate-600 dark:bg-slate-900 dark:text-white"
                   : "text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
               }`}
             >
-              <LineChart className="h-3.5 w-3.5" aria-hidden="true" />
+              <LineChart className="size-3.5 shrink-0" aria-hidden="true" />
               <span>{t("Line")}</span>
             </button>
             <button
               type="button"
               id="toggle-area-btn"
               onClick={() => setView("area")}
-              className={`inline-flex cursor-pointer items-center gap-1.5 rounded px-2.5 py-1 font-heading text-xs font-bold uppercase tracking-wider whitespace-nowrap transition-all ${
+              className={`inline-flex min-h-8 min-w-0 flex-1 cursor-pointer items-center justify-center gap-1.5 rounded px-2 py-1 text-center font-heading text-xs font-bold uppercase leading-snug tracking-wider transition-all ${
                 view === "area"
                   ? "border border-gray-200 bg-white text-slate-900 shadow-xs dark:border-slate-600 dark:bg-slate-900 dark:text-white"
                   : "text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
               }`}
             >
-              <AreaChart className="h-3.5 w-3.5" aria-hidden="true" />
+              <AreaChart className="size-3.5 shrink-0" aria-hidden="true" />
               <span>{t("Area")}</span>
             </button>
           </div>
@@ -303,18 +303,18 @@ export function PriceChart({ series, coreRetailCodes, latestRevisionDate }: Pric
                 `cpc_fuel_chart_${metric}_${appliedStart || "start"}_to_${appliedEnd || "end"}.csv`
               )
             }
-            className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-gray-300 bg-white px-3.5 py-1.5 font-heading text-xs font-bold uppercase tracking-wider text-slate-700 shadow-xs whitespace-nowrap transition-colors hover:border-gray-400 hover:bg-slate-50 hover:text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
+            className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-gray-300 bg-white px-3.5 py-1.5 font-heading text-xs font-bold uppercase tracking-wider text-slate-700 shadow-xs transition-colors hover:border-gray-400 hover:bg-slate-50 hover:text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
           >
             <Download className="h-3.5 w-3.5 text-brand-primary dark:text-sky-400" aria-hidden="true" />
-            <span>{t("Export Chart Data")}</span>
+            <span className="min-w-0 wrap-anywhere">{t("Export Chart Data")}</span>
           </button>
         </div>
       </div>
 
       {/* Filter Panel: Date/Range Row + Multi-Selection Fuel Type Toggles */}
       <div className="space-y-4 rounded-xl border border-gray-200 bg-slate-50/80 p-4 dark:border-slate-800 dark:bg-slate-800/40">
-        <div className="grid grid-cols-1 items-end gap-4 md:grid-cols-12">
-          <div className="space-y-1 md:col-span-4">
+        <div className="grid grid-cols-1 items-end gap-3 sm:grid-cols-2 xl:grid-cols-[minmax(0,1.3fr)_repeat(2,minmax(0,1fr))_auto]">
+          <div className="min-w-0 space-y-1">
             <label
               htmlFor="chart-year-range"
               className="block font-heading text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400"
@@ -325,7 +325,7 @@ export function PriceChart({ series, coreRetailCodes, latestRevisionDate }: Pric
               id="chart-year-range"
               value={rangePreset}
               onChange={(e) => handlePresetChange(e.target.value)}
-              className="tabular-nums w-full cursor-pointer rounded-lg border border-gray-300 bg-white px-3 py-2 font-heading text-xs font-semibold text-slate-800 shadow-xs focus:border-brand-primary focus:outline-none focus:ring-2 focus:ring-brand-primary/20 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
+              className="tabular-nums w-full min-w-0 cursor-pointer rounded-lg border border-gray-300 bg-white px-3 py-2 font-heading text-xs font-semibold text-slate-800 shadow-xs focus:border-brand-primary focus:outline-none focus:ring-2 focus:ring-brand-primary/20 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
             >
               <option value="12m">{t("Last 12 Months")}</option>
               <option value="24m">{t("Last 24 Months")}</option>
@@ -340,7 +340,7 @@ export function PriceChart({ series, coreRetailCodes, latestRevisionDate }: Pric
             </select>
           </div>
 
-          <div className="space-y-1 md:col-span-3">
+          <div className="min-w-0 space-y-1">
             <label
               htmlFor="chart-start-date"
               className="block font-heading text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400"
@@ -352,11 +352,11 @@ export function PriceChart({ series, coreRetailCodes, latestRevisionDate }: Pric
               type="date"
               value={draftStart}
               onChange={(e) => setDraftStart(e.target.value)}
-              className="tabular-nums w-full rounded-lg border border-gray-300 bg-white px-3 py-2 font-heading text-xs font-semibold text-slate-800 shadow-xs focus:border-brand-primary focus:outline-none focus:ring-2 focus:ring-brand-primary/20 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
+              className="tabular-nums w-full min-w-0 rounded-lg border border-gray-300 bg-white px-3 py-2 font-heading text-xs font-semibold text-slate-800 shadow-xs focus:border-brand-primary focus:outline-none focus:ring-2 focus:ring-brand-primary/20 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
             />
           </div>
 
-          <div className="space-y-1 md:col-span-3">
+          <div className="min-w-0 space-y-1">
             <label
               htmlFor="chart-end-date"
               className="block font-heading text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400"
@@ -368,15 +368,15 @@ export function PriceChart({ series, coreRetailCodes, latestRevisionDate }: Pric
               type="date"
               value={draftEnd}
               onChange={(e) => setDraftEnd(e.target.value)}
-              className="tabular-nums w-full rounded-lg border border-gray-300 bg-white px-3 py-2 font-heading text-xs font-semibold text-slate-800 shadow-xs focus:border-brand-primary focus:outline-none focus:ring-2 focus:ring-brand-primary/20 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
+              className="tabular-nums w-full min-w-0 rounded-lg border border-gray-300 bg-white px-3 py-2 font-heading text-xs font-semibold text-slate-800 shadow-xs focus:border-brand-primary focus:outline-none focus:ring-2 focus:ring-brand-primary/20 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
             />
           </div>
 
-          <div className="flex items-center gap-2 md:col-span-2">
+          <div className="flex min-w-0 flex-wrap items-stretch gap-2">
             <button
               type="button"
               onClick={handleApplyDates}
-              className="flex-1 cursor-pointer rounded-lg bg-brand-primary px-3 py-2 text-center font-heading text-xs font-bold uppercase tracking-wider text-white shadow-xs transition-colors hover:bg-brand-primary-hover"
+              className="min-w-0 flex-1 cursor-pointer rounded-lg bg-brand-primary px-3 py-2 text-center font-heading text-xs font-bold uppercase tracking-wider text-white shadow-xs transition-colors hover:bg-brand-primary-hover"
             >
               {t("Apply")}
             </button>
@@ -398,7 +398,7 @@ export function PriceChart({ series, coreRetailCodes, latestRevisionDate }: Pric
           className="border-t border-gray-200/80 pt-3.5 dark:border-slate-700/80"
         >
           <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
-            <div className="flex items-center gap-2">
+            <div className="flex min-w-0 flex-wrap items-center gap-2">
               <span className="font-heading text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                 {t("Fuel Types")}
               </span>
@@ -407,12 +407,12 @@ export function PriceChart({ series, coreRetailCodes, latestRevisionDate }: Pric
               </span>
             </div>
 
-            <div className="inline-flex items-center gap-1.5">
+            <div className="flex flex-wrap items-center gap-1.5">
               <button
                 type="button"
                 id="preset-core-5-btn"
                 onClick={() => setSelectedCodes([...coreRetailCodes])}
-                className={`cursor-pointer rounded px-2.5 py-1 font-heading text-[11px] font-bold uppercase tracking-wider whitespace-nowrap transition-colors ${
+                className={`cursor-pointer rounded px-2.5 py-1 font-heading text-[11px] font-bold uppercase tracking-wider transition-colors ${
                   isCorePreset
                     ? "bg-slate-900 text-white dark:bg-brand-primary"
                     : "border border-gray-300 bg-white text-slate-600 hover:text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300"
@@ -424,7 +424,7 @@ export function PriceChart({ series, coreRetailCodes, latestRevisionDate }: Pric
                 type="button"
                 id="preset-all-9-btn"
                 onClick={() => setSelectedCodes([...ALL_GRADE_CODES])}
-                className={`cursor-pointer rounded px-2.5 py-1 font-heading text-[11px] font-bold uppercase tracking-wider whitespace-nowrap transition-colors ${
+                className={`cursor-pointer rounded px-2.5 py-1 font-heading text-[11px] font-bold uppercase tracking-wider transition-colors ${
                   isAllPreset
                     ? "bg-slate-900 text-white dark:bg-brand-primary"
                     : "border border-gray-300 bg-white text-slate-600 hover:text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300"
@@ -451,7 +451,7 @@ export function PriceChart({ series, coreRetailCodes, latestRevisionDate }: Pric
                       ? { borderColor: vis.color }
                       : undefined
                   }
-                  className={`inline-flex cursor-pointer items-center gap-2 rounded-lg border px-3 py-1.5 font-heading text-xs font-bold tracking-wide whitespace-nowrap transition-all ${
+                  className={`inline-flex max-w-full min-w-0 cursor-pointer items-center gap-2 rounded-lg border px-3 py-1.5 text-left font-heading text-xs font-bold leading-snug tracking-wide transition-all ${
                     isSelected
                       ? `${vis.badgeBgClass} ${vis.badgeTextClass} shadow-xs`
                       : "border-gray-200 bg-white text-slate-500 hover:border-gray-300 hover:text-slate-800 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-400 dark:hover:border-slate-600 dark:hover:text-slate-200"

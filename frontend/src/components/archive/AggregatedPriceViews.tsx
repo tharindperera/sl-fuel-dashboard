@@ -181,9 +181,9 @@ export function AggregatedPriceViews({ monthly, annual }: AggregatedPriceViewsPr
             id="monthly-aggregator-toggle"
             aria-expanded={monthlyOpen}
             onClick={() => setMonthlyOpen((prev) => !prev)}
-            className="flex w-full cursor-pointer items-center justify-between gap-4 px-5 py-4 text-left transition-colors hover:bg-slate-50/80 sm:px-7 sm:py-5 dark:hover:bg-slate-800/50"
+            className="flex w-full cursor-pointer items-center justify-between gap-3 px-4 py-4 text-left transition-colors hover:bg-slate-50/80 sm:px-7 sm:py-5 dark:hover:bg-slate-800/50"
           >
-            <div className="flex items-start gap-3.5">
+            <div className="flex min-w-0 items-start gap-3">
               <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-sky-50 text-brand-primary dark:bg-sky-950/50 dark:text-sky-400">
                 <CalendarRange className="h-4 w-4" aria-hidden="true" />
               </div>
@@ -197,8 +197,8 @@ export function AggregatedPriceViews({ monthly, annual }: AggregatedPriceViewsPr
               </div>
             </div>
 
-            <span className="inline-flex shrink-0 items-center gap-1.5 rounded border border-gray-200 bg-slate-50 px-3 py-1.5 font-heading text-xs font-bold uppercase tracking-wider text-slate-700 whitespace-nowrap dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">
-              <span>{t(monthlyOpen ? "Collapse" : "Expand")}</span>
+            <span className="inline-flex shrink-0 items-center gap-1.5 rounded border border-gray-200 bg-slate-50 px-3 py-1.5 font-heading text-xs font-bold uppercase tracking-wider text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">
+              <span className="hidden sm:inline">{t(monthlyOpen ? "Collapse" : "Expand")}</span>
               <ChevronDown
                 className={`h-4 w-4 transition-transform duration-200 ${
                   monthlyOpen ? "rotate-180" : ""
@@ -211,7 +211,7 @@ export function AggregatedPriceViews({ monthly, annual }: AggregatedPriceViewsPr
           {monthlyOpen && (
             <div
               id="monthly-aggregator-panel"
-              className="border-t border-gray-200 p-5 sm:p-7 dark:border-slate-800"
+              className="border-t border-gray-200 p-4 sm:p-7 dark:border-slate-800"
             >
               {/* Methodology Info Pill */}
               <div
@@ -225,7 +225,7 @@ export function AggregatedPriceViews({ monthly, annual }: AggregatedPriceViewsPr
               </div>
 
               {/* Controls & Export Bar */}
-              <div className="mb-5 flex flex-col justify-between gap-4 rounded-lg border border-gray-200 bg-slate-50/80 p-4 lg:flex-row lg:items-center dark:border-slate-800 dark:bg-slate-800/40">
+              <div className="mb-5 flex flex-col justify-between gap-4 rounded-lg border border-gray-200 bg-slate-50/80 p-3 sm:p-4 xl:flex-row xl:items-center dark:border-slate-800 dark:bg-slate-800/40">
                 <div className="flex flex-wrap items-center gap-3">
                   <select
                     aria-label={t("Filter monthly year")}
@@ -234,7 +234,7 @@ export function AggregatedPriceViews({ monthly, annual }: AggregatedPriceViewsPr
                       setMonthlyYearFilter(e.target.value);
                       setMonthlyPage(1);
                     }}
-                    className="tabular-nums cursor-pointer rounded border border-gray-300 bg-white px-3 py-2 text-xs font-semibold text-slate-800 focus:border-brand-primary focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
+                    className="tabular-nums max-w-full min-w-0 cursor-pointer rounded border border-gray-300 bg-white px-3 py-2 text-xs font-semibold text-slate-800 focus:border-brand-primary focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
                   >
                     <option value="all">{t("All years")}</option>
                     {monthly.available_years.map((yr) => (
@@ -251,7 +251,7 @@ export function AggregatedPriceViews({ monthly, annual }: AggregatedPriceViewsPr
                       setMonthlyProductFilter(e.target.value);
                       setMonthlyShowAllCols(false);
                     }}
-                    className="cursor-pointer rounded border border-gray-300 bg-white px-3 py-2 text-xs font-semibold text-slate-800 focus:border-brand-primary focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
+                    className="max-w-full min-w-0 cursor-pointer rounded border border-gray-300 bg-white px-3 py-2 text-xs font-semibold text-slate-800 focus:border-brand-primary focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
                   >
                     <option value="all">{t("All products")}</option>
                     {monthly.products.map((p) => (
@@ -300,7 +300,7 @@ export function AggregatedPriceViews({ monthly, annual }: AggregatedPriceViewsPr
                     type="button"
                     id="monthly-toggle-chart-btn"
                     onClick={() => setMonthlyChartOpen((prev) => !prev)}
-                    className={`inline-flex cursor-pointer items-center gap-1.5 rounded px-3.5 py-1.5 font-heading text-xs font-bold uppercase tracking-wider whitespace-nowrap transition-colors ${
+                    className={`inline-flex cursor-pointer items-center gap-1.5 rounded px-3.5 py-1.5 font-heading text-xs font-bold uppercase tracking-wider transition-colors ${
                       monthlyChartOpen
                         ? "bg-slate-900 text-white dark:bg-brand-primary"
                         : "border border-brand-primary/30 bg-sky-50 text-brand-primary hover:bg-brand-primary hover:text-white dark:border-sky-800/60 dark:bg-sky-950/40 dark:text-sky-300 dark:hover:bg-brand-primary dark:hover:text-white"
@@ -339,10 +339,10 @@ export function AggregatedPriceViews({ monthly, annual }: AggregatedPriceViewsPr
                           className="group transition-colors hover:bg-slate-50 dark:hover:bg-slate-800/50"
                         >
                           <td className="sticky left-0 z-10 bg-white py-3 px-4 font-heading font-bold text-slate-900 whitespace-nowrap shadow-[2px_0_6px_-2px_rgba(15,23,42,0.06)] group-hover:bg-slate-50 dark:bg-slate-900 dark:text-white dark:group-hover:bg-slate-800">
-                            <div className="flex items-center gap-2">
-                              <span className="tabular-nums">{language === "en" ? row.label : month(row.month)}</span>
+                            <div className="flex max-w-40 flex-wrap items-center gap-x-2 gap-y-1 whitespace-normal">
+                              <span className="tabular-nums wrap-anywhere">{language === "en" ? row.label : month(row.month)}</span>
                               {row.is_partial_month && (
-                                <span className="rounded bg-amber-100 px-1.5 py-0.5 text-[10px] font-bold uppercase text-amber-800 whitespace-nowrap dark:bg-amber-950/60 dark:text-amber-300">
+                                <span className="rounded bg-amber-100 px-1.5 py-0.5 text-[10px] font-bold wrap-anywhere uppercase text-amber-800 dark:bg-amber-950/60 dark:text-amber-300">
                                   {t("Partial")}
                                 </span>
                               )}
@@ -352,7 +352,7 @@ export function AggregatedPriceViews({ monthly, annual }: AggregatedPriceViewsPr
                                     count: row.revisions_in_month,
                                     month: language === "en" ? row.label : month(row.month),
                                   })}
-                                  className="rounded bg-blue-50 px-1.5 py-0.5 text-[10px] font-bold uppercase text-[#0055ff] whitespace-nowrap dark:bg-blue-950/50 dark:text-blue-300"
+                                  className="rounded bg-blue-50 px-1.5 py-0.5 text-[10px] font-bold wrap-anywhere uppercase text-[#0055ff] dark:bg-blue-950/50 dark:text-blue-300"
                                 >
                                   {t("{count} rev", { count: row.revisions_in_month })}
                                 </span>
@@ -435,9 +435,9 @@ export function AggregatedPriceViews({ monthly, annual }: AggregatedPriceViewsPr
             id="annual-aggregator-toggle"
             aria-expanded={annualOpen}
             onClick={() => setAnnualOpen((prev) => !prev)}
-            className="flex w-full cursor-pointer items-center justify-between gap-4 px-5 py-4 text-left transition-colors hover:bg-slate-50/80 sm:px-7 sm:py-5 dark:hover:bg-slate-800/50"
+            className="flex w-full cursor-pointer items-center justify-between gap-3 px-4 py-4 text-left transition-colors hover:bg-slate-50/80 sm:px-7 sm:py-5 dark:hover:bg-slate-800/50"
           >
-            <div className="flex items-start gap-3.5">
+            <div className="flex min-w-0 items-start gap-3">
               <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-slate-800 dark:bg-slate-800 dark:text-slate-200">
                 <Layers className="h-4 w-4" aria-hidden="true" />
               </div>
@@ -451,8 +451,8 @@ export function AggregatedPriceViews({ monthly, annual }: AggregatedPriceViewsPr
               </div>
             </div>
 
-            <span className="inline-flex shrink-0 items-center gap-1.5 rounded border border-gray-200 bg-slate-50 px-3 py-1.5 font-heading text-xs font-bold uppercase tracking-wider text-slate-700 whitespace-nowrap dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">
-              <span>{t(annualOpen ? "Collapse" : "Expand")}</span>
+            <span className="inline-flex shrink-0 items-center gap-1.5 rounded border border-gray-200 bg-slate-50 px-3 py-1.5 font-heading text-xs font-bold uppercase tracking-wider text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">
+              <span className="hidden sm:inline">{t(annualOpen ? "Collapse" : "Expand")}</span>
               <ChevronDown
                 className={`h-4 w-4 transition-transform duration-200 ${
                   annualOpen ? "rotate-180" : ""
@@ -465,7 +465,7 @@ export function AggregatedPriceViews({ monthly, annual }: AggregatedPriceViewsPr
           {annualOpen && (
             <div
               id="annual-aggregator-panel"
-              className="border-t border-gray-200 p-5 sm:p-7 dark:border-slate-800"
+              className="border-t border-gray-200 p-4 sm:p-7 dark:border-slate-800"
             >
               {/* Methodology Info Pill */}
               <div className="mb-5 flex items-start gap-2.5 rounded-lg border border-blue-100 bg-blue-50/70 px-4 py-3 text-xs leading-relaxed text-slate-700 dark:border-blue-900/50 dark:bg-blue-950/25 dark:text-slate-300">
@@ -477,7 +477,7 @@ export function AggregatedPriceViews({ monthly, annual }: AggregatedPriceViewsPr
               </div>
 
               {/* Controls & Export Bar */}
-              <div className="mb-5 flex flex-col justify-between gap-4 rounded-lg border border-gray-200 bg-slate-50/80 p-4 lg:flex-row lg:items-center dark:border-slate-800 dark:bg-slate-800/40">
+              <div className="mb-5 flex flex-col justify-between gap-4 rounded-lg border border-gray-200 bg-slate-50/80 p-3 sm:p-4 xl:flex-row xl:items-center dark:border-slate-800 dark:bg-slate-800/40">
                 <div className="flex flex-wrap items-center gap-3">
                   <select
                     aria-label={t("Filter annual range")}
@@ -486,7 +486,7 @@ export function AggregatedPriceViews({ monthly, annual }: AggregatedPriceViewsPr
                       setAnnualRangeFilter(e.target.value);
                       setAnnualPage(1);
                     }}
-                    className="tabular-nums cursor-pointer rounded border border-gray-300 bg-white px-3 py-2 text-xs font-semibold text-slate-800 focus:border-brand-primary focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
+                    className="tabular-nums max-w-full min-w-0 cursor-pointer rounded border border-gray-300 bg-white px-3 py-2 text-xs font-semibold text-slate-800 focus:border-brand-primary focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
                   >
                     <option value="all">{t("All years")}</option>
                     <option value="10y">{t("Last 10 Years")}</option>
@@ -505,7 +505,7 @@ export function AggregatedPriceViews({ monthly, annual }: AggregatedPriceViewsPr
                       setAnnualProductFilter(e.target.value);
                       setAnnualShowAllCols(false);
                     }}
-                    className="cursor-pointer rounded border border-gray-300 bg-white px-3 py-2 text-xs font-semibold text-slate-800 focus:border-brand-primary focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
+                    className="max-w-full min-w-0 cursor-pointer rounded border border-gray-300 bg-white px-3 py-2 text-xs font-semibold text-slate-800 focus:border-brand-primary focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
                   >
                     <option value="all">{t("All products")}</option>
                     {annual.products.map((p) => (
@@ -554,7 +554,7 @@ export function AggregatedPriceViews({ monthly, annual }: AggregatedPriceViewsPr
                     type="button"
                     id="annual-toggle-chart-btn"
                     onClick={() => setAnnualChartOpen((prev) => !prev)}
-                    className={`inline-flex cursor-pointer items-center gap-1.5 rounded px-3.5 py-1.5 font-heading text-xs font-bold uppercase tracking-wider whitespace-nowrap transition-colors ${
+                    className={`inline-flex cursor-pointer items-center gap-1.5 rounded px-3.5 py-1.5 font-heading text-xs font-bold uppercase tracking-wider transition-colors ${
                       annualChartOpen
                         ? "bg-slate-900 text-white dark:bg-brand-primary"
                         : "border border-brand-primary/30 bg-sky-50 text-brand-primary hover:bg-brand-primary hover:text-white dark:border-sky-800/60 dark:bg-sky-950/40 dark:text-sky-300 dark:hover:bg-brand-primary dark:hover:text-white"

@@ -45,9 +45,9 @@ export function CommodityComparisonTable({
     timeZoneName: "short",
   })(updated);
   return (
-    <section className="space-y-4 rounded-xl border border-gray-200 bg-white p-6 shadow-sm sm:p-7 dark:border-slate-800 dark:bg-slate-900">
-      <div className="flex flex-col justify-between gap-2 border-b border-gray-200 pb-4 sm:flex-row sm:items-center dark:border-slate-800">
-        <div>
+    <section className="space-y-4 rounded-xl border border-gray-200 bg-white p-4 shadow-sm sm:p-7 dark:border-slate-800 dark:bg-slate-900">
+      <div className="flex flex-col justify-between gap-3 border-b border-gray-200 pb-4 lg:flex-row lg:items-center dark:border-slate-800">
+        <div className="min-w-0">
           <h2 className="font-heading text-xl font-extrabold tracking-tight text-slate-900 uppercase dark:text-white">
             {t("Global Energy Commodities Comparison")}
           </h2>
@@ -56,7 +56,7 @@ export function CommodityComparisonTable({
           </p>
         </div>
 
-        <span className="tabular-nums self-start rounded border border-gray-200 bg-slate-100 px-2.5 py-1 font-heading text-[11px] font-bold text-slate-600 whitespace-nowrap sm:self-auto dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300">
+        <span className="tabular-nums max-w-full self-start rounded border border-gray-200 bg-slate-100 px-2.5 py-1 font-heading text-[11px] font-bold wrap-anywhere text-slate-600 lg:max-w-[40%] lg:shrink-0 lg:self-auto dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300">
           <time dateTime={lastUpdatedUtc}>{t("INDEX SYNC: {timestamp}", { timestamp })}</time>
         </span>
       </div>

@@ -2,6 +2,7 @@ import { useLanguage } from "../../i18n/locale";
 import { useId, useLayoutEffect, useRef, type KeyboardEvent } from "react";
 import { Clock, Database, ShieldCheck, X } from "lucide-react";
 import type { PipelineStatusData } from "../../types/fuel";
+import { LANKA_IOC_SOURCE } from "../../types/lankaIoc";
 import { formatColomboTimestamp } from "../../utils/formatters";
 import { OptionalDataIssue } from "./OptionalDataIssue";
 
@@ -112,7 +113,7 @@ export function AboutPortalModal({
     <ModalShell returnFocusTo={returnFocusTo} onClose={onClose} eyebrow={t("DATA GOVERNANCE")} title={t("About CeylonOctane Analytics")}>
       <div className="space-y-4">
         <p>
-          {t("CeylonOctane Analytics is an automated public pricing monitor tracking Sri Lankan retail and industrial fuel tariffs published by the Ceylon Petroleum Corporation (CEYPETCO).")}
+          {t("CeylonOctane Analytics tracks published CPC and Lanka IOC fuel prices in Sri Lanka, along with global oil benchmarks.")}
         </p>
 
         <div className="space-y-2.5 rounded-lg border border-gray-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-800/50">
@@ -159,6 +160,16 @@ export function AboutPortalModal({
         <div className="rounded-lg border border-gray-200 bg-white p-3.5 text-xs text-slate-500 space-y-1.5 dark:border-slate-800 dark:bg-slate-950/60 dark:text-slate-400">
           <p className="font-bold uppercase tracking-wide text-slate-700 dark:text-slate-200">
             {t("Data & Open-Source Attributions")}
+          </p>
+          <p>
+            • <a href="https://ceypetco.gov.lk/marketing-sales/" target="_blank" rel="noreferrer" className="font-semibold text-brand-primary hover:underline dark:text-sky-400">
+              {t("Official CPC prices")}
+            </a>
+          </p>
+          <p>
+            • <a href={LANKA_IOC_SOURCE} target="_blank" rel="noreferrer" className="font-semibold text-brand-primary hover:underline dark:text-sky-400">
+              {t("Official Lanka IOC prices")}
+            </a>
           </p>
           <p>
             • {t("Global energy series:")}{" "}

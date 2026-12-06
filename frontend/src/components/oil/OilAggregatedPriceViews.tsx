@@ -131,7 +131,7 @@ function OilAggregatePanel({
             }`}>
               <Icon className="size-4" aria-hidden="true" />
             </span>
-            <span>
+            <span className="min-w-0 wrap-anywhere">
               <span className="block font-heading text-base font-bold tracking-tight text-slate-900 sm:text-xl dark:text-white">
                 {title}
               </span>
@@ -197,7 +197,7 @@ function OilAggregatePanel({
                   {t(showAllColumns ? "Focus selected" : "Show all columns")}
                 </button>
               )}
-              <div className="flex flex-wrap gap-2 sm:ml-auto">
+              <div className="flex max-w-full min-w-0 flex-wrap gap-2 sm:ml-auto">
                 <button type="button" className={buttonClass} onClick={exportTable} disabled={!filteredPeriods.length}>
                   <Download className="size-4" aria-hidden="true" />
                   {t("Export CSV")}
