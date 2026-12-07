@@ -223,6 +223,14 @@ sl-fuel-dashboard/
 
 Run `python -m scripts.update_lanka_ioc` to check the published retail prices. Verified history begins on 6 December 2026 and retains the published effective date for each grade. A repeat check updates the verification time. A change to the published prices or their effective dates adds a snapshot. Invalid or incomplete source data leaves the last verified file in place. [Official Lanka IOC retail price list](https://www.lankaioc.com/our-product/)
 
+When the official source refuses a request with HTTP 403 or is temporarily unavailable, the scheduled check reports a warning and keeps the last verified prices and timestamp. The deployment runs after a verified data commit is published.
+
+For a manual refresh, save the official product page as HTML in your browser and import it with the actual capture timestamp. The import uses the same validation and revision history as a live check. Replace the example timestamp with the time the page was saved.
+
+```bash
+python -m scripts.update_lanka_ioc --from-html path/to/lanka-ioc.html --observed-at "2026-12-07T09:00:00+05:30"
+```
+
 ### Global Crude Oil Pipeline
 
 **Schedule:** Every 6 hours (:20 past the hour, including 11:50 PM SL time) via `update-global-oil.yml`.

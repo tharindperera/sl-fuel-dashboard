@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import json
 import re
+import sys
 from datetime import datetime
 from pathlib import Path
 from typing import TypedDict
@@ -19,6 +20,8 @@ from scripts.kpis import write_json_atomic
 
 SOURCE_URL = "https://www.lankaioc.com/our-product/"
 OUTPUT_PATH = DATA_DIR / "lanka_ioc_prices.json"
+SOURCE_UNAVAILABLE = 75
+RETRYABLE_HTTP_CODES = (429, 500, 502, 503, 504)
 PRODUCTS = {
     "lanka petrol 92": "petrol_92",
     "95 octane": "petrol_95",
@@ -127,15 +130,51 @@ def record_snapshot(html: bytes, output: Path, checked_at: datetime) -> bool:
     return changed
 
 
-def main() -> int:
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.parse_args()
+def fetch_price_page() -> bytes:
     with requests.Session() as session:
-        retries = Retry(total=2, backoff_factor=1, status_forcelist=(429, 500, 502, 503, 504))
+        retries = Retry(total=2, backoff_factor=1, status_forcelist=RETRYABLE_HTTP_CODES, raise_on_status=False)
         session.mount(SOURCE_URL, HTTPAdapter(max_retries=retries))
         response = session.get(SOURCE_URL, timeout=REQUEST_TIMEOUT_SECONDS, headers={"Accept": "text/html"})
         response.raise_for_status()
-    changed = record_snapshot(response.content, OUTPUT_PATH, datetime.now(SL_TZ))
+        return response.content
+
+
+def defer_price_check(reason: str) -> int:
+    if OUTPUT_PATH.is_file():
+        print(f"Lanka IOC refresh deferred ({reason}). The last verified prices and timestamp are preserved.", file=sys.stderr)
+        return SOURCE_UNAVAILABLE
+    print(f"Lanka IOC refresh failed ({reason}). No saved price history is available.", file=sys.stderr)
+    return 1
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--from-html", type=Path, metavar="FILE", help="Import a copy saved from the official price page.")
+    parser.add_argument("--observed-at", type=datetime.fromisoformat, metavar="TIMESTAMP", help="ISO timestamp with a time zone when the page was saved.")
+    args = parser.parse_args(argv)
+
+    if args.from_html is not None:
+        checked_at = args.observed_at
+        if checked_at is None or checked_at.utcoffset() is None:
+            parser.error("--from-html requires --observed-at with a time zone")
+        if checked_at > datetime.now(SL_TZ):
+            parser.error("--observed-at cannot be in the future")
+        html = args.from_html.read_bytes()
+    else:
+        if args.observed_at is not None:
+            parser.error("--observed-at is available only with --from-html")
+        try:
+            html = fetch_price_page()
+        except requests.HTTPError as error:
+            status = error.response.status_code if error.response is not None else None
+            if status == 403 or status in RETRYABLE_HTTP_CODES:
+                return defer_price_check(f"official source returned HTTP {status}")
+            raise
+        except (requests.ConnectionError, requests.Timeout) as error:
+            return defer_price_check(f"connection to the official source failed: {error}")
+        checked_at = datetime.now(SL_TZ)
+
+    changed = record_snapshot(html, OUTPUT_PATH, checked_at)
     print("Recorded Lanka IOC prices." if changed else "Verified existing Lanka IOC prices.")
     return 0
 

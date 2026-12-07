@@ -9,10 +9,15 @@ on:
       - "cpc_petroleum_prices_original.csv"
       - ".github/workflows/deploy-pages.yml"
   workflow_run:
-    workflows: ["Update CEYPETCO Fuel Prices", "Update Global Crude Oil Data", "Update Lanka IOC Fuel Prices"]
+    workflows: ["Update CEYPETCO Fuel Prices", "Update Global Crude Oil Data"]
     types: [completed]
     branches: ["main"]
   workflow_dispatch:
+  workflow_call:
+    inputs:
+      checkout_ref:
+        required: true
+        type: string
 
 permissions:
   contents: read
@@ -33,6 +38,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.checkout_ref || github.sha }}
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
