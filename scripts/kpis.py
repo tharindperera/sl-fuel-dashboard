@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import os
 import tempfile
+from collections import Counter
 from dataclasses import dataclass
 from datetime import date, datetime
 from pathlib import Path
@@ -27,7 +28,7 @@ from scripts.config import (
     TRENDS_KPIS_JSON,
     UTC_TZ,
 )
-from scripts.fetcher import CurrentRateQuote, parse_csv_date_label
+from scripts.fetcher import CurrentRateQuote, HistoricalFuelRow, parse_csv_date_label
 from scripts.reconciler import parse_historical_numeric
 
 
@@ -106,15 +107,36 @@ def _compute_last_changed_dates(
     return last_changed
 
 
+def _previous_published_prices(
+    revisions: list[ParsedRevision], unpublished_columns: dict[str, list[str]],
+) -> dict[str, float]:
+    previous_prices: dict[str, float] = {}
+    for spec in FUEL_PRODUCTS:
+        published_prices = (
+            price for revision in reversed(revisions)
+            if spec.csv_column not in unpublished_columns.get(revision.date_label, ())
+            and (price := revision.prices[spec.code]) is not None
+        )
+        # The first published observation is the current rate. Equal prices can be republished.
+        current = next(published_prices, None)
+        if current is not None:
+            previous_prices[spec.code] = next(published_prices, current)
+    return previous_prices
+
+
 def build_current_rates_payload(
     revisions: list[ParsedRevision],
     now_sl: datetime,
     now_utc: datetime,
     current_quotes: dict[str, CurrentRateQuote] | None = None,
+    *,
+    previous_prices: dict[str, float] | None = None,
 ) -> dict[str, Any]:
     """Build payload for `data/current_rates.json`."""
     latest = revisions[-1]
-    previous = revisions[-2] if len(revisions) >= 2 else latest
+    if previous_prices is None:
+        previous_prices = _previous_published_prices(revisions, {})
+    last_changed = _compute_last_changed_dates(revisions)
 
     categories: dict[str, list[dict[str, Any]]] = {
         "White Oil": [],
@@ -123,11 +145,9 @@ def build_current_rates_payload(
 
     for spec in FUEL_PRODUCTS:
         price = latest.prices[spec.code]
-        prev_price = previous.prices[spec.code]
         if price is None:
             raise ValueError(f"Latest revision missing active price for {spec.code}")
-        if prev_price is None:
-            prev_price = price
+        prev_price = previous_prices.get(spec.code, price)
 
         delta_lkr = _round_num(price - prev_price)
         delta_pct = _pct_delta(price, prev_price)
@@ -138,12 +158,19 @@ def build_current_rates_payload(
         else:
             direction = "unchanged"
 
-        eff_date_str = latest.iso_date
+        effective_date = last_changed[spec.code]
         eff_time_str = "00:00"
-        if current_quotes and spec.code in current_quotes:
-            quote = current_quotes[spec.code]
-            if abs(quote.price - price) < 1e-6 and quote.effective_date >= latest.parsed_date:
-                eff_date_str = quote.effective_date.isoformat()
+        quote = current_quotes.get(spec.code) if current_quotes else None
+        if quote and abs(quote.price - price) < 1e-6:
+            # CEYPETCO can announce an effective date before the first matching archive row.
+            has_later_conflict = any(
+                rev.parsed_date > quote.effective_date
+                and rev.prices[spec.code] is not None
+                and abs(rev.prices[spec.code] - price) > 1e-6
+                for rev in revisions
+            )
+            if not has_later_conflict:
+                effective_date = quote.effective_date
                 eff_time_str = quote.effective_time
 
         categories[spec.category].append(
@@ -155,7 +182,7 @@ def build_current_rates_payload(
                 "category": spec.category,
                 "price_lkr": _round_num(price),
                 "unit": "per litre",
-                "effective_from_date": eff_date_str,
+                "effective_from_date": effective_date.isoformat(),
                 "effective_from_time": eff_time_str,
                 "previous_price_lkr": _round_num(prev_price),
                 "delta_lkr": delta_lkr,
@@ -171,7 +198,7 @@ def build_current_rates_payload(
         "last_checked_sl": now_sl.isoformat(),
         "last_checked_utc": now_utc.isoformat(),
         "latest_revision_date": latest.iso_date,
-        "active_period_label": f"Effective from {latest.parsed_date.strftime('%d %b %Y')}",
+        "active_period_label": f"Latest revision {latest.parsed_date.strftime('%d %b %Y')}",
         "categories": categories,
     }
 
@@ -201,6 +228,39 @@ def build_archive_meta_payload(revisions: list[ParsedRevision]) -> dict[str, Any
     }
 
 
+def _unpublished_archive_columns(
+    revisions: list[ParsedRevision], historical_rows: list[HistoricalFuelRow],
+) -> dict[str, list[str]]:
+    """Find prices carried forward in the CSV that CEYPETCO left blank in the archive."""
+    revision_counts = Counter(revision.date_label for revision in revisions)
+    source_counts = Counter(row.date_label for row in historical_rows)
+    source_by_label = {row.date_label: row.values_by_csv_col for row in historical_rows}
+    unpublished: dict[str, list[str]] = {}
+
+    for revision in revisions:
+        label = revision.date_label
+        if revision_counts[label] != 1 or source_counts[label] != 1:
+            continue
+        source = source_by_label[label]
+        omitted = [
+            spec.csv_column for spec in FUEL_PRODUCTS
+            if not source[spec.csv_column] and revision.prices[spec.code] is not None
+        ]
+        if not omitted or not any(source.values()):
+            continue
+        try:
+            matches = all(
+                parse_historical_numeric(source[spec.csv_column]) == revision.prices[spec.code]
+                for spec in FUEL_PRODUCTS if source[spec.csv_column]
+            )
+        except ValueError:
+            # Legacy source cells can contain text that does not match a CSV price.
+            continue
+        if matches:
+            unpublished[label] = omitted
+    return unpublished
+
+
 def _find_baseline_revision(
     revisions: list[ParsedRevision],
     code: str,
@@ -223,10 +283,13 @@ def _find_baseline_revision(
     return None
 
 
-def build_trends_kpis_payload(revisions: list[ParsedRevision]) -> dict[str, Any]:
+def build_trends_kpis_payload(
+    revisions: list[ParsedRevision], *, previous_prices: dict[str, float] | None = None,
+) -> dict[str, Any]:
     """Build payload for `data/trends_kpis.json`."""
     latest = revisions[-1]
-    previous = revisions[-2] if len(revisions) >= 2 else latest
+    if previous_prices is None:
+        previous_prices = _previous_published_prices(revisions, {})
     last_changed = _compute_last_changed_dates(revisions)
 
     one_year_ago = _subtract_one_year(latest.parsed_date)
@@ -241,11 +304,9 @@ def build_trends_kpis_payload(revisions: list[ParsedRevision]) -> dict[str, Any]
     for spec in FUEL_PRODUCTS:
         code = spec.code
         curr_price = latest.prices[code]
-        prev_price = previous.prices[code]
         if curr_price is None:
             raise ValueError(f"Latest revision missing price for {code}")
-        if prev_price is None:
-            prev_price = curr_price
+        prev_price = previous_prices.get(code, curr_price)
 
         delta_lkr = _round_num(curr_price - prev_price)
         delta_pct = _pct_delta(curr_price, prev_price)
@@ -404,17 +465,44 @@ def generate_all_kpis(
     now_sl: datetime | None = None,
     now_utc: datetime | None = None,
     write_files: bool = True,
+    *,
+    historical_rows: list[HistoricalFuelRow] | None = None,
+    new_unpublished_columns: dict[str, list[str]] | None = None,
 ) -> dict[str, dict[str, Any]]:
     """Compute (and optionally write) current_rates, archive_meta, and trends_kpis JSON files."""
     sl_now = now_sl or datetime.now(SL_TZ)
     utc_now = now_utc or sl_now.astimezone(UTC_TZ)
     revisions = parse_revisions_chronological(rows)
+    target_dir = data_dir or CURRENT_RATES_JSON.parent
 
+    unpublished_columns: dict[str, list[str]] = {}
+    if data_dir is not None:
+        try:
+            prior_archive = json.loads((target_dir / ARCHIVE_META_JSON.name).read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            prior_archive = {}
+        if isinstance(prior_archive, dict) and isinstance(prior_archive.get("unpublished_columns"), dict):
+            unpublished_columns = prior_archive["unpublished_columns"]
+    if historical_rows is not None:
+        for row in historical_rows:
+            unpublished_columns.pop(row.date_label, None)
+        unpublished_columns.update(_unpublished_archive_columns(revisions, historical_rows))
+    if new_unpublished_columns:
+        unpublished_columns.update(new_unpublished_columns)
+
+    revision_counts = Counter(revision.date_label for revision in revisions)
+    unpublished_columns = {
+        label: columns for label, columns in unpublished_columns.items()
+        if revision_counts[label] == 1 and isinstance(columns, list) and columns
+    }
+    previous_prices = _previous_published_prices(revisions, unpublished_columns)
     current_rates = build_current_rates_payload(
-        revisions, now_sl=sl_now, now_utc=utc_now, current_quotes=current_quotes
+        revisions, now_sl=sl_now, now_utc=utc_now, current_quotes=current_quotes, previous_prices=previous_prices,
     )
     archive_meta = build_archive_meta_payload(revisions)
-    trends_kpis = build_trends_kpis_payload(revisions)
+    if unpublished_columns:
+        archive_meta["unpublished_columns"] = unpublished_columns
+    trends_kpis = build_trends_kpis_payload(revisions, previous_prices=previous_prices)
     monthly_aggregated = build_monthly_aggregated_payload(
         revisions, now_sl=sl_now, now_utc=utc_now
     )
@@ -424,7 +512,6 @@ def generate_all_kpis(
     monthly_aggregated.pop("_raw_revisions_by_year", None)
 
     if write_files:
-        target_dir = data_dir or CURRENT_RATES_JSON.parent
         write_json_atomic(target_dir / CURRENT_RATES_JSON.name, current_rates)
         write_json_atomic(target_dir / ARCHIVE_META_JSON.name, archive_meta)
         write_json_atomic(target_dir / TRENDS_KPIS_JSON.name, trends_kpis)

@@ -184,6 +184,8 @@ def run_pipeline(
         now_sl=now_sl,
         now_utc=now_utc,
         write_files=False,
+        historical_rows=fetch_result.historical_rows,
+        new_unpublished_columns=reconciliation.unpublished_columns,
     )
     new_dates = [r[CSV_DATE_COLUMN] for r in reconciliation.added_rows]
     latest_iso = kpis["archive_meta"]["latest_record_date"]
@@ -209,11 +211,15 @@ def run_pipeline(
             now_sl=now_sl,
             now_utc=now_utc,
             write_files=True,
+            historical_rows=fetch_result.historical_rows,
+            new_unpublished_columns=reconciliation.unpublished_columns,
         )
         logger.info("Wrote KPI JSON files to %s", data_dir)
     else:
         write_json_atomic(data_dir / CURRENT_RATES_JSON.name, kpis["current_rates"])
-        logger.info("No CSV update detected; refreshed sync timestamps in current_rates.json and pipeline_status.json.")
+        write_json_atomic(data_dir / ARCHIVE_META_JSON.name, kpis["archive_meta"])
+        write_json_atomic(data_dir / TRENDS_KPIS_JSON.name, kpis["trends_kpis"])
+        logger.info("No CSV update detected; refreshed rate and revision KPIs, archive metadata, and pipeline status.")
 
     status_payload = build_pipeline_status_payload(
         now_sl=now_sl,

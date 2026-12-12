@@ -45,6 +45,7 @@ export interface ArchiveMetaData {
   total_records: number;
   available_years: number[];
   products: ArchiveProductMeta[];
+  unpublished_columns?: Record<string, string[]>; // CSV columns omitted by the source, keyed by date label
 }
 
 export interface PipelineStatusData {

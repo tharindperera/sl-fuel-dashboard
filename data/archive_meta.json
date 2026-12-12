@@ -1,8 +1,8 @@
 {
   "first_record_year": 1990,
   "first_record_date": "1990-03-01",
-  "latest_record_date": "2026-11-30",
-  "total_records": 186,
+  "latest_record_date": "2026-12-05",
+  "total_records": 187,
   "available_years": [
     2026,
     2025,
@@ -102,5 +102,25 @@
       "category": "Black Oil",
       "segment": "Industrial"
     }
-  ]
+  ],
+  "unpublished_columns": {
+    "30.11.2026": [
+      "LP 95",
+      "LAD",
+      "LSD",
+      "LK",
+      "LIK",
+      "FUR. 800",
+      "FUR 1500 (High)",
+      "FUR. 1500 (Low)"
+    ],
+    "05.12.2026": [
+      "LP 95",
+      "LP 92",
+      "LAD",
+      "LSD",
+      "LK",
+      "LIK"
+    ]
+  }
 }

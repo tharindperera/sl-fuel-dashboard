@@ -15,6 +15,7 @@ import {
   Zap,
 } from "lucide-react";
 import type { TrendsKpisData } from "../types/fuel";
+import { formatDeltaRs, formatLkr } from "../utils/formatters";
 import { ALL_GRADE_CODES, getGradeVisual } from "../utils/gradeMeta";
 import { PriceChart } from "../components/trends/PriceChart";
 import { ArchiveSkeleton } from "../components/home/SkeletonGrid";
@@ -182,18 +183,26 @@ export function TrendsPage({ data, loading, error, onRetry }: TrendsPageProps) {
                       {tariff.price_lkr}
                     </span>
                   </div>
+                  {tariff.status !== "no_change" && (
+                    <p className="tabular-nums mt-2 text-xs text-slate-600 dark:text-slate-400">
+                      {t("Previous revision: Rs {price} ({change}%)", {
+                        price: formatLkr(tariff.previous_price_lkr),
+                        change: `${tariff.delta_pct > 0 ? "+" : ""}${tariff.delta_pct}`,
+                      })}
+                    </p>
+                  )}
                 </div>
 
                 <div className="mt-5 flex flex-wrap items-center justify-between gap-x-2 gap-y-1 border-t border-gray-100 pt-3 dark:border-slate-800">
                   {tariff.status === "increased" ? (
-                    <span className="tabular-nums inline-flex items-center gap-1 rounded-full border border-red-200 bg-red-50 px-2.5 py-0.5 font-heading text-xs font-bold text-red-700 whitespace-nowrap dark:border-red-900/60 dark:bg-red-950/50 dark:text-red-300">
-                      <ArrowUp className="h-3 w-3" aria-hidden="true" />
-                      <span>{t("Rs.")} +{tariff.delta_lkr}</span>
+                    <span className="tabular-nums inline-flex max-w-full items-center gap-1 rounded-full border border-red-200 bg-red-50 px-2.5 py-0.5 font-heading text-xs font-bold text-red-700 dark:border-red-900/60 dark:bg-red-950/50 dark:text-red-300">
+                      <ArrowUp className="h-3 w-3 shrink-0" aria-hidden="true" />
+                      <span className="wrap-anywhere">{t("Increase")} {formatDeltaRs(tariff.delta_lkr, t("Rs."))}</span>
                     </span>
                   ) : tariff.status === "decreased" ? (
-                    <span className="tabular-nums inline-flex items-center gap-1 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 font-heading text-xs font-bold text-emerald-700 whitespace-nowrap dark:border-emerald-900/60 dark:bg-emerald-950/50 dark:text-emerald-300">
-                      <ArrowDown className="h-3 w-3" aria-hidden="true" />
-                      <span>{t("Rs.")} {tariff.delta_lkr}</span>
+                    <span className="tabular-nums inline-flex max-w-full items-center gap-1 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 font-heading text-xs font-bold text-emerald-700 dark:border-emerald-900/60 dark:bg-emerald-950/50 dark:text-emerald-300">
+                      <ArrowDown className="h-3 w-3 shrink-0" aria-hidden="true" />
+                      <span className="wrap-anywhere">{t("Decrease")} {formatDeltaRs(tariff.delta_lkr, t("Rs."))}</span>
                     </span>
                   ) : (
                     <span className="inline-flex items-center rounded-full bg-slate-100 px-2.5 py-0.5 font-heading text-xs font-semibold text-slate-600 whitespace-nowrap dark:bg-slate-800 dark:text-slate-300">

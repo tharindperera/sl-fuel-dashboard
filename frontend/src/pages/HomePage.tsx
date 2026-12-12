@@ -77,7 +77,7 @@ export function HomePage({ data, loading, error, onRetry, strings, lankaIoc }: H
               {strings.home.liveStatusTitle}
             </p>
             <p className="mt-0.5 text-[11px] font-medium text-slate-500 dark:text-slate-400">
-              {t("Effective from {date}", { date: formatColomboDate(data.latest_revision_date, locale) })}
+              {t("Latest revision:")} {formatColomboDate(data.latest_revision_date, locale)}
             </p>
             <p className="tabular-nums mt-0.5 text-[11px] font-medium text-slate-400 dark:text-slate-500">
               {t("Synced {timestamp}", { timestamp: formatColomboTimestamp(data.last_checked_sl, locale) })}

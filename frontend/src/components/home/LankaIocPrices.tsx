@@ -79,7 +79,7 @@ export function LankaIocPrices({ cpc, data, loading, error, reload, open, onTogg
                 </time>
                 <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
                   {lankaIocRateCards(current, previous).map((product) => (
-                    <RateCard key={product.code} product={product} showPreviousPrice />
+                    <RateCard key={product.code} product={product} localizeDate />
                   ))}
                 </div>
                 <LankaIocComparison cpc={cpc} revision={current} />

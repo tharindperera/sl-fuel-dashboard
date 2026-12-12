@@ -257,11 +257,12 @@ export async function fetchArchiveBundle(): Promise<{
   const rows: ArchiveRow[] = matrix.slice(1).map((cells, idx) => {
     const dateLabel = cells[0] ?? "";
     const { isoDate, year } = parseCsvDateInfo(dateLabel);
+    const unpublishedColumns = meta.unpublished_columns?.[dateLabel];
     const rawValues: Record<string, string> = {};
     const numericValues: Record<string, number | null> = {};
 
     valueCols.forEach((col, colIdx) => {
-      const raw = cells[colIdx + 1] ?? "";
+      const raw = unpublishedColumns?.includes(col) ? "" : cells[colIdx + 1] ?? "";
       rawValues[col] = raw;
       numericValues[col] = parseHistoricalCell(raw);
     });

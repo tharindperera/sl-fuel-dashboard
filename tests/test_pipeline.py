@@ -8,6 +8,7 @@ import shutil
 import tempfile
 import time
 import unittest
+from dataclasses import replace
 from datetime import date, datetime
 from pathlib import Path
 from unittest.mock import patch
@@ -64,6 +65,16 @@ class TestParsing(unittest.TestCase):
         self.assertEqual(rows[0].parsed_date, date(2026, 11, 2))
         self.assertEqual(rows[0].values_by_csv_col["LP 95"], "490")
         self.assertEqual(rows[-1].date_label, "01.03.1990")
+
+    def test_partial_historical_revision_rejects_invalid_published_price(self) -> None:
+        payload = {"data": [{
+            "kind": "fuel",
+            "dateLabel": "05.12.2026",
+            "values": ["", "", "", "", "", "", "invalid", "290", "290"],
+        }]}
+
+        with self.assertRaisesRegex(FetchError, r"05\.12\.2026:FUR\. 800: 'invalid'"):
+            parse_historical_prices_payload(payload)
 
     def test_parse_sample_marketing_sales_html_fallback(self) -> None:
         html = (FIXTURES_DIR / "sample_marketing_sales.html").read_text(encoding="utf-8")
@@ -159,6 +170,86 @@ class TestReconciliationAndIdempotency(unittest.TestCase):
         self.assertFalse(res_repeat.update_detected)
         self.assertEqual(len(res_repeat.updated_rows), len(res_second.updated_rows))
 
+        with tempfile.TemporaryDirectory() as tmpdir:
+            kpis = generate_all_kpis(
+                res_second.updated_rows,
+                data_dir=Path(tmpdir),
+                historical_rows=hist_rows,
+                new_unpublished_columns=res_second.unpublished_columns,
+            )
+            rebuilt = generate_all_kpis(
+                res_repeat.updated_rows, data_dir=Path(tmpdir), historical_rows=hist_rows, write_files=False,
+            )
+        unpublished = kpis["archive_meta"]["unpublished_columns"]["25.11.2026"]
+        self.assertIn("LP 95", unpublished)
+        self.assertNotIn("LP 92", unpublished)
+        tariffs = rebuilt["trends_kpis"]["latest_tariffs"]
+        self.assertEqual(tariffs["LP 95"]["delta_lkr"], 15.0)
+        self.assertEqual(tariffs["LP 92"]["previous_price_lkr"], 424.0)
+
+    def test_furnace_oil_revision_carries_forward_blank_grades_once(self) -> None:
+        self.hist_payload["data"].extend([
+            {"kind": "fuel", "dateLabel": "30.11.2026", "values": ["", "394", "", "", "", "", "", "", ""]},
+            {"kind": "fuel", "dateLabel": "05.12.2026", "values": ["", "", "", "", "", "", "290", "290", "290"]},
+        ])
+        hist_rows = parse_historical_prices_payload(self.hist_payload)
+        quotes, _ = parse_fuel_prices_payload(self.fuel_payload)
+        quotes["LP 92"] = replace(quotes["LP 92"], price=394.0, effective_date=date(2026, 11, 30))
+        quotes["LK"] = replace(quotes["LK"], effective_date=date(2026, 6, 2))
+        base_rows = [
+            row for row in self.existing_rows if parse_csv_date_label(row["Date"]) < date(2026, 12, 5)
+        ]
+
+        result = reconcile_updates(base_rows, hist_rows, quotes)
+
+        self.assertEqual(len(result.added_rows), 1)
+        newest = result.added_rows[0]
+        self.assertEqual(newest["Date"], "05.12.2026")
+        for col in CSV_HEADER[1:7]:
+            self.assertEqual(newest[col], base_rows[0][col])
+        for col in CSV_HEADER[7:]:
+            self.assertEqual(newest[col], "290")
+
+        repeated = reconcile_updates(result.updated_rows, hist_rows, quotes)
+        self.assertEqual(repeated.updated_rows, result.updated_rows)
+        self.assertFalse(repeated.update_detected)
+
+        kpis = generate_all_kpis(
+            result.updated_rows, current_quotes=quotes, historical_rows=hist_rows, write_files=False,
+        )
+        rates = kpis["current_rates"]["categories"]
+        self.assertEqual({card["code"]: card["effective_from_date"] for card in rates["White Oil"]}, {
+            "LP 95": "2026-11-02", "LP 92": "2026-11-30", "LAD": "2026-11-02",
+            "LSD": "2026-11-02", "LK": "2026-06-02", "LIK": "2026-07-01",
+        })
+        self.assertEqual({card["effective_from_date"] for card in rates["Black Oil"]}, {"2026-12-05"})
+        unpublished = kpis["archive_meta"]["unpublished_columns"]
+        self.assertEqual(unpublished["05.12.2026"], CSV_HEADER[1:7])
+        self.assertEqual(unpublished["30.11.2026"], [col for col in CSV_HEADER[1:] if col != "LP 92"])
+        self.assertNotIn("02.11.2026", unpublished)
+
+        cards = {card["code"]: card for category in rates.values() for card in category}
+        tariffs = kpis["trends_kpis"]["latest_tariffs"]
+        for code, previous, delta, percent, direction, status in (
+            ("LP 95", 475.0, 15.0, 3.16, "up", "increased"),
+            ("LP 92", 424.0, -30.0, -7.08, "down", "decreased"),
+            ("LK", 285.0, 0.0, 0.0, "unchanged", "no_change"),
+            ("FUR. 800", 322.0, -32.0, -9.94, "down", "decreased"),
+        ):
+            with self.subTest(code=code):
+                for entry in (cards[code], tariffs[code]):
+                    self.assertEqual(entry["previous_price_lkr"], previous)
+                    self.assertEqual(entry["delta_lkr"], delta)
+                    self.assertEqual(entry["delta_pct"], percent)
+                self.assertEqual(cards[code]["change_direction"], direction)
+                self.assertEqual(tariffs[code]["status"], status)
+
+        quotes["LIK"] = replace(quotes["LIK"], effective_date=date(2026, 6, 1))
+        stale_quote_kpis = generate_all_kpis(result.updated_rows, current_quotes=quotes, write_files=False)
+        white_oil = stale_quote_kpis["current_rates"]["categories"]["White Oil"]
+        kerosene = next(card for card in white_oil if card["code"] == "LIK")
+        self.assertEqual(kerosene["effective_from_date"], "2026-08-05")
+
     def test_atomic_csv_write_preserves_quoting_and_crlf(self) -> None:
         with tempfile.TemporaryDirectory() as tmpdir:
             tmp_csv = Path(tmpdir) / "test.csv"
@@ -221,14 +312,16 @@ class TestKpiMathAndPipelineModes(unittest.TestCase):
         self.assertEqual(trends["active_tracking_count"], 5)
         self.assertEqual(trends["latest_revision_date"], "2026-03-01")
 
-        # All current rate cards share the active tariff revision effective date (2026-03-01)
-        all_cards = [
-            item
+        # Offline KPI generation dates each active tariff from its last price change.
+        all_cards = {
+            item["code"]: item
             for items in kpis["current_rates"]["categories"].values()
             for item in items
-        ]
+        }
         self.assertEqual(len(all_cards), 9)
-        self.assertTrue(all(card["effective_from_date"] == "2026-03-01" for card in all_cards))
+        self.assertEqual(all_cards["LP 95"]["effective_from_date"], "2026-03-01")
+        self.assertEqual(all_cards["LP 92"]["effective_from_date"], "2026-01-01")
+        self.assertEqual(all_cards["LIK"]["effective_from_date"], "2025-12-01")
 
         # LP 95 dropped 550 -> 500 (-50, -9.09%), all-time high tied on 2025-12-01 & 2026-01-01
         lp95 = trends["latest_tariffs"]["LP 95"]

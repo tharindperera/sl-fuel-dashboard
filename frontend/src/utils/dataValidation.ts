@@ -168,6 +168,7 @@ const pipelineStatus = objectOf<PipelineStatusData>({
 const archiveMeta = objectOf<ArchiveMetaData>({
   first_record_year: count, first_record_date: date, latest_record_date: date,
   total_records: count, available_years: arrayOf(count), products: arrayOf(productMeta),
+  unpublished_columns: optional(recordOf(arrayOf(text))),
 });
 
 const nullableNumber = nullable(number);

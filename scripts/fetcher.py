@@ -231,10 +231,13 @@ def parse_historical_prices_payload(payload: dict[str, Any]) -> list[HistoricalF
             col: str(val).strip() if val is not None else ""
             for col, val in zip(fuel_cols, values)
         }
-        # Validate newest historical rows (2015+) have all 9 numeric grades non-empty.
+        # A revision can publish only the grades whose prices changed.
         if parsed_date >= date(2015, 1, 1):
+            if not any(values_by_col.values()):
+                raise FetchError(f"Historical row {date_label!r} has no published prices")
             for col, val in values_by_col.items():
-                validate_price(val, f"historical:{date_label}:{col}")
+                if val:
+                    validate_price(val, f"historical:{date_label}:{col}")
 
         parsed_rows.append(
             HistoricalFuelRow(

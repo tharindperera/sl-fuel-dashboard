@@ -56,16 +56,19 @@ export function AnalysisPage({ data, loading, error, onRetry }: AnalysisPageProp
     const lp92 = data.latest_tariffs["LP 92"];
     const lsd = data.latest_tariffs["LSD"];
     const lad = data.latest_tariffs["LAD"];
+    const previousPrices = data.chart_series.at(-2)?.prices;
 
     const petrolSpread = lp95 && lp92 ? Number((lp95.price_lkr - lp92.price_lkr).toFixed(2)) : 0;
     const prevPetrolSpread =
       lp95 && lp92
-        ? Number((lp95.previous_price_lkr - lp92.previous_price_lkr).toFixed(2))
+        ? Number(((previousPrices?.["LP 95"] ?? lp95.price_lkr) - (previousPrices?.["LP 92"] ?? lp92.price_lkr)).toFixed(2))
         : 0;
 
     const dieselSpread = lsd && lad ? Number((lsd.price_lkr - lad.price_lkr).toFixed(2)) : 0;
     const prevDieselSpread =
-      lsd && lad ? Number((lsd.previous_price_lkr - lad.previous_price_lkr).toFixed(2)) : 0;
+      lsd && lad
+        ? Number(((previousPrices?.LSD ?? lsd.price_lkr) - (previousPrices?.LAD ?? lad.price_lkr)).toFixed(2))
+        : 0;
 
     // Annual revision counts (recent 12 years from chart_series)
     const countsByYear = new Map<string, number>();

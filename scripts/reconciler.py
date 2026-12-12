@@ -6,7 +6,7 @@ import csv
 import os
 import re
 import tempfile
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import date, datetime
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
@@ -32,6 +32,7 @@ class ReconciliationResult:
     updated_rows: list[dict[str, str]]
     added_rows: list[dict[str, str]]
     warnings: list[str]
+    unpublished_columns: dict[str, list[str]] = field(default_factory=dict)
 
     @property
     def update_detected(self) -> bool:
@@ -139,7 +140,7 @@ def reconcile_updates(
 ) -> ReconciliationResult:
     """
     Reconcile existing CSV rows with both CEYPETCO APIs:
-    1. Prepend any newer complete rows from historical-prices/active (oldest-new to newest-new).
+    1. Prepend newer rows from historical-prices/active, carrying forward prices for omitted grades.
     2. If marketing-sales/fuel-prices/active has a revision strictly newer than the latest row
        (or newer price changes not yet in historical-prices), build a complete row carrying
        forward unchanged grades from the most recent known row.
@@ -151,38 +152,38 @@ def reconcile_updates(
 
     warnings: list[str] = []
     added_rows: list[dict[str, str]] = []
+    unpublished_columns: dict[str, list[str]] = {}
 
     latest_csv_row = existing_rows[0]
     latest_csv_date = parse_csv_date_label(latest_csv_row[CSV_DATE_COLUMN])
 
-    # Build a set of existing (date_label, price_signature) for idempotency on same-day entries.
-    existing_signatures = {
-        (
-            row[CSV_DATE_COLUMN],
-            tuple(parse_historical_numeric(row[col]) for col in CSV_HEADER[1:]),
-        )
-        for row in existing_rows
-    }
-    existing_dates = {parse_csv_date_label(row[CSV_DATE_COLUMN]) for row in existing_rows}
+    existing_dates: set[date] = set()
+    latest_date_rows: list[dict[str, str]] = []
+    for row in existing_rows:
+        row_date = parse_csv_date_label(row[CSV_DATE_COLUMN])
+        existing_dates.add(row_date)
+        if row_date == latest_csv_date:
+            latest_date_rows.append(row)
 
     # Step 1: Collect historical rows newer than (or missing same-date additional entry for) latest_csv_date.
     candidate_hist_rows: list[HistoricalFuelRow] = []
     for h_row in historical_rows:
-        if h_row.parsed_date > latest_csv_date:
-            candidate_hist_rows.append(h_row)
-        elif h_row.parsed_date == latest_csv_date:
-            sig = (
-                h_row.date_label,
-                tuple(parse_historical_numeric(h_row.values_by_csv_col[col]) for col in CSV_HEADER[1:]),
+        if h_row.parsed_date < latest_csv_date:
+            break  # Historical rows are sorted newest first.
+        if h_row.parsed_date == latest_csv_date:
+            # Saved rows include carried-forward prices. Compare only published prices.
+            already_recorded = any(
+                (row is latest_csv_row or row[CSV_DATE_COLUMN] == h_row.date_label)
+                and all(
+                    _prices_equal(row[col], price)
+                    for col, price in h_row.values_by_csv_col.items()
+                    if price
+                )
+                for row in latest_date_rows
             )
-            if sig not in existing_signatures and not _row_matches_prices(
-                {**h_row.values_by_csv_col, CSV_DATE_COLUMN: h_row.date_label},
-                latest_csv_row,
-            ):
-                candidate_hist_rows.append(h_row)
-        else:
-            # historical_rows is sorted descending by sort_key; stop once older than latest_csv_date.
-            break
+            if already_recorded:
+                continue
+        candidate_hist_rows.append(h_row)
 
     # Apply candidate historical rows from oldest-new to newest-new so sort order stays descending.
     working_rows = list(existing_rows)
@@ -261,6 +262,8 @@ def reconcile_updates(
         ):
             working_rows.insert(0, new_row)
             added_rows.insert(0, new_row)
+            published_columns = {quote.csv_column for quote in newer_quotes}
+            unpublished_columns[date_str] = [col for col in CSV_HEADER[1:] if col not in published_columns]
 
     # Final integrity verification: row count never shrinks and latest row has all 9 valid prices.
     if len(working_rows) < len(existing_rows):
@@ -271,6 +274,7 @@ def reconcile_updates(
         updated_rows=working_rows,
         added_rows=added_rows,
         warnings=warnings,
+        unpublished_columns=unpublished_columns,
     )
 
 

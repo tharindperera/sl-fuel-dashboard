@@ -62,6 +62,25 @@ test("accepts every checked-in dashboard dataset through the fetch functions", a
   assert.equal(lankaIoc.revisions[0].observed_at_sl.slice(0, 10), "2026-12-06");
 });
 
+test("archive rows display only prices published for a partial revision", async (context) => {
+  const file = "data/archive_meta.json";
+  const meta = await readJson(file);
+  meta.unpublished_columns = { "05.12.2026": ["LP 95"] };
+  mockAssets(context, {
+    [file]: JSON.stringify(meta),
+    "cpc_petroleum_prices_original.csv": [
+      '"Date","LP 95","FUR. 800"',
+      '"05.12.2026","490","290"',
+      '"02.11.2026","490","322"',
+    ].join("\n"),
+  });
+
+  const { rows } = await loaders.fetchArchiveBundle();
+  assert.deepEqual(rows[0].rawValues, { "LP 95": "", "FUR. 800": "290" });
+  assert.deepEqual(rows[0].numericValues, { "LP 95": null, "FUR. 800": 290 });
+  assert.deepEqual(rows[1].numericValues, { "LP 95": 490, "FUR. 800": 322 });
+});
+
 test("rejects Lanka IOC data with missing grades, invalid prices or out-of-order revisions", async (context) => {
   const file = "data/lanka_ioc_prices.json";
   const original = await readJson(file);

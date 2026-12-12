@@ -1,7 +1,7 @@
 {
-  "generated_at_sl": "2026-12-02T23:00:32.161296+05:30",
-  "generated_at_utc": "2026-12-02T17:30:32.161296+00:00",
-  "latest_revision_date": "2026-11-30",
+  "generated_at_sl": "2026-12-12T22:14:14.585596+05:30",
+  "generated_at_utc": "2026-12-12T16:44:14.585596+00:00",
+  "latest_revision_date": "2026-12-05",
   "total_years": 37,
   "products": [
     {
@@ -72,7 +72,7 @@
     {
       "year": 2026,
       "months_covered": 12,
-      "revisions_in_year": 14,
+      "revisions_in_year": 15,
       "is_ytd": false,
       "grades": {
         "LP 95": {
@@ -112,22 +112,22 @@
           "yoy_pct_change": 84.44
         },
         "FUR. 800": {
-          "avg_price": 293.44,
+          "avg_price": 291.12,
           "min_price": 194.0,
           "max_price": 332.0,
-          "yoy_pct_change": 49.1
+          "yoy_pct_change": 47.92
         },
         "FUR 1500 (H)": {
-          "avg_price": 293.44,
+          "avg_price": 291.12,
           "min_price": 194.0,
           "max_price": 332.0,
-          "yoy_pct_change": 49.1
+          "yoy_pct_change": 47.92
         },
         "FUR 1500 (L)": {
-          "avg_price": 293.44,
+          "avg_price": 291.12,
           "min_price": 194.0,
           "max_price": 332.0,
-          "yoy_pct_change": 49.1
+          "yoy_pct_change": 47.92
         }
       }
     },

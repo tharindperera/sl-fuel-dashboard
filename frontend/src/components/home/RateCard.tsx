@@ -13,18 +13,16 @@ type RateCardProduct = Pick<CurrentRateProduct, "display_order" | "full_name" | 
 
 interface RateCardProps {
   product: RateCardProduct;
-  showPreviousPrice?: boolean;
+  localizeDate?: boolean;
 }
 
-export function RateCard({ product, showPreviousPrice = false }: RateCardProps) {
+export function RateCard({ product, localizeDate = false }: RateCardProps) {
   const { t, label, locale } = useLanguage();
   const indexLabel = String(product.display_order).padStart(2, "0");
-  const displayDate = showPreviousPrice ? formatColomboDate(product.effective_from_date, locale)
+  const displayDate = localizeDate ? formatColomboDate(product.effective_from_date, locale)
     : formatIsoToDisplayDate(product.effective_from_date);
-  const previousRevision = product.change_direction === null ? undefined : t("Previous revision: Rs {price} ({change}%)", {
-    price: formatLkr(product.previous_price_lkr),
-    change: `${product.delta_pct > 0 ? "+" : ""}${product.delta_pct}`,
-  });
+  const changeLabel = product.change_direction === "up" ? t("Increase") : t("Decrease");
+  const hasChanged = product.change_direction === "up" || product.change_direction === "down";
 
   const deltaStyle =
     product.change_direction === "up"
@@ -66,19 +64,25 @@ export function RateCard({ product, showPreviousPrice = false }: RateCardProps) 
 
           {product.delta_lkr !== null && (
             <span
-              title={previousRevision}
               className={`tabular-nums inline-flex max-w-full items-center gap-1 rounded border px-2 py-0.5 text-[11px] font-semibold ${deltaStyle}`}
             >
-              {product.change_direction === "up" && <ArrowUpRight className="h-3 w-3" aria-hidden="true" />}
-              {product.change_direction === "down" && <ArrowDownRight className="h-3 w-3" aria-hidden="true" />}
-              {product.change_direction === "unchanged" && <Minus className="h-3 w-3" aria-hidden="true" />}
-              <span className="wrap-anywhere">{formatDeltaRs(product.delta_lkr, t("Rs"), t("No change"))}</span>
+              {product.change_direction === "up" && <ArrowUpRight className="h-3 w-3 shrink-0" aria-hidden="true" />}
+              {product.change_direction === "down" && <ArrowDownRight className="h-3 w-3 shrink-0" aria-hidden="true" />}
+              {product.change_direction === "unchanged" && <Minus className="h-3 w-3 shrink-0" aria-hidden="true" />}
+              <span className="wrap-anywhere">
+                {hasChanged ? `${changeLabel} ${formatDeltaRs(product.delta_lkr, t("Rs"))}` : t("No change")}
+              </span>
             </span>
           )}
         </div>
 
-        {showPreviousPrice && previousRevision && (
-          <p className="mt-3 text-xs text-slate-600 dark:text-slate-400">{previousRevision}</p>
+        {hasChanged && (
+          <p className="tabular-nums mt-3 text-xs text-slate-600 dark:text-slate-400">
+            {t("Previous revision: Rs {price} ({change}%)", {
+              price: formatLkr(product.previous_price_lkr),
+              change: `${product.delta_pct > 0 ? "+" : ""}${product.delta_pct}`,
+            })}
+          </p>
         )}
 
         <div className="mt-3 flex items-start text-xs leading-relaxed text-slate-600 dark:text-slate-400">
