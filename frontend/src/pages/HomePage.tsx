@@ -102,6 +102,13 @@ export function HomePage({ data, loading, error, onRetry, strings, lankaIoc }: H
             >
               {t("White Oil")}
             </h2>
+            {data.latest_white_oil_change_date && (
+              <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
+                <time dateTime={data.latest_white_oil_change_date}>
+                  {t("Latest price change on {date}", { date: formatColomboDate(data.latest_white_oil_change_date, locale) })}
+                </time>
+              </p>
+            )}
           </div>
         </div>
 

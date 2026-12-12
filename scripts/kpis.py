@@ -107,20 +107,31 @@ def _compute_last_changed_dates(
     return last_changed
 
 
-def _previous_published_prices(
-    revisions: list[ParsedRevision], unpublished_columns: dict[str, list[str]],
+def _prices_before_latest_category_revisions(
+    revisions: list[ParsedRevision], unpublished_columns: dict[str, list[str]] | None = None,
 ) -> dict[str, float]:
+    """Find each grade's price immediately before its category's latest published revision."""
+    unpublished_columns = unpublished_columns or {}
+    categories = dict.fromkeys(spec.category for spec in FUEL_PRODUCTS)
     previous_prices: dict[str, float] = {}
-    for spec in FUEL_PRODUCTS:
-        published_prices = (
-            price for revision in reversed(revisions)
-            if spec.csv_column not in unpublished_columns.get(revision.date_label, ())
-            and (price := revision.prices[spec.code]) is not None
-        )
-        # The first published observation is the current rate. Equal prices can be republished.
-        current = next(published_prices, None)
-        if current is not None:
-            previous_prices[spec.code] = next(published_prices, current)
+
+    for category in categories:
+        products = [spec for spec in FUEL_PRODUCTS if spec.category == category]
+        for index in range(len(revisions) - 1, -1, -1):
+            revision = revisions[index]
+            omitted = unpublished_columns.get(revision.date_label, ())
+            if any(spec.csv_column not in omitted and revision.prices[spec.code] is not None for spec in products):
+                break
+        else:
+            continue
+
+        for revision in reversed(revisions[:index]):
+            for spec in products:
+                price = revision.prices[spec.code]
+                if price is not None:
+                    previous_prices.setdefault(spec.code, price)
+            if all(spec.code in previous_prices for spec in products):
+                break
     return previous_prices
 
 
@@ -135,7 +146,7 @@ def build_current_rates_payload(
     """Build payload for `data/current_rates.json`."""
     latest = revisions[-1]
     if previous_prices is None:
-        previous_prices = _previous_published_prices(revisions, {})
+        previous_prices = _prices_before_latest_category_revisions(revisions)
     last_changed = _compute_last_changed_dates(revisions)
 
     categories: dict[str, list[dict[str, Any]]] = {
@@ -194,10 +205,12 @@ def build_current_rates_payload(
     for cat_items in categories.values():
         cat_items.sort(key=lambda item: item["display_order"])
 
+    latest_white_oil_change = max(last_changed[product["code"]] for product in categories["White Oil"])
     return {
         "last_checked_sl": now_sl.isoformat(),
         "last_checked_utc": now_utc.isoformat(),
         "latest_revision_date": latest.iso_date,
+        "latest_white_oil_change_date": latest_white_oil_change.isoformat(),
         "active_period_label": f"Latest revision {latest.parsed_date.strftime('%d %b %Y')}",
         "categories": categories,
     }
@@ -289,7 +302,7 @@ def build_trends_kpis_payload(
     """Build payload for `data/trends_kpis.json`."""
     latest = revisions[-1]
     if previous_prices is None:
-        previous_prices = _previous_published_prices(revisions, {})
+        previous_prices = _prices_before_latest_category_revisions(revisions)
     last_changed = _compute_last_changed_dates(revisions)
 
     one_year_ago = _subtract_one_year(latest.parsed_date)
@@ -495,7 +508,7 @@ def generate_all_kpis(
         label: columns for label, columns in unpublished_columns.items()
         if revision_counts[label] == 1 and isinstance(columns, list) and columns
     }
-    previous_prices = _previous_published_prices(revisions, unpublished_columns)
+    previous_prices = _prices_before_latest_category_revisions(revisions, unpublished_columns)
     current_rates = build_current_rates_payload(
         revisions, now_sl=sl_now, now_utc=utc_now, current_quotes=current_quotes, previous_prices=previous_prices,
     )

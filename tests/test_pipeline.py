@@ -184,7 +184,7 @@ class TestReconciliationAndIdempotency(unittest.TestCase):
         self.assertIn("LP 95", unpublished)
         self.assertNotIn("LP 92", unpublished)
         tariffs = rebuilt["trends_kpis"]["latest_tariffs"]
-        self.assertEqual(tariffs["LP 95"]["delta_lkr"], 15.0)
+        self.assertEqual(tariffs["LP 95"]["delta_lkr"], 0.0)
         self.assertEqual(tariffs["LP 92"]["previous_price_lkr"], 424.0)
 
     def test_furnace_oil_revision_carries_forward_blank_grades_once(self) -> None:
@@ -228,21 +228,29 @@ class TestReconciliationAndIdempotency(unittest.TestCase):
         self.assertEqual(unpublished["30.11.2026"], [col for col in CSV_HEADER[1:] if col != "LP 92"])
         self.assertNotIn("02.11.2026", unpublished)
 
-        cards = {card["code"]: card for category in rates.values() for card in category}
-        tariffs = kpis["trends_kpis"]["latest_tariffs"]
-        for code, previous, delta, percent, direction, status in (
-            ("LP 95", 475.0, 15.0, 3.16, "up", "increased"),
-            ("LP 92", 424.0, -30.0, -7.08, "down", "decreased"),
-            ("LK", 285.0, 0.0, 0.0, "unchanged", "no_change"),
-            ("FUR. 800", 322.0, -32.0, -9.94, "down", "decreased"),
-        ):
-            with self.subTest(code=code):
-                for entry in (cards[code], tariffs[code]):
-                    self.assertEqual(entry["previous_price_lkr"], previous)
-                    self.assertEqual(entry["delta_lkr"], delta)
-                    self.assertEqual(entry["delta_pct"], percent)
-                self.assertEqual(cards[code]["change_direction"], direction)
-                self.assertEqual(tariffs[code]["status"], status)
+        november_kpis = generate_all_kpis(base_rows, historical_rows=hist_rows, write_files=False)
+        white_changes = {"LP 92": (-30.0, -7.08)}
+        december_changes = {
+            **white_changes,
+            "FUR. 800": (-32.0, -9.94),
+            "FUR 1500 (H)": (-32.0, -9.94),
+            "FUR 1500 (L)": (-32.0, -9.94),
+        }
+        for payload, expected_changes in ((november_kpis, white_changes), (kpis, december_changes)):
+            current_rates = payload["current_rates"]
+            self.assertEqual(current_rates["latest_white_oil_change_date"], "2026-11-30")
+            tariffs = payload["trends_kpis"]["latest_tariffs"]
+            for category in current_rates["categories"].values():
+                for card in category:
+                    code = card["code"]
+                    with self.subTest(date=current_rates["latest_revision_date"], code=code):
+                        expected_delta, expected_percent = expected_changes.get(code, (0.0, 0.0))
+                        for entry in (card, tariffs[code]):
+                            self.assertEqual(entry["previous_price_lkr"], entry["price_lkr"] - expected_delta)
+                            self.assertEqual(entry["delta_lkr"], expected_delta)
+                            self.assertEqual(entry["delta_pct"], expected_percent)
+                        self.assertEqual(card["change_direction"], "down" if expected_delta else "unchanged")
+                        self.assertEqual(tariffs[code]["status"], "decreased" if expected_delta else "no_change")
 
         quotes["LIK"] = replace(quotes["LIK"], effective_date=date(2026, 6, 1))
         stale_quote_kpis = generate_all_kpis(result.updated_rows, current_quotes=quotes, write_files=False)
@@ -311,6 +319,7 @@ class TestKpiMathAndPipelineModes(unittest.TestCase):
         trends = kpis["trends_kpis"]
         self.assertEqual(trends["active_tracking_count"], 5)
         self.assertEqual(trends["latest_revision_date"], "2026-03-01")
+        self.assertEqual(kpis["current_rates"]["latest_white_oil_change_date"], "2026-03-01")
 
         # Offline KPI generation dates each active tariff from its last price change.
         all_cards = {

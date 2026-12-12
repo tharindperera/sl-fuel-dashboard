@@ -1,7 +1,8 @@
 {
-  "last_checked_sl": "2026-12-13T00:43:34.143575+05:30",
-  "last_checked_utc": "2026-12-12T19:13:34.143575+00:00",
+  "last_checked_sl": "2026-12-13T00:58:09.628438+05:30",
+  "last_checked_utc": "2026-12-12T19:28:09.628438+00:00",
   "latest_revision_date": "2026-12-05",
+  "latest_white_oil_change_date": "2026-11-30",
   "active_period_label": "Latest revision 05 Dec 2026",
   "categories": {
     "White Oil": [
@@ -15,10 +16,10 @@
         "unit": "per litre",
         "effective_from_date": "2026-11-02",
         "effective_from_time": "00:00",
-        "previous_price_lkr": 475.0,
-        "delta_lkr": 15.0,
-        "delta_pct": 3.16,
-        "change_direction": "up"
+        "previous_price_lkr": 490.0,
+        "delta_lkr": 0.0,
+        "delta_pct": 0.0,
+        "change_direction": "unchanged"
       },
       {
         "display_order": 2,
@@ -45,10 +46,10 @@
         "unit": "per litre",
         "effective_from_date": "2026-11-02",
         "effective_from_time": "00:00",
-        "previous_price_lkr": 392.0,
-        "delta_lkr": 5.0,
-        "delta_pct": 1.28,
-        "change_direction": "up"
+        "previous_price_lkr": 397.0,
+        "delta_lkr": 0.0,
+        "delta_pct": 0.0,
+        "change_direction": "unchanged"
       },
       {
         "display_order": 4,
@@ -60,10 +61,10 @@
         "unit": "per litre",
         "effective_from_date": "2026-11-02",
         "effective_from_time": "00:00",
-        "previous_price_lkr": 528.0,
-        "delta_lkr": 15.0,
-        "delta_pct": 2.84,
-        "change_direction": "up"
+        "previous_price_lkr": 543.0,
+        "delta_lkr": 0.0,
+        "delta_pct": 0.0,
+        "change_direction": "unchanged"
       },
       {
         "display_order": 5,

@@ -144,6 +144,7 @@ const currentProduct = objectOf<CurrentRateProduct>({
 
 const currentRates = objectOf<CurrentRatesData>({
   last_checked_sl: timestamp, last_checked_utc: timestamp, latest_revision_date: date, active_period_label: text,
+  latest_white_oil_change_date: optional(date),
   categories: objectOf<CurrentRatesData["categories"]>({
     "White Oil": arrayOf(currentProduct), "Black Oil": arrayOf(currentProduct),
   }),

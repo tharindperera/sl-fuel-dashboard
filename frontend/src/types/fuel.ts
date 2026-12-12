@@ -23,6 +23,7 @@ export interface CurrentRatesData {
   last_checked_sl: string;
   last_checked_utc: string;
   latest_revision_date: string;
+  latest_white_oil_change_date?: string;
   active_period_label: string;
   categories: {
     "White Oil": CurrentRateProduct[];
