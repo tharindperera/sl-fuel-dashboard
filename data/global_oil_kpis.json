@@ -1,10 +1,10 @@
 {
-  "actual_price": 91.42,
-  "previous_close": 93.8,
-  "daily_change": -2.38,
-  "daily_change_pct": -2.54,
-  "monthly_change_pct": 0.24,
-  "yearly_change_pct": 43.52,
+  "actual_price": 90.3,
+  "previous_close": 93.05,
+  "daily_change": -2.75,
+  "daily_change_pct": -2.96,
+  "monthly_change_pct": -0.99,
+  "yearly_change_pct": 41.76,
   "all_time_high": {
     "value": 143.95,
     "date": "2008-07-03"
@@ -15,26 +15,26 @@
   },
   "historical_range": "1987 - 2026",
   "latest_observation_date": "2026-12-23",
-  "official_latest_date": "2026-12-15",
+  "official_latest_date": "2026-12-22",
   "has_provisional_data": true,
   "provisional_source": "OilPriceAPI Spot Feed",
   "unit": "USD / BBL",
   "frequency": "DAILY",
   "benchmark_label": "ICE BRENT / EIA SPOT",
   "source_attribution": "U.S. Energy Information Administration (EIA) via FRED, Federal Reserve Bank of St. Louis",
-  "last_updated_utc": "2026-12-23T14:04:55.694889+00:00",
-  "last_updated_sl": "2026-12-23T19:34:55.694889+05:30",
-  "index_sync_label": "INDEX SYNC: 23 DEC 2026 14:04 UTC",
+  "last_updated_utc": "2026-12-23T23:15:39.355116+00:00",
+  "last_updated_sl": "2026-12-24T04:45:39.355116+05:30",
+  "index_sync_label": "INDEX SYNC: 23 DEC 2026 23:15 UTC",
   "trend_outlook": {
-    "projected_price": 91.07,
-    "ema_20": 92.52,
-    "ema_50": 98.03,
+    "projected_price": 91.25,
+    "ema_20": 92.66,
+    "ema_50": 98.11,
     "signal": "bearish",
     "label": "TREND OUTLOOK",
     "badge": "MODEL ESTIMATE",
     "subtitle": "EMA(20/50) Statistical Estimate",
     "methodology": "Quantitative estimate derived from 20-day vs 50-day Exponential Moving Averages and 5-day price slope over U.S. EIA/FRED historical spot series.",
-    "reference_current": 91.42
+    "reference_current": 90.3
   },
   "comparison_table": [
     {
@@ -45,12 +45,12 @@
       "unit": "USD / BBL",
       "decimals": 2,
       "is_primary": false,
-      "price": 82.0,
-      "previous_close": 84.42,
-      "change": -2.42,
-      "day_pct": -2.87,
-      "month_pct": 0.71,
-      "year_pct": 40.05,
+      "price": 81.2,
+      "previous_close": 86.64,
+      "change": -5.44,
+      "day_pct": -6.28,
+      "month_pct": -0.27,
+      "year_pct": 38.68,
       "all_time_high": {
         "value": 145.31,
         "date": "2008-07-03"
@@ -61,11 +61,11 @@
       },
       "first_date": "1986-01-02",
       "latest_date": "2026-12-23",
-      "official_latest_date": "2026-12-15",
+      "official_latest_date": "2026-12-22",
       "is_provisional": true,
       "provisional_source": "OilPriceAPI Spot Feed",
       "historical_range": "1986 - 2026",
-      "updated_label": "14:04"
+      "updated_label": "23:15"
     },
     {
       "id": "brent",
@@ -75,12 +75,12 @@
       "unit": "USD / BBL",
       "decimals": 2,
       "is_primary": true,
-      "price": 91.42,
-      "previous_close": 93.8,
-      "change": -2.38,
-      "day_pct": -2.54,
-      "month_pct": 0.24,
-      "year_pct": 43.52,
+      "price": 90.3,
+      "previous_close": 93.05,
+      "change": -2.75,
+      "day_pct": -2.96,
+      "month_pct": -0.99,
+      "year_pct": 41.76,
       "all_time_high": {
         "value": 143.95,
         "date": "2008-07-03"
@@ -91,11 +91,11 @@
       },
       "first_date": "1987-05-20",
       "latest_date": "2026-12-23",
-      "official_latest_date": "2026-12-15",
+      "official_latest_date": "2026-12-22",
       "is_provisional": true,
       "provisional_source": "OilPriceAPI Spot Feed",
       "historical_range": "1987 - 2026",
-      "updated_label": "14:04"
+      "updated_label": "23:15"
     },
     {
       "id": "natgas",
@@ -105,12 +105,12 @@
       "unit": "USD / MMBtu",
       "decimals": 2,
       "is_primary": false,
-      "price": 3.29,
-      "previous_close": 3.16,
-      "change": 0.13,
-      "day_pct": 4.11,
-      "month_pct": 0.92,
-      "year_pct": -15.64,
+      "price": 2.7,
+      "previous_close": 2.99,
+      "change": -0.29,
+      "day_pct": -9.7,
+      "month_pct": -17.93,
+      "year_pct": -26.43,
       "all_time_high": {
         "value": 30.72,
         "date": "2026-01-23"
@@ -120,12 +120,12 @@
         "date": "2024-11-08"
       },
       "first_date": "1997-01-07",
-      "latest_date": "2026-12-15",
-      "official_latest_date": "2026-12-15",
+      "latest_date": "2026-12-22",
+      "official_latest_date": "2026-12-22",
       "is_provisional": false,
       "provisional_source": null,
       "historical_range": "1997 - 2026",
-      "updated_label": "14:04"
+      "updated_label": "23:15"
     },
     {
       "id": "gasoline",
@@ -135,12 +135,12 @@
       "unit": "USD / GAL",
       "decimals": 3,
       "is_primary": false,
-      "price": 2.32,
-      "previous_close": 2.345,
-      "change": -0.025,
-      "day_pct": -1.07,
-      "month_pct": -9.06,
-      "year_pct": 36.95,
+      "price": 2.504,
+      "previous_close": 2.481,
+      "change": 0.023,
+      "day_pct": 0.93,
+      "month_pct": 1.29,
+      "year_pct": 47.73,
       "all_time_high": {
         "value": 4.873,
         "date": "2008-09-12"
@@ -150,12 +150,12 @@
         "date": "1998-12-23"
       },
       "first_date": "1986-06-02",
-      "latest_date": "2026-12-15",
-      "official_latest_date": "2026-12-15",
+      "latest_date": "2026-12-22",
+      "official_latest_date": "2026-12-22",
       "is_provisional": false,
       "provisional_source": null,
       "historical_range": "1986 - 2026",
-      "updated_label": "14:04"
+      "updated_label": "23:15"
     },
     {
       "id": "heating_oil",
@@ -165,12 +165,12 @@
       "unit": "USD / GAL",
       "decimals": 3,
       "is_primary": false,
-      "price": 3.051,
-      "previous_close": 3.075,
-      "change": -0.024,
-      "day_pct": -0.78,
-      "month_pct": -27.58,
-      "year_pct": 46.61,
+      "price": 3.33,
+      "previous_close": 3.276,
+      "change": 0.054,
+      "day_pct": 1.65,
+      "month_pct": -13.48,
+      "year_pct": 61.73,
       "all_time_high": {
         "value": 5.163,
         "date": "2026-09-15"
@@ -180,12 +180,12 @@
         "date": "1999-02-16"
       },
       "first_date": "1986-06-02",
-      "latest_date": "2026-12-15",
-      "official_latest_date": "2026-12-15",
+      "latest_date": "2026-12-22",
+      "official_latest_date": "2026-12-22",
       "is_provisional": false,
       "provisional_source": null,
       "historical_range": "1986 - 2026",
-      "updated_label": "14:04"
+      "updated_label": "23:15"
     }
   ]
 }
