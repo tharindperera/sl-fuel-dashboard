@@ -1,8 +1,8 @@
 {
-  "generated_at_sl": "2026-12-12T22:14:14.585596+05:30",
-  "generated_at_utc": "2026-12-12T16:44:14.585596+00:00",
+  "generated_at_sl": "2027-01-01T05:11:16.311318+05:30",
+  "generated_at_utc": "2026-12-31T23:41:16.311318+00:00",
   "latest_revision_date": "2026-12-05",
-  "total_years": 37,
+  "total_years": 38,
   "products": [
     {
       "code": "LP 95",
@@ -69,6 +69,68 @@
     }
   ],
   "years": [
+    {
+      "year": 2027,
+      "months_covered": 1,
+      "revisions_in_year": 0,
+      "is_ytd": true,
+      "grades": {
+        "LP 95": {
+          "avg_price": 490.0,
+          "min_price": 490.0,
+          "max_price": 490.0,
+          "yoy_pct_change": 8.8
+        },
+        "LP 92": {
+          "avg_price": 394.0,
+          "min_price": 394.0,
+          "max_price": 394.0,
+          "yoy_pct_change": 2.29
+        },
+        "LAD": {
+          "avg_price": 397.0,
+          "min_price": 397.0,
+          "max_price": 397.0,
+          "yoy_pct_change": 8.52
+        },
+        "LSD": {
+          "avg_price": 543.0,
+          "min_price": 543.0,
+          "max_price": 543.0,
+          "yoy_pct_change": 19.65
+        },
+        "LK": {
+          "avg_price": 285.0,
+          "min_price": 285.0,
+          "max_price": 285.0,
+          "yoy_pct_change": 10.73
+        },
+        "LIK": {
+          "avg_price": 382.0,
+          "min_price": 382.0,
+          "max_price": 382.0,
+          "yoy_pct_change": 8.33
+        },
+        "FUR. 800": {
+          "avg_price": 290.0,
+          "min_price": 290.0,
+          "max_price": 290.0,
+          "yoy_pct_change": -0.38
+        },
+        "FUR 1500 (H)": {
+          "avg_price": 290.0,
+          "min_price": 290.0,
+          "max_price": 290.0,
+          "yoy_pct_change": -0.38
+        },
+        "FUR 1500 (L)": {
+          "avg_price": 290.0,
+          "min_price": 290.0,
+          "max_price": 290.0,
+          "yoy_pct_change": -0.38
+        }
+      }
+    },
     {
       "year": 2026,
       "months_covered": 12,
