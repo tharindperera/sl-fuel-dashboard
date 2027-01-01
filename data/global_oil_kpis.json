@@ -1,10 +1,10 @@
 {
-  "actual_price": 90.17,
-  "previous_close": 84.28,
-  "daily_change": 5.89,
-  "daily_change_pct": 6.99,
-  "monthly_change_pct": -8.25,
-  "yearly_change_pct": 46.98,
+  "actual_price": 90.26,
+  "previous_close": 90.17,
+  "daily_change": 0.09,
+  "daily_change_pct": 0.1,
+  "monthly_change_pct": -11.34,
+  "yearly_change_pct": 47.12,
   "all_time_high": {
     "value": 143.95,
     "date": "2008-07-03"
@@ -13,28 +13,28 @@
     "value": 9.1,
     "date": "1998-12-10"
   },
-  "historical_range": "1987 - 2026",
-  "latest_observation_date": "2026-12-31",
+  "historical_range": "1987 - 2027",
+  "latest_observation_date": "2027-01-01",
   "official_latest_date": "2026-12-29",
   "has_provisional_data": true,
-  "provisional_source": "OilPriceAPI Spot Feed",
+  "provisional_source": "Market Futures (ICE/NYMEX via Yahoo Finance)",
   "unit": "USD / BBL",
   "frequency": "DAILY",
   "benchmark_label": "ICE BRENT / EIA SPOT",
   "source_attribution": "U.S. Energy Information Administration (EIA) via FRED, Federal Reserve Bank of St. Louis",
-  "last_updated_utc": "2026-12-31T19:59:24.385940+00:00",
-  "last_updated_sl": "2027-01-01T01:29:24.385940+05:30",
-  "index_sync_label": "INDEX SYNC: 31 DEC 2026 19:59 UTC",
+  "last_updated_utc": "2027-01-01T07:16:37.987430+00:00",
+  "last_updated_sl": "2027-01-01T12:46:37.987430+05:30",
+  "index_sync_label": "INDEX SYNC: 01 JAN 2027 07:16 UTC",
   "trend_outlook": {
-    "projected_price": 88.94,
-    "ema_20": 91.16,
-    "ema_50": 96.69,
+    "projected_price": 89.2,
+    "ema_20": 91.08,
+    "ema_50": 96.43,
     "signal": "bearish",
     "label": "TREND OUTLOOK",
     "badge": "MODEL ESTIMATE",
     "subtitle": "EMA(20/50) Statistical Estimate",
     "methodology": "Quantitative estimate derived from 20-day vs 50-day Exponential Moving Averages and 5-day price slope over U.S. EIA/FRED historical spot series.",
-    "reference_current": 90.17
+    "reference_current": 90.26
   },
   "comparison_table": [
     {
@@ -45,12 +45,12 @@
       "unit": "USD / BBL",
       "decimals": 2,
       "is_primary": false,
-      "price": 80.98,
-      "previous_close": 76.63,
-      "change": 4.35,
-      "day_pct": 5.68,
-      "month_pct": -6.62,
-      "year_pct": 41.43,
+      "price": 80.64,
+      "previous_close": 76.36,
+      "change": 4.28,
+      "day_pct": 5.61,
+      "month_pct": -7.01,
+      "year_pct": 40.83,
       "all_time_high": {
         "value": 145.31,
         "date": "2008-07-03"
@@ -63,9 +63,9 @@
       "latest_date": "2026-12-31",
       "official_latest_date": "2026-12-29",
       "is_provisional": true,
-      "provisional_source": "OilPriceAPI Spot Feed",
+      "provisional_source": "Market Futures (ICE/NYMEX via Yahoo Finance)",
       "historical_range": "1986 - 2026",
-      "updated_label": "19:59"
+      "updated_label": "07:16"
     },
     {
       "id": "brent",
@@ -75,12 +75,12 @@
       "unit": "USD / BBL",
       "decimals": 2,
       "is_primary": true,
-      "price": 90.17,
-      "previous_close": 84.28,
-      "change": 5.89,
-      "day_pct": 6.99,
-      "month_pct": -8.25,
-      "year_pct": 46.98,
+      "price": 90.26,
+      "previous_close": 90.17,
+      "change": 0.09,
+      "day_pct": 0.1,
+      "month_pct": -11.34,
+      "year_pct": 47.12,
       "all_time_high": {
         "value": 143.95,
         "date": "2008-07-03"
@@ -90,12 +90,12 @@
         "date": "1998-12-10"
       },
       "first_date": "1987-05-20",
-      "latest_date": "2026-12-31",
+      "latest_date": "2027-01-01",
       "official_latest_date": "2026-12-29",
       "is_provisional": true,
       "provisional_source": "OilPriceAPI Spot Feed",
-      "historical_range": "1987 - 2026",
-      "updated_label": "19:59"
+      "historical_range": "1987 - 2027",
+      "updated_label": "07:16"
     },
     {
       "id": "natgas",
@@ -125,7 +125,7 @@
       "is_provisional": false,
       "provisional_source": null,
       "historical_range": "1997 - 2026",
-      "updated_label": "19:59"
+      "updated_label": "07:16"
     },
     {
       "id": "gasoline",
@@ -155,7 +155,7 @@
       "is_provisional": false,
       "provisional_source": null,
       "historical_range": "1986 - 2026",
-      "updated_label": "19:59"
+      "updated_label": "07:16"
     },
     {
       "id": "heating_oil",
@@ -185,7 +185,7 @@
       "is_provisional": false,
       "provisional_source": null,
       "historical_range": "1986 - 2026",
-      "updated_label": "19:59"
+      "updated_label": "07:16"
     }
   ]
 }
